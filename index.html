@@ -1,0 +1,2931 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>キメラネーム工房</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b16;
+        --bg2: #0a1728;
+        --panel: #0b1a2e;
+        --panel2: #10263f;
+        --line: rgba(110, 190, 235, 0.42);
+        --line-soft: rgba(110, 190, 235, 0.18);
+        --accent: #6ec3ee;
+        --accent-bright: #cdf0fd;
+        --teal: #4fd8c4;
+        --text: #eaf6fd;
+        --text-dim: #9db9cf;
+        --ink: #052a42;
+        --danger: #f2a794;
+        --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", serif;
+        --latin: Georgia, "Times New Roman", "Noto Serif JP", serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(120% 60% at 50% -10%, rgba(110, 195, 238, 0.13), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 320px);
+        color: var(--text);
+        font-family: var(--serif);
+        line-height: 1.75;
+        padding-bottom: 330px;
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- hero ---------- */
+      .hero { text-align: center; padding: 34px 8px 10px; }
+      .hero .rule { display: flex; align-items: center; gap: 12px; color: var(--accent); margin: 0 auto 14px; max-width: 420px; }
+      .hero .rule::before, .hero .rule::after {
+        content: ""; flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      }
+      .hero .rule span { font-size: 13px; letter-spacing: 0.35em; }
+      h1 { margin: 0; font-size: clamp(30px, 8vw, 44px); font-weight: 900; letter-spacing: 0.12em; color: var(--accent-bright); text-shadow: 0 0 24px rgba(110, 195, 238, 0.30); }
+      .hero p { margin: 12px auto 0; max-width: 560px; color: var(--text-dim); font-size: 14.5px; }
+
+      /* ---------- sections ---------- */
+      section.panel {
+        background: linear-gradient(180deg, var(--panel2), var(--panel));
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 16px 20px;
+        margin-top: 22px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0,0,0,0.35);
+      }
+      h2 {
+        margin: 0 0 12px; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent-bright);
+        display: flex; align-items: center; gap: 10px;
+      }
+      h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+      h2 .no { color: var(--accent); font-size: 13px; border: 1px solid var(--line); border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; flex: none; letter-spacing: 0; }
+
+      textarea {
+        width: 100%; min-height: 96px; resize: vertical;
+        background: #071222; color: var(--text);
+        border: 1px solid var(--line-soft); border-radius: 8px;
+        padding: 12px 14px; font-family: var(--serif); font-size: 17px; line-height: 1.7;
+      }
+      textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .hint { color: var(--text-dim); font-size: 13px; margin: 8px 0 0; }
+
+      button {
+        font-family: var(--serif); cursor: pointer; border-radius: 8px;
+        min-height: 44px; padding: 8px 18px; font-size: 15px; letter-spacing: 0.06em;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, #8fd8f7, #2e7cc2); color: var(--ink);
+        border: 1px solid #1c5b8f; font-weight: 700; width: 100%; margin-top: 14px; font-size: 17px; min-height: 52px;
+        box-shadow: 0 4px 14px rgba(110, 195, 238, 0.30);
+      }
+      .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+      .btn-sub {
+        background: transparent; color: var(--accent-bright); border: 1px solid var(--line); min-height: 40px; padding: 6px 14px; font-size: 14px;
+      }
+      .btn-sub:active, .btn-primary:active { transform: translateY(1px); }
+      .btn-auto {
+        background: linear-gradient(180deg, rgba(79, 216, 196, 0.22), rgba(46, 124, 194, 0.28));
+        color: var(--accent-bright); border: 1px solid var(--teal);
+        font-weight: 700; width: 100%; margin-top: 10px; font-size: 16px; min-height: 50px;
+        box-shadow: 0 4px 14px rgba(79, 216, 196, 0.18);
+      }
+      .btn-auto:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+      .btn-auto:not(:disabled):active { transform: translateY(1px); }
+      .gender-row {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+      }
+      .gender-label { font-size: 13.5px; color: var(--text-dim); letter-spacing: 0.08em; margin-right: 2px; }
+      label.gender-chip {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-soft); border-radius: 99px;
+        background: rgba(3, 10, 20, 0.35); cursor: pointer; font-size: 14.5px; color: var(--text-dim);
+      }
+      label.gender-chip input {
+        width: 16px; height: 16px; margin: 0; flex: none; cursor: pointer;
+        accent-color: #4fd8c4;
+      }
+      label.gender-chip:has(input:checked) {
+        border-color: var(--teal); background: rgba(79, 216, 196, 0.16);
+        color: var(--accent-bright); font-weight: 700;
+      }
+      label.gender-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #autoHint { text-align: center; }
+      #autoArea { display: none; margin-top: 16px; }
+      #autoArea.show { display: block; }
+      .auto-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .auto-head h3 { margin: 0; font-size: 16px; letter-spacing: 0.12em; color: var(--accent-bright); }
+      .auto-head .spacer { flex: 1; }
+      .auto-message {
+        margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line);
+        border-radius: 8px; color: var(--text); background: rgba(110, 195, 238, 0.10); font-size: 14.5px;
+      }
+      .chimera-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      .chimera-card {
+        background: rgba(4, 13, 25, 0.55); border: 1px solid var(--line-soft); border-radius: 10px;
+        padding: 14px; min-width: 0;
+      }
+      .chimera-name {
+        font-family: var(--latin); font-size: 27px; font-weight: 700; line-height: 1.25;
+        color: var(--text); overflow-wrap: anywhere;
+      }
+      .chimera-kana { font-size: 22px; font-weight: 900; color: var(--accent-bright); line-height: 1.4; overflow-wrap: anywhere; }
+      .chimera-splice {
+        margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft);
+        font-size: 13.5px; color: var(--teal); overflow-wrap: anywhere;
+      }
+      .chimera-src { margin: 4px 0 0; font-size: 13px; color: var(--text-dim); overflow-wrap: anywhere; }
+      .chimera-src .memo-src { color: var(--teal); font-weight: 700; }
+      .chimera-note { margin: 6px 0 0; font-size: 13.5px; color: var(--text); }
+      .chimera-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .chimera-actions button { min-height: 42px; padding: 6px 16px; font-size: 14px; }
+      .btn-copy-chimera {
+        background: linear-gradient(180deg, #8fd8f7, #2e7cc2); color: var(--ink);
+        border: 1px solid #1c5b8f; font-weight: 700;
+      }
+
+      /* ---------- language chips ---------- */
+      .lang-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+      label.lang-chip {
+        display: flex; align-items: center; gap: 9px;
+        min-height: 44px; padding: 8px 12px;
+        border: 1px solid var(--line-soft); border-radius: 8px;
+        background: rgba(3, 10, 20, 0.35); cursor: pointer; font-size: 15px;
+      }
+      label.lang-chip input { width: 19px; height: 19px; accent-color: #2e9bd8; flex: none; margin: 0; }
+      label.lang-chip:has(input:checked) { border-color: var(--accent); background: rgba(110, 195, 238, 0.14); color: var(--accent-bright); }
+      label.lang-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+      /* ---------- progress / status ---------- */
+      #progress { display: none; margin-top: 16px; }
+      #progress .bar { height: 8px; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: #071222; }
+      #progress .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2e7cc2, #8fd8f7); transition: width 0.25s ease; }
+      #progress p { margin: 6px 0 0; font-size: 13.5px; color: var(--text-dim); }
+
+      /* ---------- loading stage: 氷色の魔法陣 ---------- */
+      .load-stage {
+        position: relative; height: 196px; margin-bottom: 6px;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      .load-stage::before {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 190px; height: 190px; transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(110, 195, 238, 0.20), rgba(110, 195, 238, 0.05) 55%, transparent 72%);
+        animation: loadPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes loadPulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .mc-layer { position: absolute; left: 50%; top: 50%; width: 176px; height: 176px; margin: -88px 0 0 -88px; }
+      .mc-layer svg { width: 100%; height: 100%; display: block; }
+      .mc-a { animation: mcRot 30s linear infinite; filter: drop-shadow(0 0 10px rgba(110, 195, 238, 0.35)); }
+      .mc-b { animation: mcRotR 46s linear infinite; }
+      @keyframes mcRot { to { transform: rotate(360deg); } }
+      @keyframes mcRotR { to { transform: rotate(-360deg); } }
+      .load-pct {
+        position: relative; z-index: 3;
+        font-size: 27px; font-weight: 900; letter-spacing: 0.06em;
+        color: var(--accent-bright); text-shadow: 0 0 16px rgba(110, 195, 238, 0.55);
+      }
+      .float-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+      .float-ch {
+        position: absolute; bottom: 4px;
+        font-family: var(--latin); line-height: 1;
+        color: var(--accent); opacity: 0;
+        text-shadow: 0 0 10px rgba(110, 195, 238, 0.55);
+        animation: floatUp 3.6s ease-out forwards;
+      }
+      @keyframes floatUp {
+        0% { opacity: 0; transform: translateY(12px) rotate(0deg); }
+        18% { opacity: 0.95; }
+        78% { opacity: 0.7; }
+        100% { opacity: 0; transform: translateY(-158px) rotate(10deg); }
+      }
+      .load-msg {
+        text-align: center; font-size: 15.5px; font-weight: 700; letter-spacing: 0.08em;
+        color: var(--accent-bright); margin: 2px 0 10px; min-height: 1.75em;
+      }
+      #progressText { text-align: center; }
+      #message { display: none; margin-top: 14px; padding: 10px 14px; border: 1px solid var(--danger); color: #ffd9cf; border-radius: 8px; font-size: 14.5px; background: rgba(150, 50, 35, 0.22); }
+
+      /* ---------- results ---------- */
+      #results { margin-top: 22px; }
+      .empty-note { text-align: center; color: var(--text-dim); padding: 26px 10px; border: 1px dashed var(--line-soft); border-radius: 10px; font-size: 14.5px; }
+      .word-block { margin-bottom: 28px; }
+      .word-head {
+        padding: 2px 2px 10px;
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      }
+      .word-head .jw { font-size: 24px; font-weight: 900; letter-spacing: 0.08em; color: var(--text); }
+      .word-head .cap { font-size: 12.5px; color: var(--text-dim); }
+      .lang-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
+      .lang-card {
+        background: linear-gradient(180deg, var(--panel2), var(--panel));
+        border: 1px solid var(--line-soft); border-radius: 10px;
+        padding: 12px; display: flex; flex-direction: column; gap: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+      .lc-name {
+        font-size: 13.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em;
+        border-bottom: 1px solid var(--line-soft); padding-bottom: 7px;
+      }
+      .lc-vals { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      button.spell, button.kana {
+        text-align: left; border-radius: 8px; min-height: 44px; height: auto; width: 100%;
+        padding: 7px 12px; max-width: 100%;
+      }
+      button.spell {
+        background: rgba(4, 13, 25, 0.55); border: 1px solid var(--line-soft); color: var(--text);
+        font-family: var(--latin); font-size: 16.5px; letter-spacing: 0.02em; line-height: 1.45; overflow-wrap: anywhere;
+      }
+      button.kana {
+        background: rgba(110, 195, 238, 0.16); border: 1px solid var(--accent); color: var(--accent-bright);
+        font-size: 23px; font-weight: 900; letter-spacing: 0.03em; line-height: 1.35; overflow-wrap: anywhere;
+      }
+      button.spell small, button.kana small { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; opacity: 0.75; font-family: var(--serif); }
+      button.spell:active, button.kana:active { background: rgba(110, 195, 238, 0.32); }
+      .row-status { font-size: 14px; color: var(--text-dim); padding: 4px 0; }
+      .row-status.fail { color: var(--danger); }
+      .row-status.fail .fail-detail { display: block; font-size: 11.5px; line-height: 1.5; opacity: 0.85; margin-top: 2px; overflow-wrap: anywhere; }
+      .row-status.fail .fail-guide { display: block; font-size: 12.5px; line-height: 1.6; color: var(--text-dim); margin-top: 6px; }
+      .note { font-size: 13px; color: var(--text-dim); margin: 4px 2px 0; }
+
+      /* ---------- memo bar ---------- */
+      #memoBar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: linear-gradient(180deg, #10283f, #081426);
+        border-top: 1px solid var(--accent);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+        padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #memoBar .inner { max-width: 880px; margin: 0 auto; }
+      #memoBar .memo-head { display: flex; align-items: center; gap: 10px; }
+      #memoBar .memo-title { font-weight: 900; letter-spacing: 0.14em; color: var(--accent-bright); font-size: 16px; }
+      #memoBar .memo-head .spacer { flex: 1; }
+      #memoBar .btn-sub { min-height: 38px; padding: 4px 12px; font-size: 13.5px; }
+      #chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; max-height: 86px; overflow-y: auto; }
+      #chips:empty { display: none; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: rgba(110, 195, 238, 0.16); border: 1px solid var(--line); border-radius: 99px;
+        padding: 2px 4px 2px 12px; font-size: 14.5px; color: var(--text);
+      }
+      .chip button {
+        min-height: 32px; min-width: 32px; padding: 0; border: none; background: transparent;
+        color: var(--accent-bright); font-size: 16px; line-height: 1; border-radius: 50%;
+      }
+      .memo-row { display: flex; gap: 8px; margin-top: 9px; align-items: stretch; }
+      #memoText {
+        flex: 1; min-width: 0; width: auto; min-height: 68px; max-height: 120px; resize: none;
+        background: #071222; border: 1px solid var(--line); border-radius: 8px;
+        color: var(--accent-bright); font-family: var(--serif); font-size: 18px; font-weight: 700;
+        padding: 9px 12px; letter-spacing: 0.04em; line-height: 1.55;
+      }
+      #memoText:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      #copyBtn {
+        flex: none; align-self: flex-end; background: linear-gradient(180deg, #8fd8f7, #2e7cc2); color: var(--ink);
+        border: 1px solid #1c5b8f; font-weight: 700; min-height: 48px;
+      }
+      #toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(8px);
+        bottom: 280px; z-index: 60; background: #0d2c47; color: var(--accent-bright);
+        border: 1px solid var(--accent); border-radius: 99px; padding: 8px 18px; font-size: 14px;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+        max-width: 92vw; text-align: center;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        #toast, #progress .bar i { transition: none; }
+        .load-stage, .load-msg { display: none; }
+      }
+      @media (min-width: 700px) {
+        .lang-cards { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+        .chimera-grid { grid-template-columns: repeat(2, 1fr); }
+        body { padding-bottom: 310px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <div class="rule"><span>✦ ✦ ✦</span></div>
+        <h1>キメラネーム工房</h1>
+        <p>日本語の単語を15言語に翻訳し、スペルとカタカナ読みを並べる工房。気に入った音のかけらを拾い集めて、つなげて、キメラな名前を作るための道具。</p>
+      </div>
+
+      <section class="panel" aria-labelledby="h-input">
+        <h2 id="h-input"><span class="no">1</span>単語を入れる</h2>
+        <textarea id="wordInput" rows="4" placeholder="例：&#10;星&#10;月、剣&#10;薔薇"></textarea>
+        <p class="hint">改行・「、」・カンマで区切って、複数の単語をまとめて入れられます（最大10個まで）。</p>
+        <button class="btn-primary" id="translateBtn" type="button">翻訳する</button>
+        <button class="btn-auto" id="autoChimeraBtn" type="button" disabled>✦ キメラネームを自動で作る</button>
+        <div class="gender-row" role="radiogroup" aria-label="名前の性別の雰囲気">
+          <span class="gender-label">性別の雰囲気</span>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="male" />男</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="female" />女</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="neutral" />中性的</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="unknown" />不明</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="any" checked />お任せ</label>
+        </div>
+        <p class="hint" id="autoHint">翻訳が終わると押せるようになります。訳語の一部を切り貼りして、名前の候補を自動で作ります。キメラメモに単語がある時は、その単語が候補のすべてに1つ以上入ります。</p>
+        <div id="autoArea" aria-live="polite"></div>
+        <div id="message" role="alert"></div>
+        <div id="progress" aria-live="polite">
+          <div class="load-stage" aria-hidden="true">
+            <div class="mc-layer mc-b">
+              <svg viewBox="0 0 200 200" focusable="false">
+                <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(110,195,238,0.35)" stroke-width="1" />
+                <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(79,216,196,0.55)" stroke-width="1" stroke-dasharray="5 7" />
+                <polygon points="100,32 159,134 41,134" fill="none" stroke="rgba(110,195,238,0.55)" stroke-width="1" />
+                <polygon points="100,168 41,66 159,66" fill="none" stroke="rgba(110,195,238,0.55)" stroke-width="1" />
+                <circle cx="100" cy="100" r="35" fill="none" stroke="rgba(205,240,253,0.6)" stroke-width="1" />
+              </svg>
+            </div>
+            <div class="mc-layer mc-a">
+              <svg viewBox="0 0 200 200" focusable="false">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(110,195,238,0.8)" stroke-width="1.4" />
+                <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(110,195,238,0.4)" stroke-width="1" />
+                <g fill="#9adcfa" font-size="16" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" dominant-baseline="central">
+                  <text x="100" y="15">α</text>
+                  <text x="160" y="40">þ</text>
+                  <text x="185" y="100">ж</text>
+                  <text x="160" y="160">æ</text>
+                  <text x="100" y="185">Ω</text>
+                  <text x="40" y="160">ð</text>
+                  <text x="15" y="100">ø</text>
+                  <text x="40" y="40">ß</text>
+                </g>
+              </svg>
+            </div>
+            <div class="float-layer" id="floatLayer"></div>
+            <div class="load-pct" id="loadPct">0%</div>
+          </div>
+          <p class="load-msg" id="loadMsg">星の言葉を探しています…</p>
+          <div class="bar"><i id="progressFill"></i></div>
+          <p id="progressText">翻訳中…</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-lang">
+        <h2 id="h-lang"><span class="no">2</span>言語を選ぶ</h2>
+        <div class="lang-tools">
+          <button class="btn-sub" id="allOnBtn" type="button">全て選ぶ</button>
+          <button class="btn-sub" id="allOffBtn" type="button">全て外す</button>
+        </div>
+        <div class="lang-grid" id="langGrid"></div>
+      </section>
+
+      <section aria-labelledby="h-result" style="margin-top:22px;">
+        <h2 id="h-result" style="padding:0 2px;"><span class="no">3</span>結果</h2>
+        <div id="results">
+          <div class="empty-note">単語を入れて「翻訳する」を押すと、ここに言語ごとのスペルとカタカナ読みが出ます。</div>
+        </div>
+        <p class="note">カタカナ読みやスペルをタップすると、下のキメラメモに部品として追加されます。部品と部品の間には自動で「、」が入ります（改行した行の先頭には入りません）。</p>
+        <p class="note">※ 星・月・薔薇など、名付けでよく使う単語は内蔵辞書に入っているため、通信できない環境でも表示されます（カードに「内蔵辞書」と表示されます）。それ以外の単語は外部の翻訳サービスから取得します。取得できない時は、LINEなどのアプリ内ブラウザではなくSafariやChromeで開き直すか、通信環境を確認してください。</p>
+        <p class="note">※ カタカナ読みは、Wiktionaryに載っている発音記号（IPA）から変換したものを優先します（カードに「発音記号から変換」と表示されます）。発音記号が見つからない単語は、綴りの読み規則から変換した「推定」の読みになります。ただし英語だけは、辞書に載っている単語は定着したカタカナ読みを最優先にします（カードに「定着カタカナ」と表示されます。例：rose → ローズ）。ラテン語は古典式、ギリシャ語は現代語の発音を優先しています。</p>
+      </section>
+    </main>
+
+    <div id="memoBar">
+      <div class="inner">
+        <div class="memo-head">
+          <span class="memo-title">キメラメモ</span>
+          <span class="spacer"></span>
+          <button class="btn-sub" id="clearMemoBtn" type="button">全部消す</button>
+        </div>
+        <div id="chips" aria-label="集めた部品"></div>
+        <div class="memo-row">
+          <textarea id="memoText" rows="2" placeholder="部品をタップで集めると、ここにつながります。改行して候補を分けて書けます" autocomplete="off"></textarea>
+          <button id="copyBtn" type="button">コピーする</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+    <script>
+    'use strict';
+    /* =========================================================
+       言語定義
+       ========================================================= */
+    var LANGS = [
+      { code: 'en', name: '英語' },
+      { code: 'fr', name: 'フランス語' },
+      { code: 'it', name: 'イタリア語' },
+      { code: 'la', name: 'ラテン語' },
+      { code: 'de', name: 'ドイツ語' },
+      { code: 'ru', name: 'ロシア語' },
+      { code: 'fi', name: 'フィンランド語' },
+      { code: 'sv', name: 'スウェーデン語' },
+      { code: 'no', name: 'ノルウェー語' },
+      { code: 'is', name: 'アイスランド語' },
+      { code: 'el', name: 'ギリシャ語' },
+      { code: 'cy', name: 'ウェールズ語' },
+      { code: 'ro', name: 'ルーマニア語' },
+      { code: 'es', name: 'スペイン語' },
+      { code: 'pt', name: 'ポルトガル語' }
+    ];
+
+    /* =========================================================
+       カタカナ変換エンジン
+       token種別: c=子音キー / v=母音文字列 / g=拗音化母音(a,u,e,o)
+                  f=固定カナ / x=無音 / cc=ッ+子音 / oi=仏oi / ng=ン+子音
+       ========================================================= */
+    var SYL = {
+      k:['カ','キ','ク','ケ','コ'], g:['ガ','ギ','グ','ゲ','ゴ'],
+      s:['サ','シ','ス','セ','ソ'], z:['ザ','ジ','ズ','ゼ','ゾ'],
+      j:['ジャ','ジ','ジュ','ジェ','ジョ'],
+      sh:['シャ','シ','シュ','シェ','ショ'],
+      ch:['チャ','チ','チュ','チェ','チョ'],
+      ts:['ツァ','ツィ','ツ','ツェ','ツォ'],
+      t:['タ','チ','ツ','テ','ト'], d:['ダ','ヂ','ヅ','デ','ド'],
+      n:['ナ','ニ','ヌ','ネ','ノ'], ny:['ニャ','ニ','ニュ','ニェ','ニョ'],
+      h:['ハ','ヒ','フ','ヘ','ホ'],
+      f:['ファ','フィ','フ','フェ','フォ'],
+      b:['バ','ビ','ブ','ベ','ボ'], p:['パ','ピ','プ','ペ','ポ'],
+      m:['マ','ミ','ム','メ','モ'],
+      y:['ヤ','イ','ユ','エ','ヨ'],
+      r:['ラ','リ','ル','レ','ロ'], l:['ラ','リ','ル','レ','ロ'],
+      ly:['リャ','リ','リュ','リェ','リョ'],
+      w:['ワ','ウィ','ウ','ウェ','ウォ'],
+      v:['ヴァ','ヴィ','ヴ','ヴェ','ヴォ'],
+      kw:['クァ','クィ','ク','クェ','クォ'],
+      gw:['グァ','グィ','グ','グェ','グォ']
+    };
+    var GLIDES = {
+      k:['キャ','キュ','キェ','キョ'], g:['ギャ','ギュ','ギェ','ギョ'],
+      s:['シャ','シュ','シェ','ショ'], z:['ジャ','ジュ','ジェ','ジョ'],
+      j:['ジャ','ジュ','ジェ','ジョ'], sh:['シャ','シュ','シェ','ショ'],
+      ch:['チャ','チュ','チェ','チョ'], ts:['ツャ','ツュ','ツェ','ツョ'],
+      t:['チャ','チュ','チェ','チョ'], d:['ヂャ','ヂュ','ヂェ','ヂョ'],
+      n:['ニャ','ニュ','ニェ','ニョ'], ny:['ニャ','ニュ','ニェ','ニョ'],
+      h:['ヒャ','ヒュ','ヒェ','ヒョ'], f:['フャ','フュ','フェ','フョ'],
+      b:['ビャ','ビュ','ビェ','ビョ'], p:['ピャ','ピュ','ピェ','ピョ'],
+      m:['ミャ','ミュ','ミェ','ミョ'], y:['ヤ','ユ','エ','ヨ'],
+      r:['リャ','リュ','リェ','リョ'], l:['リャ','リュ','リェ','リョ'],
+      ly:['リャ','リュ','リェ','リョ'], w:['ワ','ユ','エ','ヨ'],
+      v:['ヴャ','ヴュ','ヴェ','ヴョ'], kw:['クァ','クィ','クェ','クォ'],
+      gw:['グァ','グィ','グェ','グォ']
+    };
+    var STANDALONE = {
+      k:'ク', g:'グ', s:'ス', z:'ズ', j:'ジ', sh:'シュ', ch:'チ', ts:'ツ',
+      t:'ト', d:'ド', n:'ン', ny:'ニュ', h:'ハ', f:'フ', b:'ブ', p:'プ',
+      m:'ム', y:'イ', r:'ル', l:'ル', ly:'リュ', w:'ウ', v:'ヴ', kw:'ク', gw:'グ'
+    };
+    var VIDX = { 'ア':0, 'イ':1, 'ウ':2, 'エ':3, 'オ':4 };
+    var GLIDE_STANDALONE = { a:'ヤ', u:'ユ', e:'イェ', o:'ヨ' };
+    var GLIDE_IDX = { a:0, u:1, e:2, o:3 };
+
+    function syllable(key, vch) {
+      if (Object.prototype.hasOwnProperty.call(VIDX, vch)) return SYL[key][VIDX[vch]];
+      if (vch === 'ヤ') return GLIDES[key][0];
+      if (vch === 'ユ') return GLIDES[key][1];
+      if (vch === 'ヨ') return GLIDES[key][3];
+      return STANDALONE[key] + vch;
+    }
+
+    function assemble(tokens, geminate) {
+      var out = [], pending = null, i, tk;
+      function flush() { if (pending) { out.push(STANDALONE[pending] || ''); pending = null; } }
+      for (i = 0; i < tokens.length; i++) {
+        tk = tokens[i];
+        if (tk.t === 'c') {
+          if (pending === tk.v) {
+            if (geminate) out.push('ッ');
+            /* 非促音言語では重なりを1つにまとめる */
+          } else { flush(); pending = tk.v; }
+        } else if (tk.t === 'cc') {
+          flush(); out.push('ッ'); pending = tk.v;
+        } else if (tk.t === 'v') {
+          if (pending) { out.push(syllable(pending, tk.v.charAt(0)) + tk.v.slice(1)); pending = null; }
+          else out.push(tk.v);
+        } else if (tk.t === 'g') {
+          if (pending) { out.push(GLIDES[pending][GLIDE_IDX[tk.v]]); pending = null; }
+          else out.push(GLIDE_STANDALONE[tk.v]);
+        } else if (tk.t === 'oi') {
+          if (pending) { out.push(SYL[pending][4] + 'ワ'); pending = null; }
+          else out.push('ワ');
+        } else if (tk.t === 'ng') {
+          flush(); out.push('ン'); pending = tk.v;
+        } else if (tk.t === 'f') {
+          flush(); out.push(tk.v);
+        }
+        /* 'x' は無音 */
+      }
+      flush();
+      return out.join('');
+    }
+
+    /* ラテン文字の共通デフォルト（各言語の固有ルールの後に適用） */
+    var ACCENT_DEFAULTS = [
+      ['à','v','ア'],['á','v','ア'],['â','v','ア'],
+      ['è','v','エ'],['ê','v','エ'],['ë','v','エ'],
+      ['ì','v','イ'],['î','v','イ'],['ï','v','イ'],
+      ['ò','v','オ'],['ô','v','オ'],
+      ['ù','v','ウ'],['û','v','ウ'],
+      ['ä','v','エ'],['ö','v','エ'],['ü','g','u'],
+      ['ç','c','s'],['ñ','c','ny'],['ß','c','s'],
+      ['ÿ','v','イ'],['ý','v','イ'],
+      ['æ','v','エ'],['œ','v','エ'],['ø','v','エ'],['å','v','オ'],
+      ['č','c','ch'],['š','c','sh'],['ž','c','j']
+    ];
+    var LETTER_DEFAULTS = [
+      ['a','v','ア'],['b','c','b'],['c','c','k'],['d','c','d'],['e','v','エ'],
+      ['f','c','f'],['g','c','g'],['h','c','h'],['i','v','イ'],['j','c','j'],
+      ['k','c','k'],['l','c','l'],['m','c','m'],['n','c','n'],['o','v','オ'],
+      ['p','c','p'],['q','c','k'],['r','c','r'],['s','c','s'],['t','c','t'],
+      ['u','v','ウ'],['v','c','v'],['w','c','w'],['x','f','クス'],['y','c','y'],['z','c','z']
+    ];
+
+    /* =========================================================
+       英語 例外辞書（名付けで頻出する語は、機械変換より先に
+       定着した正しいカタカナを返す）
+       ========================================================= */
+    var EN_EXCEPTIONS = {
+      rose: 'ローズ', roses: 'ローズ', lily: 'リリー', iris: 'アイリス',
+      violet: 'バイオレット', tulip: 'チューリップ', daisy: 'デイジー',
+      sunflower: 'サンフラワー', lavender: 'ラベンダー', jasmine: 'ジャスミン',
+      camellia: 'カメリア', petal: 'ペタル', bloom: 'ブルーム', blossom: 'ブロッサム',
+      flower: 'フラワー', leaf: 'リーフ', tree: 'ツリー', forest: 'フォレスト',
+      thorn: 'ソーン', garden: 'ガーデン',
+      star: 'スター', moon: 'ムーン', sun: 'サン', sky: 'スカイ', sea: 'シー',
+      earth: 'アース', night: 'ナイト', light: 'ライト', starlight: 'スターライト',
+      moonlight: 'ムーンライト', sunlight: 'サンライト', midnight: 'ミッドナイト',
+      twilight: 'トワイライト', dawn: 'ドーン', dusk: 'ダスク', eclipse: 'エクリプス',
+      comet: 'コメット', galaxy: 'ギャラクシー', universe: 'ユニバース',
+      cosmos: 'コスモス', planet: 'プラネット', aurora: 'オーロラ',
+      snow: 'スノウ', rain: 'レイン', wind: 'ウィンド', fire: 'ファイア',
+      water: 'ウォーター', ocean: 'オーシャン', wave: 'ウェーブ', river: 'リバー',
+      storm: 'ストーム', thunder: 'サンダー', lightning: 'ライトニング',
+      cloud: 'クラウド', mist: 'ミスト', fog: 'フォグ', rainbow: 'レインボー',
+      flame: 'フレーム', ember: 'エンバー', ash: 'アッシュ', smoke: 'スモーク',
+      frost: 'フロスト', ice: 'アイス', winter: 'ウィンター', summer: 'サマー',
+      spring: 'スプリング', autumn: 'オータム', stone: 'ストーン',
+      sword: 'ソード', shield: 'シールド', crown: 'クラウン', wing: 'ウィング',
+      feather: 'フェザー', blade: 'ブレード', arrow: 'アロー', spear: 'スピア',
+      dagger: 'ダガー', wand: 'ワンド', staff: 'スタッフ', chain: 'チェーン',
+      cross: 'クロス', wolf: 'ウルフ', dragon: 'ドラゴン', crystal: 'クリスタル',
+      shadow: 'シャドウ', dream: 'ドリーム', song: 'ソング', love: 'ラブ',
+      heart: 'ハート', soul: 'ソウル', angel: 'エンジェル', demon: 'デーモン',
+      king: 'キング', queen: 'クイーン', prince: 'プリンス', princess: 'プリンセス',
+      knight: 'ナイト', magic: 'マジック', gold: 'ゴールド', silver: 'シルバー',
+      black: 'ブラック', white: 'ホワイト', red: 'レッド', blue: 'ブルー',
+      green: 'グリーン', bell: 'ベル', jewel: 'ジュエル', gem: 'ジェム',
+      ruby: 'ルビー', sapphire: 'サファイア', emerald: 'エメラルド',
+      diamond: 'ダイヤモンド', pearl: 'パール', opal: 'オパール',
+      amethyst: 'アメジスト', quartz: 'クォーツ', obsidian: 'オブシディアン',
+      ivory: 'アイボリー', crimson: 'クリムゾン', scarlet: 'スカーレット',
+      azure: 'アズール', indigo: 'インディゴ', purple: 'パープル', pink: 'ピンク',
+      yellow: 'イエロー', orange: 'オレンジ', gray: 'グレー', grey: 'グレー',
+      brown: 'ブラウン', copper: 'コッパー', iron: 'アイアン', steel: 'スティール',
+      bronze: 'ブロンズ', glass: 'グラス', mirror: 'ミラー', key: 'キー',
+      gate: 'ゲート', tower: 'タワー', castle: 'キャッスル', throne: 'スローン',
+      kingdom: 'キングダム', legend: 'レジェンド', myth: 'ミス', fairy: 'フェアリー',
+      elf: 'エルフ', witch: 'ウィッチ', wizard: 'ウィザード', hunter: 'ハンター',
+      warrior: 'ウォリアー', guardian: 'ガーディアン', hero: 'ヒーロー',
+      lord: 'ロード', lady: 'レディ', saint: 'セイント', goddess: 'ゴッデス',
+      devil: 'デビル', ghost: 'ゴースト', phantom: 'ファントム', spirit: 'スピリット',
+      beast: 'ビースト', bird: 'バード', cat: 'キャット', fox: 'フォックス',
+      deer: 'ディア', bear: 'ベア', lion: 'ライオン', tiger: 'タイガー',
+      eagle: 'イーグル', hawk: 'ホーク', falcon: 'ファルコン', raven: 'レイヴン',
+      crow: 'クロウ', owl: 'アウル', swan: 'スワン', butterfly: 'バタフライ',
+      unicorn: 'ユニコーン', phoenix: 'フェニックス', mermaid: 'マーメイド',
+      valkyrie: 'ヴァルキリー', oracle: 'オラクル', blood: 'ブラッド',
+      bone: 'ボーン', book: 'ブック', scroll: 'スクロール', potion: 'ポーション',
+      spell: 'スペル', curse: 'カース', blessing: 'ブレッシング', prayer: 'プレイヤー',
+      hymn: 'ヒム', silence: 'サイレンス', voice: 'ヴォイス', echo: 'エコー',
+      whisper: 'ウィスパー', secret: 'シークレット', mystery: 'ミステリー',
+      fate: 'フェイト', destiny: 'デスティニー', eternity: 'エターニティ',
+      infinity: 'インフィニティ', memory: 'メモリー', dreamer: 'ドリーマー',
+      wanderer: 'ワンダラー', traveler: 'トラベラー', traveller: 'トラベラー',
+      pilgrim: 'ピルグリム', rogue: 'ローグ', thief: 'シーフ', assassin: 'アサシン',
+      paladin: 'パラディン', priest: 'プリースト', priestess: 'プリエステス',
+      monk: 'モンク', bishop: 'ビショップ', emperor: 'エンペラー',
+      empress: 'エンプレス', duke: 'デューク', duchess: 'ダッチェス',
+      noble: 'ノーブル', royal: 'ロイヤル', brave: 'ブレイブ', glory: 'グローリー',
+      honor: 'オナー', honour: 'オナー', victory: 'ヴィクトリー', peace: 'ピース',
+      war: 'ウォー', battle: 'バトル', dark: 'ダーク', darkness: 'ダークネス',
+      bright: 'ブライト', deep: 'ディープ', free: 'フリー', true: 'トゥルー',
+      pure: 'ピュア', sweet: 'スウィート', bitter: 'ビター', silent: 'サイレント',
+      quiet: 'クワイエット', gentle: 'ジェントル', wild: 'ワイルド',
+      little: 'リトル', great: 'グレート', grand: 'グランド', holy: 'ホーリー',
+      sacred: 'セイクリッド', eternal: 'エターナル', immortal: 'イモータル',
+      ancient: 'エンシェント', young: 'ヤング', old: 'オールド', new: 'ニュー',
+      first: 'ファースト', last: 'ラスト',
+      nose: 'ノーズ', close: 'クロース', please: 'プリーズ', cheese: 'チーズ',
+      wise: 'ワイズ', music: 'ミュージック', muse: 'ミューズ', phase: 'フェイズ',
+      phrase: 'フレイズ', praise: 'プレイズ', chase: 'チェイス', base: 'ベース',
+      case: 'ケース', grace: 'グレース', glaze: 'グレイズ', blaze: 'ブレイズ',
+      maze: 'メイズ', haze: 'ヘイズ', gaze: 'ゲイズ', breeze: 'ブリーズ',
+      freeze: 'フリーズ', vase: 'ヴェース',
+      house: 'ハウス', mouse: 'マウス', goose: 'グース', loose: 'ルース',
+      moose: 'ムース', promise: 'プロミス', purpose: 'パーパス', basic: 'ベーシック',
+      the: 'ジ', this: 'ディス', that: 'ザット', them: 'ゼム', with: 'ウィズ',
+      other: 'アザー', mother: 'マザー', father: 'ファーザー', brother: 'ブラザー',
+      weather: 'ウェザー', leather: 'レザー', together: 'トゥギャザー'
+    };
+
+    /* 言語別ルール: [正規表現パターン, 種別, 値] 先に書いたものが優先 */
+    var LANG_RULES = {
+      en: { gem: false, rules: [
+        ['tion','f','ション'], ['sion','f','ジョン'], ['ture','f','チャー'], ['sure','f','ジャー'],
+        ['cious','f','シャス'], ['tious','f','シャス'], ['cial','f','シャル'], ['tial','f','シャル'],
+        ['^kn','c','n'], ['^wr','c','r'], ['^gn','c','n'],
+        ['tch','c','ch'], ['dge','c','j'],
+        ['sh','c','sh'], ['ch','c','ch'], ['th','c','s'], ['ph','c','f'], ['wh','c','w'],
+        ['^gh','c','g'], ['gh','x'], ['ck','cc','k'], ['ng$','f','ング'],
+        ['igh','v','アイ'], ['eau','v','オー'],
+        ['ai','v','エイ'], ['ay','v','エイ'], ['ea','v','イー'], ['ee','v','イー'],
+        ['oa','v','オー'], ['oo','v','ウー'], ['ou','v','アウ'], ['ow$','v','オウ'], ['ow','v','アウ'],
+        ['au','v','オー'], ['aw','v','オー'], ['ei','v','エイ'], ['ey','v','エイ'],
+        ['oi','v','オイ'], ['oy','v','オイ'], ['ew','v','ユー'], ['ue','v','ユー'],
+        ['a(?=ll)','v','オ'],
+        ['a(?=[bcdfgklmnpqrstvz]e$)','v','エイ'],
+        ['i(?=[bcdfgklmnpqrstvz]e$)','v','アイ'],
+        ['o(?=[bcdfgklmnpqrstvz]e$)','v','オー'],
+        ['u(?=[bcdfgklmnpqrstvz]e$)','v','ユー'],
+        ['e(?=[bcdfgklmnpqrstvz]e$)','v','イー'],
+        ['ar(?=[^aeiou]|$)','v','アー'], ['er(?=[^aeiou]|$)','v','アー'],
+        ['ir(?=[^aeiou]|$)','v','アー'], ['ur(?=[^aeiou]|$)','v','アー'],
+        ['or(?=[^aeiou]|$)','v','オー'],
+        ['qu','c','kw'], ['c(?=[eiy])','c','s'], ['g(?=[ei])','c','j'], ['g(?=y$)','c','j'],
+        ['y(?=[aeiou])','c','y'], ['y','v','イ'], ['e$','x']
+      ]},
+      fr: { gem: false, rules: [
+        ['eau','v','オ'], ['au','v','オ'], ['eu','v','ウ'], ['ou','v','ウ'], ['oi','oi',''],
+        ['ai','v','エ'], ['ei','v','エ'], ['ay','v','エイ'], ['ien','v','イアン'],
+        ['an(?=[^aeiouyàâéèêëîïôûù]|$)','v','アン'], ['en(?=[^aeiouyàâéèêëîïôûù]|$)','v','アン'],
+        ['am(?=[^aeiouy]|$)','v','アン'], ['em(?=[^aeiouy]|$)','v','アン'],
+        ['in(?=[^aeiouy]|$)','v','アン'], ['im(?=[^aeiouy]|$)','v','アン'],
+        ['on(?=[^aeiouy]|$)','v','オン'], ['om(?=[^aeiouy]|$)','v','オン'],
+        ['un(?=[^aeiouy]|$)','v','アン'], ['um(?=[^aeiouy]|$)','v','アン'],
+        ['er$','v','エ'], ['ez$','v','エ'], ['et$','v','エ'],
+        ['ch','c','sh'], ['gn','c','ny'], ['ph','c','f'], ['qu','c','k'],
+        ['gu(?=[ei])','c','g'], ['c(?=[eiyéè])','c','s'], ['ç','c','s'], ['g(?=[eiy])','c','j'],
+        ['j','c','j'], ['h','x'], ['u','g','u'], ['y','v','イ'],
+        ['é','v','エ'], ['è','v','エ'], ['ê','v','エ'], ['ë','v','エ'],
+        ['à','v','ア'], ['â','v','ア'], ['î','v','イ'], ['ï','v','イ'],
+        ['ô','v','オ'], ['û','g','u'], ['ù','g','u'], ['œ','v','ウ'], ['æ','v','エ'],
+        ['[tdsx]$','x'], ['e$','x']
+      ]},
+      it: { gem: true, rules: [
+        ['gli','f','リ'], ['gn','c','ny'],
+        ['ci(?=[aou])','c','ch'], ['gi(?=[aou])','c','j'], ['sci(?=[aou])','c','sh'],
+        ['ch(?=[ei])','c','k'], ['gh(?=[ei])','c','g'], ['sc(?=[ei])','c','sh'],
+        ['c(?=[ei])','c','ch'], ['g(?=[ei])','c','j'],
+        ['qu','c','kw'], ['h','x'], ['z','c','ts'], ['j','c','j']
+      ]},
+      la: { gem: true, rules: [
+        ['ae','v','エ'], ['oe','v','エ'],
+        ['ph','c','f'], ['th','c','t'], ['ch','c','k'], ['rh','c','r'],
+        ['qu','c','kw'], ['v','c','w'], ['i(?=[aeiou])','c','y'], ['j','c','y'],
+        ['x','f','クス'], ['y','v','ユ'], ['c','c','k']
+      ]},
+      de: { gem: true, rules: [
+        ['sch','c','sh'],
+        ['ei','v','アイ'], ['ai','v','アイ'], ['eu','v','オイ'], ['äu','v','オイ'],
+        ['au','v','アウ'], ['ie','v','イー'],
+        ['^s(?=p)','c','sh'], ['^s(?=t)','c','sh'],
+        ['ch','c','h'], ['ck','cc','k'], ['ss','cc','s'],
+        ['n(?=g)','c','n'], ['ng','f','ング'],
+        ['w','c','v'], ['v','c','f'], ['j','c','y'], ['z','c','ts'], ['ß','c','s'],
+        ['s(?=[aeiouäöü])','c','z'],
+        ['ä','v','エ'], ['ö','v','エ'], ['ü','g','u'],
+        ['er$','v','アー']
+      ]},
+      ru: { gem: false, rules: [
+        ['я','g','a'], ['ю','g','u'], ['е','g','e'], ['ё','g','o'],
+        ['а','v','ア'], ['э','v','エ'], ['у','v','ウ'], ['о','v','オ'],
+        ['ы','v','イ'], ['и','v','イ'], ['й','f','イ'],
+        ['б','c','b'], ['в','c','v'], ['г','c','g'], ['д','c','d'], ['ж','c','j'],
+        ['з','c','z'], ['к','c','k'], ['л','c','l'], ['м','c','m'], ['н','c','n'],
+        ['п','c','p'], ['р','c','r'], ['с','c','s'], ['т','c','t'], ['ф','c','f'],
+        ['х','c','h'], ['ц','c','ts'], ['ч','c','ch'], ['ш','c','sh'], ['щ','c','sh'],
+        ['ъ','x'], ['ь','x']
+      ]},
+      fi: { gem: true, rules: [
+        ['aa','v','アー'], ['ee','v','エー'], ['ii','v','イー'],
+        ['oo','v','オー'], ['uu','v','ウー'], ['ää','v','エー'], ['öö','v','エー'],
+        ['ä','v','エ'], ['ö','v','エ'], ['å','v','オ'], ['j','c','y'], ['y','g','u']
+      ]},
+      sv: { gem: false, rules: [
+        ['sj','c','sh'], ['skj','c','sh'], ['stj','c','sh'],
+        ['sk(?=[eiyäöå])','c','sh'], ['tj','c','ch'], ['kj','c','ch'],
+        ['k(?=[eiyäö])','c','ch'], ['g(?=[eiyäö])','c','y'],
+        ['å','v','オ'], ['ä','v','エ'], ['ö','v','エ'], ['j','c','y']
+      ]},
+      no: { gem: false, rules: [
+        ['sj','c','sh'], ['skj','c','sh'], ['sk(?=[eiyæøå])','c','sh'],
+        ['kj','c','ch'], ['tj','c','ch'],
+        ['k(?=[eiyæø])','c','ch'], ['g(?=[eiyæø])','c','y'],
+        ['å','v','オ'], ['æ','v','エ'], ['ø','v','エ'], ['j','c','y']
+      ]},
+      is: { gem: false, rules: [
+        ['þ','c','s'], ['ð','c','z'], ['ll','f','トゥル'], ['hv','c','kw'],
+        ['jö','v','ヨー'],
+        ['á','v','アウ'], ['æ','v','アイ'], ['é','v','イエ'],
+        ['í','v','イー'], ['ý','v','イー'], ['ó','v','オウ'], ['ú','v','ウー'],
+        ['ö','v','エ'], ['j','c','y']
+      ]},
+      el: { gem: false, rules: [
+        ['ου','v','ウ'], ['ει','v','イ'], ['οι','v','イ'], ['αι','v','エ'],
+        ['αυ','f','アヴ'], ['ευ','f','エヴ'], ['ηυ','f','イヴ'],
+        ['μπ','c','b'], ['ντ','c','d'], ['γκ','c','g'], ['τσ','c','ts'], ['τζ','c','j'],
+        ['γγ','ng','g'], ['γ(?=[κχξγ])','f','ン'],
+        ['α','v','ア'], ['ε','v','エ'], ['η','v','イ'], ['ι','v','イ'],
+        ['ο','v','オ'], ['υ','v','イ'], ['ω','v','オ'],
+        ['β','c','v'], ['γ','c','g'], ['δ','c','z'], ['ζ','c','z'], ['θ','c','s'],
+        ['κ','c','k'], ['λ','c','l'], ['μ','c','m'], ['ν','c','n'], ['ξ','f','クス'],
+        ['π','c','p'], ['ρ','c','r'], ['σ','c','s'], ['ς','c','s'], ['τ','c','t'],
+        ['φ','c','f'], ['χ','c','h'], ['ψ','f','プス']
+      ]},
+      cy: { gem: false, rules: [
+        ['aw','v','アウ'], ['au','v','アイ'], ['ae','v','アイ'], ['ei','v','エイ'],
+        ['eu','v','エイ'], ['ew','v','エウ'], ['oe','v','オイ'], ['ow','v','オウ'], ['wy','v','ウィ'],
+        ['ll','f','ル'], ['dd','c','z'], ['ff','c','f'], ['f','c','v'],
+        ['ch','c','h'], ['ph','c','f'], ['th','c','s'], ['rh','c','r'],
+        ['w','v','ウ'], ['u','v','イ'], ['y','v','イ']
+      ]},
+      ro: { gem: false, rules: [
+        ['ș','c','sh'], ['ş','c','sh'], ['ț','c','ts'], ['ţ','c','ts'],
+        ['ch(?=[ei])','c','k'], ['c(?=[ei])','c','ch'],
+        ['gh(?=[ei])','c','g'], ['g(?=[ei])','c','j'],
+        ['ea','v','エア'], ['oa','v','オア'],
+        ['â','v','ウ'], ['î','v','ウ'], ['ă','v','ア'], ['j','c','j']
+      ]},
+      es: { gem: false, rules: [
+        ['ll','c','ly'], ['ñ','c','ny'], ['ch','c','ch'], ['h','x'],
+        ['j','c','h'], ['g(?=[ei])','c','h'], ['gu(?=[ei])','c','g'], ['gü','c','gw'],
+        ['c(?=[ei])','c','s'], ['qu','c','k'], ['v','c','b'], ['z','c','s'],
+        ['x','f','クス'], ['y(?=[aeiou])','c','y'], ['y','v','イ']
+      ]},
+      pt: { gem: false, rules: [
+        ['lh','c','ly'], ['nh','c','ny'],
+        ['ão','v','アン'], ['ã','v','アン'], ['õ','v','オン'],
+        ['am(?=[^aeiou]|$)','v','アン'], ['an(?=[^aeiou]|$)','v','アン'],
+        ['em(?=[^aeiou]|$)','v','エン'], ['en(?=[^aeiou]|$)','v','エン'],
+        ['im(?=[^aeiou]|$)','v','イン'], ['in(?=[^aeiou]|$)','v','イン'],
+        ['om(?=[^aeiou]|$)','v','オン'], ['on(?=[^aeiou]|$)','v','オン'],
+        ['um(?=[^aeiou]|$)','v','ウン'], ['un(?=[^aeiou]|$)','v','ウン'],
+        ['ch','c','sh'], ['x','c','sh'], ['j','c','j'], ['g(?=[ei])','c','j'],
+        ['c(?=[ei])','c','s'], ['ç','c','s'], ['h','x'],
+        ['qu(?=[ei])','c','k'], ['qu','c','kw'], ['gu(?=[ei])','c','g'],
+        ['ou','v','オー'], ['ei','v','エイ'],
+        ['m$','f','ン'], ['o$','v','ウ'], ['e$','v','イ']
+      ]}
+    };
+
+    /* ルールのコンパイル（ラテン文字言語には共通デフォルトを後ろに足す） */
+    var COMPILED = {};
+    Object.keys(LANG_RULES).forEach(function (code) {
+      var def = LANG_RULES[code];
+      var all = def.rules.slice();
+      if (code !== 'ru' && code !== 'el') all = all.concat(ACCENT_DEFAULTS, LETTER_DEFAULTS);
+      COMPILED[code] = {
+        gem: def.gem,
+        rules: all.map(function (r) {
+          return { re: new RegExp('^(?:' + r[0] + ')'), t: r[1], v: r[2] };
+        })
+      };
+    });
+
+    /* 英語の定着カタカナ辞書を引く（複数形は単数形の読みを流用。例: stars → スター） */
+    function enExceptionWord(w) {
+      if (Object.prototype.hasOwnProperty.call(EN_EXCEPTIONS, w)) return EN_EXCEPTIONS[w];
+      if (w.length > 2 && w.charAt(w.length - 1) === 's') {
+        var singular = w.slice(0, -1);
+        if (Object.prototype.hasOwnProperty.call(EN_EXCEPTIONS, singular)) return EN_EXCEPTIONS[singular];
+      }
+      return null;
+    }
+
+    /* 英文全体が辞書で解決できる時だけ、辞書読みを返す（1語でも外れたら null） */
+    function enExceptionKana(text) {
+      var parts = String(text).split(/[\s\-'’ʼ\/]+/).filter(function (s) { return s.length; });
+      if (!parts.length) return null;
+      var out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var k = enExceptionWord(parts[i].toLowerCase());
+        if (!k) return null;
+        out.push(k);
+      }
+      return out.join('・');
+    }
+
+    function convertWord(word, code) {
+      var conf = COMPILED[code];
+      if (!conf) return '';
+      var w = word.toLowerCase();
+      if (code === 'en') {
+        /* 例外辞書が最優先。一致したら、そのまま正しい読みとして返す */
+        var ex = enExceptionWord(w);
+        if (ex) return ex;
+        /* 有声の s: 母音に挟まれた s と、母音＋語末 -se の s は「ズ」になる
+           （rose / nose / wise など）。z に置き換えてから通常変換する */
+        w = w.replace(/([aeiou])s([aeiou])/g, '$1z$2')
+             .replace(/([aeiou])se$/g, '$1ze');
+      }
+      if (code === 'el') w = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var tokens = [], pos = 0, guard = 0;
+      while (pos < w.length && guard++ < 500) {
+        var rest = w.slice(pos), hit = null, i, m;
+        for (i = 0; i < conf.rules.length; i++) {
+          m = conf.rules[i].re.exec(rest);
+          if (m && m[0].length > 0) { hit = { len: m[0].length, t: conf.rules[i].t, v: conf.rules[i].v }; break; }
+        }
+        if (hit) { tokens.push(hit); pos += hit.len; }
+        else pos += 1; /* 対応表にない文字は読み飛ばす */
+      }
+      return assemble(tokens, conf.gem);
+    }
+
+    function toKatakana(text, code) {
+      var parts = String(text).split(/[\s\-'’ʼ\/]+/).filter(function (s) { return s.length; });
+      var out = parts.map(function (p) { return convertWord(p, code); }).filter(function (s) { return s.length; });
+      return out.join('・');
+    }
+
+    /* =========================================================
+       Wiktionary IPA取得
+       英語版で該当言語セクションのIPAを引き、無ければ現地語版を試す。
+       ラテン語は古典式、ギリシャ語は現代語の発音を優先する。
+       結果（失敗含む）はセッション内キャッシュで再利用する。
+       ========================================================= */
+    var IPA_SECTIONS = {
+      en: ['English'], fr: ['French'], it: ['Italian'], la: ['Latin'],
+      de: ['German'], ru: ['Russian'], fi: ['Finnish'], sv: ['Swedish'],
+      no: ['Norwegian Bokmål', 'Norwegian', 'Norwegian Nynorsk'],
+      is: ['Icelandic'], el: ['Greek'], cy: ['Welsh'], ro: ['Romanian'],
+      es: ['Spanish'], pt: ['Portuguese']
+    };
+    var LOCAL_WIKI = {
+      fr: 'fr', it: 'it', la: 'la', de: 'de', ru: 'ru', fi: 'fi', sv: 'sv',
+      no: 'no', is: 'is', el: 'el', cy: 'cy', ro: 'ro', es: 'es', pt: 'pt'
+    };
+    var ipaCache = {};
+
+    function wikiWikitext(domain, page) {
+      var url = 'https://' + domain + '.wiktionary.org/w/api.php?action=parse&page=' +
+        encodeURIComponent(page) + '&prop=wikitext&format=json&origin=*&redirects=1';
+      function attempt() {
+        return fetchJsonWithTimeout(url, 9000).then(function (data) {
+          if (data && data.parse && data.parse.wikitext && data.parse.wikitext['*']) {
+            return data.parse.wikitext['*'];
+          }
+          return null; /* ページ自体が無い場合は再試行しない */
+        });
+      }
+      return attempt().catch(function () {
+        /* 通信失敗や429の時だけ、少し間を置いて1回再試行する */
+        return new Promise(function (resolve) { setTimeout(resolve, 700); })
+          .then(attempt)
+          .catch(function () { return null; });
+      });
+    }
+
+    /* wikitextからIPA候補を出現順に集める（{{IPA}}・{{pron}}・素の /.../ 表記） */
+    function extractIpas(text) {
+      var found = [], m, i;
+      var reTpl = /\{\{IPA\|([^}]*)\}\}/g;
+      while ((m = reTpl.exec(text)) !== null) {
+        var args = m[1].split('|');
+        for (i = 0; i < args.length; i++) {
+          var a = args[i].trim();
+          var mm = /^\/([^/]+)\/$/.exec(a) || /^\[([^\]]+)\]$/.exec(a);
+          if (mm) found.push({ idx: m.index, ipa: mm[1], phonemic: a.charAt(0) === '/' });
+        }
+      }
+      var rePron = /\{\{pron\|([^}|]+)/g;
+      while ((m = rePron.exec(text)) !== null) {
+        var p = m[1].trim().replace(/^\/|\/$/g, '');
+        if (p && p.length <= 48 && !/[<>{}]/.test(p)) found.push({ idx: m.index, ipa: p, phonemic: true });
+      }
+      var reBare = /\/([^/\n<>|{}=]{2,48})\//g;
+      while ((m = reBare.exec(text)) !== null) {
+        var s = m[1];
+        if (/https?:|www\.|\.org|\.com/.test(s)) continue;
+        if (!/[a-zA-Zɑɛɪɔʊəæɐøœʃʒθðŋɣçɾɹ]/.test(s)) continue;
+        /* URLやファイル名などの誤検出を避ける: 記号・数字混じりは除外し、
+           IPA特有の文字を含むか、発音の文脈の行にあるものだけ拾う */
+        if (/[%_#<>{}]/.test(s) || /[0-9]/.test(s)) continue;
+        var ls = text.lastIndexOf('\n', m.index) + 1;
+        var le = text.indexOf('\n', m.index);
+        var line = text.slice(ls, le === -1 ? text.length : le);
+        if (!/[ːˈˌæɛɪɔʊəɑɒøœʃʒθðŋɣçɾɹʁʎɲʑʂʐɕβɸχħɦʋɱɳʈɖ]/.test(s) && !/IPA|pronunc/i.test(line)) continue;
+        found.push({ idx: m.index, ipa: s, phonemic: true });
+      }
+      found.sort(function (a, b) { return a.idx - b.idx; });
+      var seen = {}, out = [];
+      found.forEach(function (f) { if (!seen[f.ipa]) { seen[f.ipa] = 1; out.push(f); } });
+      return out;
+    }
+
+    function firstIpa(list) {
+      for (var i = 0; i < list.length; i++) if (list[i].phonemic) return list[i].ipa;
+      return list.length ? list[0].ipa : null;
+    }
+
+    function findSection(wikitext, names) {
+      var re = /^==([^=]+)==[ \t]*$/gm, heads = [], m;
+      while ((m = re.exec(wikitext)) !== null) {
+        heads.push({ name: m[1].trim(), start: m.index, end: re.lastIndex });
+      }
+      for (var i = 0; i < heads.length; i++) {
+        if (names.indexOf(heads[i].name) !== -1) {
+          var end = (i + 1 < heads.length) ? heads[i + 1].start : wikitext.length;
+          return wikitext.slice(heads[i].end, end);
+        }
+      }
+      return null;
+    }
+
+    /* ラテン語: {{la-IPA|rosā}} のように長音記号付き綴りで発音を示す形式がある。
+       古典式の音に直した擬似IPAにして、IPA変換に通す */
+    function latinPseudoIpa(w) {
+      var s = String(w).toLowerCase().trim();
+      if (!s || /[\s=|]/.test(s)) return null;
+      s = s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/ch/g, 'k').replace(/rh/g, 'r');
+      s = s.replace(/qu/g, 'kw');
+      s = s.replace(/ae/g, 'aj').replace(/oe/g, 'oj');
+      s = s.replace(/i(?=[aeiouāēīōūȳ])/g, 'j');
+      s = s.replace(/v/g, 'w').replace(/c/g, 'k').replace(/x/g, 'ks');
+      s = s.replace(/ā/g, 'aː').replace(/ē/g, 'eː').replace(/ī/g, 'iː')
+           .replace(/ō/g, 'oː').replace(/ū/g, 'uː').replace(/ȳ/g, 'yː');
+      return s;
+    }
+
+    function pickIpaFromSection(section, code) {
+      if (code === 'la') {
+        /* ラテン語は古典式（Classicalと明記された行）を優先 */
+        var lines = section.split('\n');
+        for (var i = 0; i < lines.length; i++) {
+          if (/classical/i.test(lines[i])) {
+            var li = extractIpas(lines[i]);
+            if (li.length) return firstIpa(li);
+          }
+        }
+        var direct = firstIpa(extractIpas(section));
+        if (direct) return direct;
+        var laRe = /\{\{la-IPA\|([^}|]+)\}\}/g, lm;
+        while ((lm = laRe.exec(section)) !== null) {
+          var pseudo = latinPseudoIpa(lm[1]);
+          if (pseudo) return pseudo;
+        }
+        return null;
+      }
+      /* ギリシャ語セクションの先頭IPAは現代語の発音（現代語を優先） */
+      return firstIpa(extractIpas(section));
+    }
+
+    function fetchIpaSingle(word, code) {
+      var key = code + '|' + word.toLowerCase();
+      if (ipaCache[key]) return ipaCache[key];
+      var p = wikiWikitext('en', word).then(function (wt) {
+        if (!wt && word !== word.toLowerCase()) return wikiWikitext('en', word.toLowerCase());
+        return wt;
+      }).then(function (wt) {
+        if (wt) {
+          var sec = findSection(wt, IPA_SECTIONS[code] || []);
+          if (sec) {
+            var ipa = pickIpaFromSection(sec, code);
+            if (ipa) return ipa;
+          }
+        }
+        var local = LOCAL_WIKI[code];
+        if (!local) return null;
+        return wikiWikitext(local, word).then(function (wt2) {
+          if (!wt2) return null;
+          return firstIpa(extractIpas(wt2));
+        });
+      }).catch(function () { return null; });
+      ipaCache[key] = p;
+      return p;
+    }
+
+    /* 複合語・フレーズは単語ごとに引き、全て揃った時だけIPA読みを採用する */
+    function fetchIpa(text, code) {
+      var parts = String(text).split(/[\s\-'’ʼ\/]+/).filter(function (s) { return s.length; });
+      if (!parts.length) return Promise.resolve(null);
+      if (parts.length === 1) return fetchIpaSingle(parts[0], code);
+      return Promise.all(parts.map(function (p) { return fetchIpaSingle(p, code); })).then(function (ipas) {
+        for (var i = 0; i < ipas.length; i++) if (!ipas[i]) return null;
+        return ipas;
+      });
+    }
+
+    /* =========================================================
+       IPA → カタカナ変換
+       ːは長音「ー」（子音の後では促音「ッ」）、強勢記号は無視、
+       鼻母音は母音＋「ン」、特殊音は近い音に落とす。
+       ========================================================= */
+    var IPA_VOWEL = {
+      'a': 'ア', 'ɑ': 'ア', 'ɐ': 'ア', 'ɒ': 'オ',
+      'e': 'エ', 'ɛ': 'エ', 'æ': 'ア', 'œ': 'エ', 'ø': 'エ', 'ɶ': 'エ',
+      'i': 'イ', 'ɪ': 'イ', 'ɨ': 'イ',
+      'y': 'ユ', 'ʏ': 'ユ',
+      'u': 'ウ', 'ʊ': 'ウ', 'ɯ': 'ウ', 'ɵ': 'ウ',
+      'o': 'オ', 'ɔ': 'オ',
+      'ə': 'ア', 'ɘ': 'ア', 'ɜ': 'ア'
+    };
+    var IPA_DIPH = {
+      'aɪ': ['ア', 'イ'], 'aʊ': ['ア', 'ウ'], 'ɔɪ': ['オ', 'イ'], 'ɔʏ': ['オ', 'イ'],
+      'eɪ': ['エ', 'イ'], 'oʊ': ['オ', 'ウ'], 'əʊ': ['オ', 'ウ'], 'ou': ['オ', 'ウ'],
+      'ɪə': ['イ', 'ア'], 'eə': ['エ', 'ア'], 'ʊə': ['ウ', 'ア'], 'ɔə': ['オ', 'ア']
+    };
+    var IPA_CONS2 = { 'tʃ': 'ch', 'dʒ': 'j', 'ts': 'ts', 'dz': 'z', 'tɕ': 'ch', 'dʑ': 'j' };
+    var IPA_CONS = {
+      'p': 'p', 'b': 'b', 't': 't', 'd': 'd', 'k': 'k', 'ɡ': 'g', 'g': 'g',
+      'f': 'f', 'v': 'v', 's': 's', 'z': 'z', 'ʃ': 'sh', 'ʒ': 'j',
+      'x': 'h', 'χ': 'h', 'ħ': 'h', 'h': 'h', 'ɦ': 'h', 'ɣ': 'g', 'ç': 'h',
+      'θ': 's', 'ð': 'z', 'ɸ': 'f', 'β': 'v',
+      'm': 'm', 'n': 'n', 'ɲ': 'ny',
+      'l': 'l', 'ɬ': 'l', 'ɫ': 'l', 'ʎ': 'ly',
+      'r': 'r', 'ɾ': 'r', 'ɹ': 'r', 'ʀ': 'r', 'ʁ': 'r',
+      'ʂ': 'sh', 'ʐ': 'j', 'ʈ': 't', 'ɖ': 'd', 'c': 'k', 'ɟ': 'g',
+      'ɕ': 'sh', 'ʑ': 'j', 'w': 'w', 'ʍ': 'w', 'ɥ': 'w', 'ɧ': 'sh', 'ʝ': 'j'
+    };
+    var GLIDE_LETTER = { 'ア': 'a', 'ウ': 'u', 'エ': 'e', 'オ': 'o' };
+
+    function tokenizeIpa(ipa) {
+      var s = String(ipa)
+        .replace(/[\[\]\/()]/g, '')
+        .replace(/:/g, 'ː')
+        .replace(/ã/g, 'ã')
+        .replace(/õ/g, 'õ')
+        .replace(/͡/g, '')
+        .replace(/[ˈˌ.\s]/g, '');
+      var ph = [], i = 0;
+      while (i < s.length) {
+        var two = s.substr(i, 2), one = s.charAt(i);
+        if (IPA_DIPH[two]) { ph.push({ dip: IPA_DIPH[two] }); i += 2; continue; }
+        if (IPA_CONS2[two]) { ph.push({ c: IPA_CONS2[two] }); i += 2; continue; }
+        if (one === 'ŋ') { ph.push({ ng: true }); i++; continue; }
+        if (IPA_CONS[one]) {
+          var tok = { c: IPA_CONS[one] };
+          if (s.charAt(i + 1) === 'ʲ') { tok.pal = true; i++; }
+          if (s.charAt(i + 1) === '̩') { tok.syl = true; i++; }
+          ph.push(tok); i++; continue;
+        }
+        if (one === 'j') { ph.push({ j: true }); i++; continue; }
+        if (IPA_VOWEL[one]) {
+          var vt = { v: IPA_VOWEL[one] };
+          if (s.charAt(i + 1) === '̃') { vt.nasal = true; i++; }
+          ph.push(vt); i++; continue;
+        }
+        if (one === 'ː') { ph.push({ long: true }); i++; continue; }
+        i++; /* ʔ・ʰ などは読み飛ばす */
+      }
+      return ph;
+    }
+
+    function ipaToKatakana(ipa, code) {
+      var ph = tokenizeIpa(ipa);
+      var out = [], pending = null;
+      function flushPending() {
+        if (!pending) return;
+        out.push((pending.gem ? 'ッ' : '') + (STANDALONE[pending.key] || ''));
+        pending = null;
+      }
+      function emitVowel(vk, nasal) {
+        if (pending) {
+          var base;
+          if (pending.pal && GLIDE_LETTER[vk] && GLIDES[pending.key]) {
+            base = GLIDES[pending.key][GLIDE_IDX[GLIDE_LETTER[vk]]];
+          } else {
+            base = syllable(pending.key, vk);
+          }
+          out.push((pending.gem ? 'ッ' : '') + base);
+          pending = null;
+        } else out.push(vk);
+        if (nasal) out.push('ン');
+      }
+      for (var i = 0; i < ph.length; i++) {
+        var tk = ph[i];
+        if (tk.c) {
+          if (pending && pending.key === tk.c && !tk.syl) {
+            /* 同じ子音の重なり（伊・羅などの長子音）は促音にする */
+            pending.gem = true;
+            if (tk.pal) pending.pal = true;
+          } else {
+            flushPending();
+            pending = { key: tk.c, pal: !!tk.pal, gem: false };
+            if (tk.syl) flushPending();
+          }
+        } else if (tk.ng) {
+          flushPending();
+          out.push('ン');
+        } else if (tk.j) {
+          var nx = ph[i + 1];
+          if (nx && nx.v && GLIDE_LETTER[nx.v]) {
+            if (pending) {
+              out.push((pending.gem ? 'ッ' : '') + GLIDES[pending.key][GLIDE_IDX[GLIDE_LETTER[nx.v]]]);
+              pending = null;
+            } else out.push(GLIDE_STANDALONE[GLIDE_LETTER[nx.v]]);
+            if (nx.nasal) out.push('ン');
+            i++;
+          } else if (nx && nx.v) {
+            emitVowel(nx.v, nx.nasal);
+            i++;
+          } else { flushPending(); out.push('イ'); }
+        } else if (tk.dip) {
+          if (pending) { emitVowel(tk.dip[0], false); out.push(tk.dip[1]); }
+          else out.push(tk.dip[0] + tk.dip[1]);
+        } else if (tk.v) {
+          emitVowel(tk.v, tk.nasal);
+        } else if (tk.long) {
+          if (pending) pending.gem = true;
+          else if (out.length) {
+            var last = out[out.length - 1];
+            if (last !== 'ン' && last.charAt(last.length - 1) !== 'ー') out[out.length - 1] = last + 'ー';
+          }
+        }
+      }
+      flushPending();
+      return out.join('');
+    }
+
+    /* 読みの決定:
+       英語は 定着カタカナ辞書 ＞ IPA ＞ 綴り規則 の順。
+       それ以外の言語は IPA ＞ 綴り規則（推定） の順。
+       戻り値の src は 'dict'（定着カタカナ）/ 'ipa'（発音記号から変換）/ 'est'（推定） */
+    function kanaForWord(translated, code) {
+      if (code === 'en') {
+        var dictKana = enExceptionKana(translated);
+        if (dictKana) return Promise.resolve({ kana: dictKana, src: 'dict' });
+      }
+      return fetchIpa(translated, code).then(function (ipa) {
+        if (ipa) {
+          var kana = '';
+          if (Array.isArray(ipa)) {
+            kana = ipa.map(function (x) { return ipaToKatakana(x, code); })
+              .filter(function (s) { return s.length; }).join('・');
+          } else {
+            kana = ipaToKatakana(ipa, code);
+          }
+          if (kana) return { kana: kana, src: 'ipa' };
+        }
+        return { kana: toKatakana(translated, code), src: 'est' };
+      }).catch(function () {
+        return { kana: toKatakana(translated, code), src: 'est' };
+      });
+    }
+
+    /* =========================================================
+       内蔵辞書（オフライン）
+       名付けでよく使う日本語83語を、15言語分のスペルとカタカナ読みで
+       ページ内に持つ。通信が塞がれた環境（アプリ内ブラウザや
+       通信制限など）でも、この単語はネットワークなしで表示できる。
+       配列の並びは LANGS と同じ: en fr it la de ru fi sv no is el cy ro es pt
+       ========================================================= */
+    var OFFLINE_DICT = {
+      "星": [["star", "スター"], ["étoile", "エトワール"], ["stella", "ステッラ"], ["stella", "ステッラ"], ["Stern", "シュテルン"], ["звезда", "ズヴェズダ"], ["tähti", "テフティ"], ["stjärna", "シェールナ"], ["stjerne", "スティエーネ"], ["stjarna", "スティアルナ"], ["αστέρι", "アステーリ"], ["seren", "セレン"], ["stea", "ステア"], ["estrella", "エストレージャ"], ["estrela", "エストレーラ"]],
+      "月": [["moon", "ムーン"], ["lune", "リュヌ"], ["luna", "ルーナ"], ["luna", "ルーナ"], ["Mond", "モーント"], ["луна", "ルナ"], ["kuu", "クー"], ["måne", "モーネ"], ["måne", "モーネ"], ["tungl", "トゥングル"], ["φεγγάρι", "フェンガーリ"], ["lleuad", "ルアイアド"], ["lună", "ルーナ"], ["luna", "ルーナ"], ["lua", "ルア"]],
+      "薔薇": [["rose", "ローズ"], ["rose", "ローズ"], ["rosa", "ローザ"], ["rosa", "ローサ"], ["Rose", "ローゼ"], ["роза", "ローザ"], ["ruusu", "ルース"], ["ros", "ルース"], ["rose", "ルーセ"], ["rós", "ロウス"], ["τριαντάφυλλο", "トリアンダフィロ"], ["rhosyn", "ロシン"], ["trandafir", "トゥランダフィル"], ["rosa", "ローサ"], ["rosa", "ローザ"]],
+      "花": [["flower", "フラワー"], ["fleur", "フルール"], ["fiore", "フィオーレ"], ["flos", "フロース"], ["Blume", "ブルーメ"], ["цветок", "ツヴェトーク"], ["kukka", "クッカ"], ["blomma", "ブルンマ"], ["blomst", "ブロムスト"], ["blóm", "ブローム"], ["λουλούδι", "ルルーディ"], ["blodyn", "ブロディン"], ["floare", "フロアーレ"], ["flor", "フロール"], ["flor", "フロール"]],
+      "雪": [["snow", "スノウ"], ["neige", "ネージュ"], ["neve", "ネーヴェ"], ["nix", "ニクス"], ["Schnee", "シュネー"], ["снег", "スニェーク"], ["lumi", "ルミ"], ["snö", "スヌー"], ["snø", "スヌー"], ["snjór", "スニョウル"], ["χιόνι", "ヒョーニ"], ["eira", "エイラ"], ["zăpadă", "ザパーダ"], ["nieve", "ニエベ"], ["neve", "ネヴィ"]],
+      "影": [["shadow", "シャドウ"], ["ombre", "オンブル"], ["ombra", "オンブラ"], ["umbra", "ウンブラ"], ["Schatten", "シャッテン"], ["тень", "テン"], ["varjo", "ヴァルヨ"], ["skugga", "スクッガ"], ["skygge", "シュッゲ"], ["skuggi", "スクッギ"], ["σκιά", "スキア"], ["cysgod", "クスゴド"], ["umbră", "ウンブラ"], ["sombra", "ソンブラ"], ["sombra", "ソンブラ"]],
+      "光": [["light", "ライト"], ["lumière", "リュミエール"], ["luce", "ルーチェ"], ["lux", "ルクス"], ["Licht", "リヒト"], ["свет", "スヴェト"], ["valo", "ヴァロ"], ["ljus", "ユース"], ["lys", "リュース"], ["ljós", "リョウス"], ["φως", "フォス"], ["golau", "ゴライ"], ["lumină", "ルミーナ"], ["luz", "ルス"], ["luz", "ルス"]],
+      "夜": [["night", "ナイト"], ["nuit", "ニュイ"], ["notte", "ノッテ"], ["nox", "ノクス"], ["Nacht", "ナハト"], ["ночь", "ノーチ"], ["yö", "ユオ"], ["natt", "ナット"], ["natt", "ナット"], ["nótt", "ノット"], ["νύχτα", "ニフタ"], ["nos", "ノス"], ["noapte", "ノアプテ"], ["noche", "ノーチェ"], ["noite", "ノイテ"]],
+      "剣": [["sword", "ソード"], ["épée", "エペ"], ["spada", "スパーダ"], ["gladius", "グラディウス"], ["Schwert", "シュヴェルト"], ["меч", "メーチ"], ["miekka", "ミエッカ"], ["svärd", "スヴェード"], ["sverd", "スヴェール"], ["sverð", "スヴェルス"], ["ξίφος", "クシフォス"], ["cleddyf", "クレディフ"], ["spadă", "スパーダ"], ["espada", "エスパーダ"], ["espada", "エスパーダ"]],
+      "翼": [["wing", "ウィング"], ["aile", "エール"], ["ala", "アーラ"], ["ala", "アーラ"], ["Flügel", "フリューゲル"], ["крыло", "クリロー"], ["siipi", "シーピ"], ["vinge", "ヴィンゲ"], ["vinge", "ヴィンゲ"], ["vængur", "ヴァイングル"], ["φτερό", "フテロ"], ["aden", "アデン"], ["aripă", "アリーパ"], ["ala", "アーラ"], ["asa", "アサ"]],
+      "龍": [["dragon", "ドラゴン"], ["dragon", "ドラゴン"], ["drago", "ドラーゴ"], ["draco", "ドラコ"], ["Drache", "ドラーヘ"], ["дракон", "ドラコン"], ["lohikäärme", "ロヒキャールメ"], ["drake", "ドラーケ"], ["drage", "ドラーゲ"], ["dreki", "ドレキ"], ["δράκος", "ドラコス"], ["draig", "ドライグ"], ["dragon", "ドラゴン"], ["dragón", "ドラゴン"], ["dragão", "ドラガォン"]],
+      "海": [["sea", "シー"], ["mer", "メル"], ["mare", "マーレ"], ["mare", "マーレ"], ["Meer", "メーア"], ["море", "モーレ"], ["meri", "メリ"], ["hav", "ハヴ"], ["hav", "ハヴ"], ["haf", "ハヴ"], ["θάλασσα", "タラッサ"], ["môr", "モーア"], ["mare", "マーレ"], ["mar", "マール"], ["mar", "マール"]],
+      "森": [["forest", "フォレスト"], ["forêt", "フォレ"], ["foresta", "フォレスタ"], ["silva", "シルワ"], ["Wald", "ヴァルト"], ["лес", "レス"], ["metsä", "メツァ"], ["skog", "スクーグ"], ["skog", "スクーグ"], ["skógur", "スコーグル"], ["δάσος", "ダソス"], ["coedwig", "コエドウィグ"], ["pădure", "パドゥーレ"], ["bosque", "ボスケ"], ["floresta", "フロレスタ"]],
+      "炎": [["flame", "フレーム"], ["flamme", "フラム"], ["fiamma", "フィアンマ"], ["flamma", "フランマ"], ["Flamme", "フランメ"], ["пламя", "プラミャ"], ["liekki", "リエッキ"], ["låga", "ローガ"], ["flamme", "フランメ"], ["logi", "ローギ"], ["φλόγα", "フロガ"], ["fflam", "フラム"], ["flacără", "フラカラ"], ["llama", "ジャーマ"], ["chama", "シャマ"]],
+      "氷": [["ice", "アイス"], ["glace", "グラス"], ["ghiaccio", "ギアッチョ"], ["glacies", "グラキエス"], ["Eis", "アイス"], ["лёд", "リョド"], ["jää", "ヤー"], ["is", "イース"], ["is", "イース"], ["ís", "イース"], ["πάγος", "パゴス"], ["iâ", "ヤー"], ["gheață", "ギャツァ"], ["hielo", "イエロ"], ["gelo", "ジェロ"]],
+      "夢": [["dream", "ドリーム"], ["rêve", "レヴ"], ["sogno", "ソンニョ"], ["somnium", "ソムニウム"], ["Traum", "トラウム"], ["сон", "ソン"], ["uni", "ウニ"], ["dröm", "ドレム"], ["drøm", "ドルム"], ["draumur", "ドレイムル"], ["όνειρο", "オニロ"], ["breuddwyd", "ブレイスウィド"], ["vis", "ビス"], ["sueño", "スエニョ"], ["sonho", "ソーニョ"]],
+      "太陽": [["sun", "サン"], ["soleil", "ソレイユ"], ["sole", "ソーレ"], ["sol", "ソール"], ["Sonne", "ゾンネ"], ["солнце", "ソンツェ"], ["aurinko", "アウリンコ"], ["sol", "スール"], ["sol", "スール"], ["sól", "ソウル"], ["ήλιος", "イリオス"], ["haul", "ハイル"], ["soare", "ソアーレ"], ["sol", "ソル"], ["sol", "ソル"]],
+      "空": [["sky", "スカイ"], ["ciel", "シエル"], ["cielo", "チェーロ"], ["caelum", "カエルム"], ["Himmel", "ヒンメル"], ["небо", "ネーボ"], ["taivas", "タイヴァス"], ["himmel", "ヒンメル"], ["himmel", "ヒンメル"], ["himinn", "ヒミン"], ["ουρανός", "ウラノス"], ["awyr", "アウィル"], ["cer", "チェル"], ["cielo", "シエロ"], ["céu", "セウ"]],
+      "雨": [["rain", "レイン"], ["pluie", "プリュイ"], ["pioggia", "ピオッジャ"], ["pluvia", "プルウィア"], ["Regen", "レーゲン"], ["дождь", "ドーシチ"], ["sade", "サデ"], ["regn", "レングン"], ["regn", "レイン"], ["rigning", "リグニング"], ["βροχή", "ヴロヒ"], ["glaw", "グラウ"], ["ploaie", "プロアイエ"], ["lluvia", "ジュビア"], ["chuva", "シュヴァ"]],
+      "風": [["wind", "ウィンド"], ["vent", "ヴァン"], ["vento", "ヴェント"], ["ventus", "ヴェントゥス"], ["Wind", "ヴィント"], ["ветер", "ヴェーテル"], ["tuuli", "トゥーリ"], ["vind", "ヴィンド"], ["vind", "ヴィン"], ["vindur", "ヴィンドゥル"], ["άνεμος", "アネモス"], ["gwynt", "グウィント"], ["vânt", "ヴント"], ["viento", "ヴィエント"], ["vento", "ヴェント"]],
+      "雲": [["cloud", "クラウド"], ["nuage", "ニュアージュ"], ["nuvola", "ヌーヴォラ"], ["nubes", "ヌベス"], ["Wolke", "ヴォルケ"], ["облако", "オブラコ"], ["pilvi", "ピルヴィ"], ["moln", "モルン"], ["sky", "シュー"], ["ský", "スキ"], ["σύννεφο", "シンネフォ"], ["cwmwl", "クムール"], ["nor", "ノール"], ["nube", "ヌーベ"], ["nuvem", "ヌヴェン"]],
+      "川": [["river", "リバー"], ["rivière", "リヴィエール"], ["fiume", "フィウーメ"], ["flumen", "フルーメン"], ["Fluss", "フルス"], ["река", "レカー"], ["joki", "ヨキ"], ["flod", "フルー"], ["elv", "エルヴ"], ["á", "アー"], ["ποτάμι", "ポタミ"], ["afon", "アフォン"], ["râu", "ルー"], ["río", "リーオ"], ["rio", "リオ"]],
+      "水": [["water", "ウォーター"], ["eau", "オー"], ["acqua", "アックア"], ["aqua", "アクア"], ["Wasser", "ヴァッサー"], ["вода", "ヴォダー"], ["vesi", "ヴェシ"], ["vatten", "ヴァッテン"], ["vann", "ヴァン"], ["vatn", "ヴァトン"], ["νερό", "ネロ"], ["dŵr", "ドゥーア"], ["apă", "アーパ"], ["agua", "アグア"], ["água", "アーグァ"]],
+      "火": [["fire", "ファイア"], ["feu", "フ"], ["fuoco", "フオコ"], ["ignis", "イグニス"], ["Feuer", "フォイアー"], ["огонь", "オゴーニ"], ["tuli", "トゥリ"], ["eld", "エルド"], ["ild", "イル"], ["eldur", "エルドゥル"], ["φωτιά", "フォティア"], ["tân", "タン"], ["foc", "フォーク"], ["fuego", "フエーゴ"], ["fogo", "フォーゴ"]],
+      "大地": [["earth", "アース"], ["terre", "テール"], ["terra", "テッラ"], ["terra", "テッラ"], ["Erde", "エールデ"], ["земля", "ゼムリャー"], ["maa", "マー"], ["jord", "ヨード"], ["jord", "ヨード"], ["jörð", "ヨルス"], ["γη", "ギー"], ["daear", "ダエア"], ["pământ", "パムント"], ["tierra", "ティエッラ"], ["terra", "テーラ"]],
+      "葉": [["leaf", "リーフ"], ["feuille", "フイユ"], ["foglia", "フォッリャ"], ["folium", "フォリウム"], ["Blatt", "ブラット"], ["лист", "リスト"], ["lehti", "レフティ"], ["löv", "レーヴ"], ["blad", "ブラ"], ["lauf", "レイフ"], ["φύλλο", "フィロ"], ["deilen", "デイレン"], ["frunză", "フルンザ"], ["hoja", "オハ"], ["folha", "フォリャ"]],
+      "木": [["tree", "ツリー"], ["arbre", "アーブル"], ["albero", "アルベロ"], ["arbor", "アルボル"], ["Baum", "バウム"], ["дерево", "デーレヴォ"], ["puu", "プー"], ["träd", "トレ"], ["tre", "トレ"], ["tré", "トレ"], ["δέντρο", "デンドロ"], ["coeden", "コエデン"], ["copac", "コパク"], ["árbol", "アルボル"], ["árvore", "アルヴォレ"]],
+      "百合": [["lily", "リリー"], ["lys", "リス"], ["giglio", "ジッリョ"], ["lilium", "リリウム"], ["Lilie", "リーリエ"], ["лилия", "リーリヤ"], ["lilja", "リリャ"], ["lilja", "リリャ"], ["lilje", "リリエ"], ["lilja", "リリャ"], ["κρίνος", "クリノス"], ["lili", "リリ"], ["crin", "クリン"], ["lirio", "リーリオ"], ["lírio", "リーリオ"]],
+      "羽": [["feather", "フェザー"], ["plume", "プリューム"], ["piuma", "ピウーマ"], ["pluma", "プルーマ"], ["Feder", "フェーダー"], ["перо", "ペロー"], ["höyhen", "ホイヘン"], ["fjäder", "フィェーデル"], ["fjær", "フィエール"], ["fjöður", "フィョズル"], ["φτερό", "フテロ"], ["pluen", "プリュエン"], ["pană", "パーナ"], ["pluma", "プルーマ"], ["pena", "ペーナ"]],
+      "狼": [["wolf", "ウルフ"], ["loup", "ルー"], ["lupo", "ルーポ"], ["lupus", "ルプス"], ["Wolf", "ヴォルフ"], ["волк", "ヴォルク"], ["susi", "スシ"], ["varg", "ヴァリ"], ["ulv", "ウルヴ"], ["úlfur", "ウルヴル"], ["λύκος", "リコス"], ["blaidd", "ブライズ"], ["lup", "ループ"], ["lobo", "ローボ"], ["lobo", "ローボ"]],
+      "鳥": [["bird", "バード"], ["oiseau", "ワゾー"], ["uccello", "ウッチェッロ"], ["avis", "アヴィス"], ["Vogel", "フォーゲル"], ["птица", "プティツァ"], ["lintu", "リントゥ"], ["fågel", "フォーゲル"], ["fugl", "フール"], ["fugl", "フグル"], ["πουλί", "プリ"], ["aderyn", "アデリン"], ["pasăre", "パサレ"], ["pájaro", "パーハロ"], ["pássaro", "パッサロ"]],
+      "猫": [["cat", "キャット"], ["chat", "シャー"], ["gatto", "ガット"], ["feles", "フェレス"], ["Katze", "カッツェ"], ["кот", "コト"], ["kissa", "キッサ"], ["katt", "カット"], ["katt", "カット"], ["köttur", "コットゥル"], ["γάτα", "ガタ"], ["cath", "カス"], ["pisică", "ピシカ"], ["gato", "ガート"], ["gato", "ガト"]],
+      "蝶": [["butterfly", "バタフライ"], ["papillon", "パピヨン"], ["farfalla", "ファルファッラ"], ["papilio", "パピリオ"], ["Schmetterling", "シュメッターリング"], ["бабочка", "バーボチカ"], ["perhonen", "ペルホネン"], ["fjäril", "フィェーリル"], ["sommerfugl", "ソンメルフール"], ["fiðrildi", "フィズリルディ"], ["πεταλούδα", "ペタルダ"], ["pili-pala", "ピリパラ"], ["fluture", "フルトゥレ"], ["mariposa", "マリポーサ"], ["borboleta", "ボルボレータ"]],
+      "蛇": [["snake", "スネーク"], ["serpent", "セルパン"], ["serpente", "セルペンテ"], ["serpens", "セルペンス"], ["Schlange", "シュランゲ"], ["змея", "ズメヤー"], ["käärme", "キャールメ"], ["orm", "オルム"], ["slange", "スランゲ"], ["snákur", "スナークル"], ["φίδι", "フィディ"], ["neidr", "ネイディル"], ["șarpe", "シャルペ"], ["serpiente", "セルピエンテ"], ["serpente", "セルペンテ"]],
+      "王": [["king", "キング"], ["roi", "ロワ"], ["re", "レ"], ["rex", "レクス"], ["König", "ケーニッヒ"], ["король", "コローリ"], ["kuningas", "クニンガス"], ["kung", "クング"], ["konge", "コンゲ"], ["konungur", "コヌングル"], ["βασιλιάς", "ヴァシリアス"], ["brenin", "ブレニン"], ["rege", "レジェ"], ["rey", "レイ"], ["rei", "レイ"]],
+      "女王": [["queen", "クイーン"], ["reine", "レーヌ"], ["regina", "レジーナ"], ["regina", "レギーナ"], ["Königin", "ケーニギン"], ["королева", "コロレーヴァ"], ["kuningatar", "クニンガタル"], ["drottning", "ドロットニング"], ["dronning", "ドロンニング"], ["drottning", "ドロットニング"], ["βασίλισσα", "ヴァシリッサ"], ["brenhines", "ブレンヒネス"], ["regină", "レジーナ"], ["reina", "レイナ"], ["rainha", "ライーニャ"]],
+      "王子": [["prince", "プリンス"], ["prince", "プランス"], ["principe", "プリンチペ"], ["princeps", "プリンケプス"], ["Prinz", "プリンツ"], ["принц", "プリンツ"], ["prinssi", "プリンシ"], ["prins", "プリンス"], ["prins", "プリンス"], ["prins", "プリンス"], ["πρίγκιπας", "プリンギパス"], ["tywysog", "トゥウソグ"], ["prinț", "プリンツ"], ["príncipe", "プリンシペ"], ["príncipe", "プリンシペ"]],
+      "姫": [["princess", "プリンセス"], ["princesse", "プランセス"], ["principessa", "プリンチペッサ"], ["principissa", "プリンキピッサ"], ["Prinzessin", "プリンツェッシン"], ["принцесса", "プリンツェッサ"], ["prinsessa", "プリンセッサ"], ["prinsessa", "プリンセッサ"], ["prinsesse", "プリンセッセ"], ["prinsessa", "プリンセッサ"], ["πριγκίπισσα", "プリンギピッサ"], ["tywysoges", "トゥウィソゲス"], ["prințesă", "プリンツェーサ"], ["princesa", "プリンセーサ"], ["princesa", "プリンセーザ"]],
+      "騎士": [["knight", "ナイト"], ["chevalier", "シュヴァリエ"], ["cavaliere", "カヴァリエーレ"], ["eques", "エクエス"], ["Ritter", "リッター"], ["рыцарь", "リーツァリ"], ["ritari", "リタリ"], ["riddare", "リッダレ"], ["ridder", "リッデル"], ["riddari", "リッダリ"], ["ιππότης", "イッポティス"], ["marchog", "マルホグ"], ["cavaler", "カヴァレール"], ["caballero", "カバジェーロ"], ["cavaleiro", "カヴァレイロ"]],
+      "魔法": [["magic", "マジック"], ["magie", "マジ"], ["magia", "マジア"], ["magia", "マギア"], ["Magie", "マギー"], ["магия", "マーギヤ"], ["taika", "タイカ"], ["magi", "マギ"], ["magi", "マギー"], ["töfrar", "トゥヴラル"], ["μαγεία", "マギア"], ["hud", "フード"], ["magie", "マジエ"], ["magia", "マヒア"], ["magia", "マジア"]],
+      "天使": [["angel", "エンジェル"], ["ange", "アンジュ"], ["angelo", "アンジェロ"], ["angelus", "アンゲルス"], ["Engel", "エンゲル"], ["ангел", "アンゲル"], ["enkeli", "エンケリ"], ["ängel", "エンゲル"], ["engel", "エンゲル"], ["engill", "エンギル"], ["άγγελος", "アンゲロス"], ["angel", "アンゲル"], ["înger", "インジェル"], ["ángel", "アンヘル"], ["anjo", "アンジョ"]],
+      "悪魔": [["demon", "デーモン"], ["démon", "デモン"], ["demone", "デーモネ"], ["daemon", "ダエモン"], ["Dämon", "デーモン"], ["демон", "デモン"], ["demoni", "デモニ"], ["demon", "デモン"], ["demon", "デーモン"], ["djöfull", "ディョフル"], ["δαίμονας", "デモナス"], ["demon", "デモン"], ["demon", "デモン"], ["demonio", "デモーニオ"], ["demônio", "デモーニオ"]],
+      "魂": [["soul", "ソウル"], ["âme", "アム"], ["anima", "アーニマ"], ["anima", "アニマ"], ["Seele", "ゼーレ"], ["душа", "ドゥシャー"], ["sielu", "シエル"], ["själ", "シェル"], ["sjel", "シェル"], ["sál", "サウル"], ["ψυχή", "プシヒ"], ["enaid", "エナイド"], ["suflet", "スフレト"], ["alma", "アルマ"], ["alma", "アルマ"]],
+      "心": [["heart", "ハート"], ["cœur", "クール"], ["cuore", "クオーレ"], ["cor", "コル"], ["Herz", "ヘルツ"], ["сердце", "セルツェ"], ["sydän", "スュダン"], ["hjärta", "イェルタ"], ["hjerte", "イェルテ"], ["hjarta", "ヒャルタ"], ["καρδιά", "カルディア"], ["calon", "カロン"], ["inimă", "イニマ"], ["corazón", "コラソン"], ["coração", "コラサォン"]],
+      "愛": [["love", "ラブ"], ["amour", "アムール"], ["amore", "アモーレ"], ["amor", "アモル"], ["Liebe", "リーベ"], ["любовь", "リュボーフィ"], ["rakkaus", "ラッカウス"], ["kärlek", "シェーレク"], ["kjærlighet", "シェルリヘート"], ["ást", "アースト"], ["αγάπη", "アガピ"], ["cariad", "カリャド"], ["dragoste", "ドラゴステ"], ["amor", "アモール"], ["amor", "アモール"]],
+      "歌": [["song", "ソング"], ["chanson", "シャンソン"], ["canzone", "カンツォーネ"], ["carmen", "カルメン"], ["Lied", "リート"], ["песня", "ペースニャ"], ["laulu", "ラウル"], ["sång", "ソング"], ["sang", "サング"], ["söngur", "ソングル"], ["τραγούδι", "トラグディ"], ["cân", "カン"], ["cântec", "クンテク"], ["canción", "カンシオン"], ["canção", "カンサォン"]],
+      "声": [["voice", "ヴォイス"], ["voix", "ヴォワ"], ["voce", "ヴォーチェ"], ["vox", "ヴォクス"], ["Stimme", "シュティンメ"], ["голос", "ゴロス"], ["ääni", "アーニ"], ["röst", "レスト"], ["stemme", "ステンメ"], ["rödd", "ルッド"], ["φωνή", "フォニ"], ["llais", "フライス"], ["voce", "ヴォーチェ"], ["voz", "ボス"], ["voz", "ヴォス"]],
+      "血": [["blood", "ブラッド"], ["sang", "サン"], ["sangue", "サングエ"], ["sanguis", "サングイス"], ["Blut", "ブルート"], ["кровь", "クローフィ"], ["veri", "ヴェリ"], ["blod", "ブルー"], ["blod", "ブロード"], ["blóð", "ブローズ"], ["αίμα", "エマ"], ["gwaed", "グワイド"], ["sânge", "スンジェ"], ["sangre", "サングレ"], ["sangue", "サングェ"]],
+      "骨": [["bone", "ボーン"], ["os", "オス"], ["osso", "オッソ"], ["os", "オス"], ["Knochen", "クノーヘン"], ["кость", "コスチ"], ["luu", "ルー"], ["ben", "ベン"], ["bein", "ベイン"], ["bein", "ベイン"], ["κόκαλο", "コカロ"], ["asgwrn", "アスグルン"], ["os", "オス"], ["hueso", "ウエソ"], ["osso", "オッソ"]],
+      "石": [["stone", "ストーン"], ["pierre", "ピエール"], ["pietra", "ピエートラ"], ["lapis", "ラピス"], ["Stein", "シュタイン"], ["камень", "カーメニ"], ["kivi", "キヴィ"], ["sten", "ステン"], ["stein", "ステイン"], ["steinn", "ステイン"], ["πέτρα", "ペトラ"], ["carreg", "カレグ"], ["piatră", "ピアトラ"], ["piedra", "ピエードラ"], ["pedra", "ペードラ"]],
+      "宝石": [["gem", "ジェム"], ["gemme", "ジェム"], ["gemma", "ジェンマ"], ["gemma", "ゲンマ"], ["Edelstein", "エーデルシュタイン"], ["самоцвет", "サモツヴェート"], ["jalokivi", "ヤロキヴィ"], ["ädelsten", "エーデルステーン"], ["edelsten", "エーデルステイン"], ["gimsteinn", "ギムステイン"], ["πετράδι", "ペトラーディ"], ["gem", "ジェム"], ["nestemată", "ネステマータ"], ["gema", "ヘマ"], ["gema", "ジェーマ"]],
+      "金": [["gold", "ゴールド"], ["or", "オル"], ["oro", "オーロ"], ["aurum", "アウルム"], ["Gold", "ゴルト"], ["золото", "ゾロト"], ["kulta", "クルタ"], ["guld", "グルド"], ["gull", "グル"], ["gull", "グル"], ["χρυσός", "フリソス"], ["aur", "アウル"], ["aur", "アウル"], ["oro", "オーロ"], ["ouro", "オウロ"]],
+      "銀": [["silver", "シルバー"], ["argent", "アルジャン"], ["argento", "アルジェント"], ["argentum", "アルゲントゥム"], ["Silber", "ズィルバー"], ["серебро", "セレブロー"], ["hopea", "ホペア"], ["silver", "シルヴェル"], ["sølv", "セルヴ"], ["silfur", "シルヴル"], ["ασήμι", "アシミ"], ["arian", "アリアン"], ["argint", "アルジント"], ["plata", "プラータ"], ["prata", "プラータ"]],
+      "鉄": [["iron", "アイアン"], ["fer", "フェル"], ["ferro", "フェッロ"], ["ferrum", "フェッルム"], ["Eisen", "アイゼン"], ["железо", "ジェレゾ"], ["rauta", "ラウタ"], ["järn", "イェルン"], ["jern", "イェルン"], ["járn", "ヤウルン"], ["σίδερο", "シデロ"], ["haearn", "ハエアーン"], ["fier", "フィエル"], ["hierro", "イエロ"], ["ferro", "フェロ"]],
+      "鏡": [["mirror", "ミラー"], ["miroir", "ミロワール"], ["specchio", "スペッキオ"], ["speculum", "スペクルム"], ["Spiegel", "シュピーゲル"], ["зеркало", "ゼールカロ"], ["peili", "ペイリ"], ["spegel", "スペゲル"], ["speil", "スペイル"], ["spegill", "スペギル"], ["καθρέφτης", "カスレフティス"], ["drych", "ドルフ"], ["oglindă", "オグリンダ"], ["espejo", "エスペーホ"], ["espelho", "エスペーリョ"]],
+      "鍵": [["key", "キー"], ["clé", "クレ"], ["chiave", "キアーヴェ"], ["clavis", "クラヴィス"], ["Schlüssel", "シュリュッセル"], ["ключ", "クリュチ"], ["avain", "アヴァイン"], ["nyckel", "ニュッケル"], ["nøkkel", "ネッケル"], ["lykill", "リキル"], ["κλειδί", "クリディ"], ["allwedd", "アルウェッド"], ["cheie", "ケイエ"], ["llave", "ジャーベ"], ["chave", "シャヴェ"]],
+      "門": [["gate", "ゲート"], ["porte", "ポルト"], ["porta", "ポルタ"], ["porta", "ポルタ"], ["Tor", "トーア"], ["ворота", "ヴォロータ"], ["portti", "ポルッティ"], ["port", "ポルト"], ["port", "ポルト"], ["hlið", "フリズ"], ["πύλη", "ピリ"], ["porth", "ポルス"], ["poartă", "ポアルタ"], ["puerta", "プエルタ"], ["portão", "ポルタォン"]],
+      "塔": [["tower", "タワー"], ["tour", "トゥール"], ["torre", "トッレ"], ["turris", "トゥッリス"], ["Turm", "トゥルム"], ["башня", "バーシナ"], ["torni", "トルニ"], ["torn", "トルン"], ["tårn", "トールン"], ["turn", "トゥルン"], ["πύργος", "ピルゴス"], ["tŵr", "トゥーア"], ["turn", "トゥルン"], ["torre", "トッレ"], ["torre", "トーレ"]],
+      "城": [["castle", "キャッスル"], ["château", "シャトー"], ["castello", "カステッロ"], ["castellum", "カステッルム"], ["Schloss", "シュロス"], ["замок", "ザモク"], ["linna", "リンナ"], ["slott", "スロット"], ["slott", "スロット"], ["kastali", "カスタリ"], ["κάστρο", "カストロ"], ["castell", "カステル"], ["castel", "カステール"], ["castillo", "カスティージョ"], ["castelo", "カステーロ"]],
+      "王冠": [["crown", "クラウン"], ["couronne", "クロンヌ"], ["corona", "コローナ"], ["corona", "コローナ"], ["Krone", "クローネ"], ["корона", "コローナ"], ["kruunu", "クルーヌ"], ["krona", "クローナ"], ["krone", "クローネ"], ["kóróna", "コーローナ"], ["κορώνα", "コローナ"], ["coron", "コロン"], ["coroană", "コロアナ"], ["corona", "コローナ"], ["coroa", "コロア"]],
+      "盾": [["shield", "シールド"], ["bouclier", "ブクリエ"], ["scudo", "スクード"], ["scutum", "スクトゥム"], ["Schild", "シルト"], ["щит", "シチート"], ["kilpi", "キルピ"], ["sköld", "スシェルド"], ["skjold", "ショルド"], ["skjöldur", "スキョルドゥル"], ["ασπίδα", "アスピダ"], ["tarian", "タリアン"], ["scut", "スクト"], ["escudo", "エスクード"], ["escudo", "エスクード"]],
+      "矢": [["arrow", "アロー"], ["flèche", "フレシュ"], ["freccia", "フレッチャ"], ["sagitta", "サギッタ"], ["Pfeil", "プファイル"], ["стрела", "ストレラー"], ["nuoli", "ヌオリ"], ["pil", "ピル"], ["pil", "ピール"], ["ör", "ウル"], ["βέλος", "ヴェロス"], ["saeth", "サエス"], ["săgeată", "サジェアタ"], ["flecha", "フレーチャ"], ["flecha", "フレーシャ"]],
+      "槍": [["spear", "スピア"], ["lance", "ランス"], ["lancia", "ランチャ"], ["hasta", "ハスタ"], ["Speer", "シュペーア"], ["копьё", "コピョー"], ["keihäs", "ケイハス"], ["spjut", "スピュート"], ["spyd", "スピュード"], ["spjót", "スピョート"], ["δόρυ", "ドリ"], ["gwaywffon", "グワイウフォン"], ["lance", "ランチェ"], ["lanza", "ランサ"], ["lança", "ランサ"]],
+      "本": [["book", "ブック"], ["livre", "リーヴル"], ["libro", "リーブロ"], ["liber", "リベル"], ["Buch", "ブーホ"], ["книга", "クニーガ"], ["kirja", "キリャ"], ["bok", "ボーク"], ["bok", "ブーク"], ["bók", "ボーク"], ["βιβλίο", "ヴィヴリオ"], ["llyfr", "ルヴル"], ["carte", "カールテ"], ["libro", "リーブロ"], ["livro", "リーヴロ"]],
+      "秘密": [["secret", "シークレット"], ["secret", "スクレ"], ["segreto", "セグレト"], ["secretum", "セクレトゥム"], ["Geheimnis", "ゲハイムニス"], ["тайна", "タイナ"], ["salaisuus", "サライスース"], ["hemlighet", "ヘムリヒェート"], ["hemmelighet", "ヘンメリヘート"], ["leyndarmál", "レインダルマール"], ["μυστικό", "ミスティコ"], ["cyfrinach", "クフリナフ"], ["secret", "セクレート"], ["secreto", "セクレート"], ["segredo", "セグレード"]],
+      "運命": [["fate", "フェイト"], ["destin", "デスタン"], ["destino", "デスティーノ"], ["fatum", "ファトゥム"], ["Schicksal", "シックザール"], ["судьба", "スドバ"], ["kohtalo", "コフタロ"], ["öde", "オーデ"], ["skjebne", "シェブネ"], ["örlög", "ウルルグ"], ["μοίρα", "ミラ"], ["tynged", "トゥンゲッド"], ["destin", "デスティン"], ["destino", "デスティーノ"], ["destino", "デスティーノ"]],
+      "永遠": [["eternity", "エターニティ"], ["éternité", "エテルニテ"], ["eternità", "エテルニタ"], ["aeternitas", "アエテルニタス"], ["Ewigkeit", "エーヴィヒカイト"], ["вечность", "ヴェーチノスチ"], ["ikuisuus", "イクイスース"], ["evighet", "エーヴィヘート"], ["evighet", "エーヴィヘート"], ["eilífð", "エイリーフス"], ["αιωνιότητα", "エオニオティタ"], ["tragwyddoldeb", "トラグウィドルデブ"], ["eternitate", "エテルニターテ"], ["eternidad", "エテルニダード"], ["eternidade", "エテルニダーデ"]],
+      "闇": [["darkness", "ダークネス"], ["ténèbres", "テネーブル"], ["tenebre", "テーネブレ"], ["tenebrae", "テネブラエ"], ["Dunkelheit", "ドゥンケルハイト"], ["тьма", "チマ"], ["pimeys", "ピメイス"], ["mörker", "モルケル"], ["mørke", "モルケ"], ["myrkur", "ミルクル"], ["σκοτάδι", "スコタディ"], ["tywyllwch", "トゥウィルフ"], ["întuneric", "イントゥネリク"], ["oscuridad", "オスクリダード"], ["escuridão", "エスクリダォン"]],
+      "霧": [["fog", "フォグ"], ["brouillard", "ブルイヤール"], ["nebbia", "ネッビア"], ["nebula", "ネブラ"], ["Nebel", "ネーベル"], ["туман", "トゥマン"], ["sumu", "スム"], ["dimma", "ディンマ"], ["tåke", "トーケ"], ["þoka", "ソカ"], ["ομίχλη", "オミフリ"], ["niwl", "ニュル"], ["ceață", "チャツァ"], ["niebla", "ニエーブラ"], ["névoa", "ネーヴォア"]],
+      "雷": [["thunder", "サンダー"], ["tonnerre", "トネール"], ["tuono", "トゥオーノ"], ["tonitrus", "トニトルス"], ["Donner", "ドンナー"], ["гром", "グロム"], ["ukkonen", "ウッコネン"], ["åska", "オスカ"], ["torden", "トルデン"], ["þruma", "スルマ"], ["βροντή", "ヴロンディ"], ["taran", "タラン"], ["tunet", "トゥネット"], ["trueno", "トゥルエーノ"], ["trovão", "トロヴァォン"]],
+      "虹": [["rainbow", "レインボー"], ["arc-en-ciel", "アルカンシエル"], ["arcobaleno", "アルコバレーノ"], ["iris", "イーリス"], ["Regenbogen", "レーゲンボーゲン"], ["радуга", "ラドゥガ"], ["sateenkaari", "サテーンカーリ"], ["regnbåge", "レグンボーゲ"], ["regnbue", "レインブエ"], ["regnbogi", "レグンボギ"], ["ίριδα", "イーリダ"], ["enfys", "エンヴィス"], ["curcubeu", "クルクベウ"], ["arcoíris", "アルコイーリス"], ["arco-íris", "アルコイーリス"]],
+      "春": [["spring", "スプリング"], ["printemps", "プランタン"], ["primavera", "プリマヴェーラ"], ["ver", "ヴェル"], ["Frühling", "フリューリング"], ["весна", "ヴェスナー"], ["kevät", "ケヴァト"], ["vår", "ヴォーア"], ["vår", "ヴォール"], ["vor", "ヴォル"], ["άνοιξη", "アニクシ"], ["gwanwyn", "グワヌウィン"], ["primăvară", "プリマヴァーラ"], ["primavera", "プリマベーラ"], ["primavera", "プリマヴェーラ"]],
+      "夏": [["summer", "サマー"], ["été", "エテ"], ["estate", "エスターテ"], ["aestas", "アエスタス"], ["Sommer", "ゾンマー"], ["лето", "レータ"], ["kesä", "ケサ"], ["sommar", "ソンマー"], ["sommer", "ソンメル"], ["sumar", "スマル"], ["καλοκαίρι", "カロケリ"], ["haf", "ハヴ"], ["vară", "ヴァーラ"], ["verano", "ベラーノ"], ["verão", "ヴェラォン"]],
+      "秋": [["autumn", "オータム"], ["automne", "オトンヌ"], ["autunno", "アウトゥンノ"], ["autumnus", "アウトゥムヌス"], ["Herbst", "ヘルプスト"], ["осень", "オーセン"], ["syksy", "スュクスュ"], ["höst", "ホスト"], ["høst", "ヘスト"], ["haust", "ハウスト"], ["φθινόπωρο", "フシノポロ"], ["hydref", "フドレヴ"], ["toamnă", "トアムナ"], ["otoño", "オトーニョ"], ["outono", "オウトーノ"]],
+      "冬": [["winter", "ウィンター"], ["hiver", "イヴェール"], ["inverno", "インヴェルノ"], ["hiems", "ヒエムス"], ["Winter", "ヴィンター"], ["зима", "ジマー"], ["talvi", "タルヴィ"], ["vinter", "ヴィンテル"], ["vinter", "ヴィンテル"], ["vetur", "ヴェトゥル"], ["χειμώνας", "ヒモナス"], ["gaeaf", "ガエアヴ"], ["iarnă", "ヤルナ"], ["invierno", "インビエルノ"], ["inverno", "インヴェルノ"]],
+      "朝": [["morning", "モーニング"], ["matin", "マタン"], ["mattina", "マッティーナ"], ["mane", "マーネ"], ["Morgen", "モルゲン"], ["утро", "ウートロ"], ["aamu", "アーム"], ["morgon", "モルゴン"], ["morgen", "モルゲン"], ["morgunn", "モルグン"], ["πρωί", "プロイ"], ["bore", "ボレ"], ["dimineață", "ディミネアツァ"], ["mañana", "マニャーナ"], ["manhã", "マニャー"]],
+      "夕方": [["evening", "イブニング"], ["soir", "ソワール"], ["sera", "セーラ"], ["vesper", "ヴェスペル"], ["Abend", "アーベント"], ["вечер", "ヴェーチェル"], ["ilta", "イルタ"], ["kväll", "クヴェッル"], ["kveld", "クヴェル"], ["kvöld", "クヴルド"], ["βράδυ", "ヴラディ"], ["noswaith", "ノスワイス"], ["seară", "セアラ"], ["tarde", "タルデ"], ["entardecer", "エンタルデセール"]],
+      "涙": [["tear", "ティアー"], ["larme", "ラルム"], ["lacrima", "ラークリマ"], ["lacrima", "ラクリマ"], ["Träne", "トレーネ"], ["слеза", "スレザー"], ["kyynel", "キューネル"], ["tår", "トーア"], ["tåre", "トーレ"], ["tár", "タウル"], ["δάκρυ", "ダクリ"], ["deigryn", "デイグリン"], ["lacrimă", "ラークリマ"], ["lágrima", "ラーグリマ"], ["lágrima", "ラーグリマ"]],
+      "笑顔": [["smile", "スマイル"], ["sourire", "スリール"], ["sorriso", "ソッリーゾ"], ["risus", "リスス"], ["Lächeln", "レッヘルン"], ["улыбка", "ウルイプカ"], ["hymy", "ヒミュ"], ["leende", "レエンデ"], ["smil", "スミル"], ["bros", "ブロス"], ["χαμόγελο", "ハモイェロ"], ["gwên", "グウェン"], ["zâmbet", "ズンベト"], ["sonrisa", "ソンリーサ"], ["sorriso", "ソリーゾ"]],
+      "言葉": [["word", "ワード"], ["mot", "モ"], ["parola", "パローラ"], ["verbum", "ヴェルブム"], ["Wort", "ヴォルト"], ["слово", "スローヴォ"], ["sana", "サナ"], ["ord", "オード"], ["ord", "オード"], ["orð", "オルス"], ["λέξη", "レクシ"], ["gair", "ガイア"], ["cuvânt", "クヴァント"], ["palabra", "パラーブラ"], ["palavra", "パラーヴラ"]],
+      "名前": [["name", "ネーム"], ["nom", "ノン"], ["nome", "ノーメ"], ["nomen", "ノーメン"], ["Name", "ナーメ"], ["имя", "イミャ"], ["nimi", "ニミ"], ["namn", "ナムン"], ["navn", "ナヴン"], ["nafn", "ナフン"], ["όνομα", "オノマ"], ["enw", "エヌウ"], ["nume", "ヌーメ"], ["nombre", "ノンブレ"], ["nome", "ノメ"]],
+      "旅": [["journey", "ジャーニー"], ["voyage", "ヴォワイヤージュ"], ["viaggio", "ヴィアッジョ"], ["iter", "イテル"], ["Reise", "ライゼ"], ["путешествие", "プテシェーストヴィエ"], ["matka", "マトカ"], ["resa", "レーサ"], ["reise", "レイセ"], ["ferð", "フェルス"], ["ταξίδι", "タクシディ"], ["taith", "タイス"], ["călătorie", "カラトリエ"], ["viaje", "ヴィアヘ"], ["viagem", "ヴィアジェン"]],
+      "道": [["road", "ロード"], ["route", "ルート"], ["strada", "ストラーダ"], ["via", "ヴィア"], ["Weg", "ヴェーク"], ["дорога", "ドローガ"], ["tie", "ティエ"], ["väg", "ヴェーグ"], ["vei", "ヴェイ"], ["vegur", "ヴェグル"], ["δρόμος", "ドロモス"], ["ffordd", "フォルズ"], ["drum", "ドルム"], ["camino", "カミーノ"], ["caminho", "カミーニョ"]]
+    };
+    /* ひらがな・別表記でも引けるようにする対応表 */
+    var OFFLINE_ALIASES = {"ほし": "星", "つき": "月", "ばら": "薔薇", "はな": "花", "ゆき": "雪", "かげ": "影", "ひかり": "光", "よる": "夜", "けん": "剣", "つるぎ": "剣", "つばさ": "翼", "りゅう": "龍", "竜": "龍", "うみ": "海", "もり": "森", "ほのお": "炎", "こおり": "氷", "ゆめ": "夢", "たいよう": "太陽", "そら": "空", "あめ": "雨", "かぜ": "風", "くも": "雲", "かわ": "川", "みず": "水", "ひ": "火", "だいち": "大地", "は": "葉", "き": "木", "ゆり": "百合", "はね": "羽", "おおかみ": "狼", "とり": "鳥", "ねこ": "猫", "ちょう": "蝶", "へび": "蛇", "おう": "王", "じょおう": "女王", "おうじ": "王子", "ひめ": "姫", "きし": "騎士", "まほう": "魔法", "てんし": "天使", "あくま": "悪魔", "たましい": "魂", "こころ": "心", "あい": "愛", "うた": "歌", "こえ": "声", "ち": "血", "ほね": "骨", "いし": "石", "ほうせき": "宝石", "きん": "金", "ぎん": "銀", "てつ": "鉄", "かがみ": "鏡", "かぎ": "鍵", "もん": "門", "とう": "塔", "しろ": "城", "おうかん": "王冠", "たて": "盾", "や": "矢", "やり": "槍", "ほん": "本", "ひみつ": "秘密", "うんめい": "運命", "えいえん": "永遠", "やみ": "闇", "きり": "霧", "かみなり": "雷", "にじ": "虹", "はる": "春", "なつ": "夏", "あき": "秋", "ふゆ": "冬", "あさ": "朝", "ゆうがた": "夕方", "なみだ": "涙", "えがお": "笑顔", "ことば": "言葉", "なまえ": "名前", "たび": "旅", "みち": "道"};
+
+    function offlineLookup(word, code) {
+      var key = String(word).trim();
+      /* カタカナ入力（ホシ・バラなど）はひらがなに直してから引く */
+      var hira = key.replace(/[\u30a1-\u30f6]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+      });
+      var entry = OFFLINE_DICT[key] || OFFLINE_DICT[OFFLINE_ALIASES[key]] ||
+        OFFLINE_DICT[OFFLINE_ALIASES[hira]];
+      if (!entry) return null;
+      var idx = -1;
+      for (var i = 0; i < LANGS.length; i++) {
+        if (LANGS[i].code === code) { idx = i; break; }
+      }
+      if (idx === -1 || !entry[idx]) return null;
+      return { spell: entry[idx][0], kana: entry[idx][1] };
+    }
+
+
+    /* =========================================================
+       UI
+       ========================================================= */
+    var langGrid = document.getElementById('langGrid');
+    var checkboxes = {};
+    LANGS.forEach(function (lang) {
+      var label = document.createElement('label');
+      label.className = 'lang-chip';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = true;
+      cb.value = lang.code;
+      checkboxes[lang.code] = cb;
+      var span = document.createElement('span');
+      span.textContent = lang.name;
+      label.appendChild(cb);
+      label.appendChild(span);
+      langGrid.appendChild(label);
+    });
+    document.getElementById('allOnBtn').addEventListener('click', function () {
+      LANGS.forEach(function (l) { checkboxes[l.code].checked = true; });
+    });
+    document.getElementById('allOffBtn').addEventListener('click', function () {
+      LANGS.forEach(function (l) { checkboxes[l.code].checked = false; });
+    });
+
+    var wordInput = document.getElementById('wordInput');
+    var translateBtn = document.getElementById('translateBtn');
+    var resultsEl = document.getElementById('results');
+    var messageEl = document.getElementById('message');
+    var progressEl = document.getElementById('progress');
+    var progressFill = document.getElementById('progressFill');
+    var progressText = document.getElementById('progressText');
+    var loadMsgEl = document.getElementById('loadMsg');
+    var loadPctEl = document.getElementById('loadPct');
+    var floatLayer = document.getElementById('floatLayer');
+
+    /* =========================================================
+       ロード演出: 氷色の魔法陣＋漂う多言語文字＋交替メッセージ
+       ========================================================= */
+    var LOAD_MSGS = [
+      '星の言葉を探しています…',
+      '古い辞書をめくっています…',
+      '音の欠片を集めています…',
+      '十五の言語を渡り歩いています…',
+      'Wiktionaryで発音記号を引いています…',
+      '綴りをほどいて、読みを編んでいます…',
+      '氷の魔法陣に言葉を集めています…',
+      '遠い国の響きを拾っています…',
+      'キメラの部品を探しています…'
+    ];
+    var FLOAT_CHARS = [
+      'A', 'E', 'R', 'É', 'Þ', 'Ð', 'Æ', 'Ø', 'Å', 'Œ', 'ß', 'Ř',
+      'α', 'β', 'λ', 'Ω', 'ψ', 'Ж', 'Д', 'Я', 'Ю', '✦'
+    ];
+    var reducedMotion = ('matchMedia' in window) &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var msgTimer = null, floatTimer = null, msgIdx = 0;
+
+    function spawnFloatChar() {
+      if (!floatLayer || floatLayer.childElementCount >= 9) return;
+      var s = document.createElement('span');
+      s.className = 'float-ch';
+      s.textContent = FLOAT_CHARS[Math.floor(Math.random() * FLOAT_CHARS.length)];
+      s.style.left = (5 + Math.random() * 88) + '%';
+      s.style.fontSize = (14 + Math.random() * 13) + 'px';
+      if (Math.random() < 0.35) s.style.color = 'var(--teal)';
+      s.addEventListener('animationend', function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
+      });
+      floatLayer.appendChild(s);
+    }
+
+    function startLoadFx() {
+      stopLoadFx();
+      msgIdx = 0;
+      loadPctEl.textContent = '0%';
+      if (reducedMotion) return; /* 動きを止める設定では進捗だけ表示 */
+      loadMsgEl.textContent = LOAD_MSGS[0];
+      msgTimer = setInterval(function () {
+        msgIdx = (msgIdx + 1) % LOAD_MSGS.length;
+        loadMsgEl.textContent = LOAD_MSGS[msgIdx];
+      }, 2600);
+      spawnFloatChar();
+      floatTimer = setInterval(spawnFloatChar, 720);
+    }
+
+    function stopLoadFx() {
+      if (msgTimer) { clearInterval(msgTimer); msgTimer = null; }
+      if (floatTimer) { clearInterval(floatTimer); floatTimer = null; }
+      if (floatLayer) floatLayer.innerHTML = '';
+    }
+
+    function showMessage(text) {
+      if (!text) { messageEl.style.display = 'none'; messageEl.textContent = ''; return; }
+      messageEl.style.display = 'block';
+      messageEl.textContent = text;
+    }
+
+    /* 取得先ごとの言語コード対応（内部コード → 各APIのコード） */
+    var GTX_CODES = {
+      en: 'en', fr: 'fr', it: 'it', la: 'la', de: 'de', ru: 'ru',
+      fi: 'fi', sv: 'sv', no: 'no', is: 'is', el: 'el', cy: 'cy',
+      ro: 'ro', es: 'es', pt: 'pt'
+    };
+    var MYMEMORY_CODES = {
+      en: 'en', fr: 'fr', it: 'it', la: 'la', de: 'de', ru: 'ru',
+      fi: 'fi', sv: 'sv', no: 'nb', is: 'is', el: 'el', cy: 'cy',
+      ro: 'ro', es: 'es', pt: 'pt'
+    };
+
+    function fetchJsonWithTimeout(url, timeoutMs) {
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = null;
+      var opts = {};
+      if (ctrl) {
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000);
+      }
+      return fetch(url, opts).then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (err && err.name === 'AbortError') throw new Error('タイムアウト');
+        throw err;
+      });
+    }
+
+    function describeError(err) {
+      if (!err) return '不明なエラー';
+      if (err.message) return err.message;
+      return String(err);
+    }
+
+    /* 1回失敗しても、少し間を置いてもう1回だけ試す。
+       アプリ内ブラウザや不安定な通信では、最初の取得だけ落ちることがある */
+    function withRetry(fn) {
+      return fn().catch(function () {
+        return new Promise(function (resolve) { setTimeout(resolve, 700); }).then(fn);
+      });
+    }
+
+    /* 第1候補: Google翻訳 gtx */
+    function fetchViaGtx(word, code) {
+      var tl = GTX_CODES[code] || code;
+      var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=' +
+        encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(word);
+      return fetchJsonWithTimeout(url, 8000).then(function (data) {
+        if (!data || !data[0]) throw new Error('空の応答');
+        var text = data[0].map(function (seg) { return seg && seg[0] ? seg[0] : ''; }).join('').trim();
+        if (!text) throw new Error('空の応答');
+        return text;
+      });
+    }
+
+    /* 第2候補: MyMemory（CORS可・無料） */
+    function fetchViaMyMemory(word, code) {
+      var tl = MYMEMORY_CODES[code] || code;
+      var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(word) +
+        '&langpair=' + encodeURIComponent('ja|' + tl);
+      return fetchJsonWithTimeout(url, 8000).then(function (data) {
+        if (!data) throw new Error('空の応答');
+        var status = data.responseStatus != null ? String(data.responseStatus) : '';
+        var text = data.responseData && data.responseData.translatedText
+          ? String(data.responseData.translatedText).trim() : '';
+        if (status && status !== '200') {
+          var detail = data.responseDetails ? String(data.responseDetails) : '';
+          /* クォータ超過などは responseStatus=429 で返る */
+          throw new Error('HTTP ' + status + (detail ? ' ' + detail.slice(0, 60) : ''));
+        }
+        if (!text) throw new Error('空の応答');
+        /* MyMemoryは失敗時に警告文を translatedText に入れて返すことがある */
+        if (/INVALID|QUERY LENGTH LIMIT|NO QUERY SPECIFIED|MYMEMORY WARNING/i.test(text)) {
+          throw new Error(text.slice(0, 60));
+        }
+        return text;
+      });
+    }
+
+    /* 第3候補: Google翻訳 clients5（gtxとは別のホスト）。
+       translate.googleapis.com への通信だけ塞がれている環境でも、
+       こちらは通ることがある。応答は ["étoile"] のような文字列配列か、
+       gtx形式の入れ子配列で返るため、両方読めるようにする */
+    function fetchViaClients5(word, code) {
+      var tl = GTX_CODES[code] || code;
+      var url = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=' +
+        encodeURIComponent(tl) + '&q=' + encodeURIComponent(word);
+      return fetchJsonWithTimeout(url, 8000).then(function (data) {
+        var text = '';
+        if (Array.isArray(data)) {
+          text = data.map(function (seg) {
+            if (typeof seg === 'string') return seg;
+            if (Array.isArray(seg) && typeof seg[0] === 'string') return seg[0];
+            return '';
+          }).join('').trim();
+        } else if (typeof data === 'string') {
+          text = data.trim();
+        }
+        if (!text) throw new Error('空の応答');
+        return text;
+      });
+    }
+
+    /* 三段構え: gtx → MyMemory → clients5 の順に自動切替し、
+       各取得先で1回ずつ再試行する。全て失敗したら理由付きで投げる */
+    function fetchTranslation(word, code) {
+      var sources = [
+        ['gtx', fetchViaGtx],
+        ['MyMemory', fetchViaMyMemory],
+        ['clients5', fetchViaClients5]
+      ];
+      var errors = [];
+      function attempt(i) {
+        return withRetry(function () { return sources[i][1](word, code); })
+          .catch(function (err) {
+            errors.push(sources[i][0] + ': ' + describeError(err));
+            if (i + 1 < sources.length) return attempt(i + 1);
+            var fail = new Error(errors.join(' ／ '));
+            fail.detail = errors.join(' / ');
+            throw fail;
+          });
+      }
+      return attempt(0);
+    }
+
+    function makeValButton(cls, smallLabel, text, memoText) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      var sm = document.createElement('small');
+      sm.textContent = smallLabel;
+      b.appendChild(sm);
+      b.appendChild(document.createTextNode(text));
+      b.addEventListener('click', function () { addPart(memoText); });
+      return b;
+    }
+
+    var running = false;
+    /* 直近の翻訳結果（オートキメラの材料）。単語・言語・スペル・カタカナ読みを持つ */
+    var lastResults = [];
+    translateBtn.addEventListener('click', function () {
+      if (running) return;
+      showMessage('');
+      var raw = wordInput.value.split(/[\n、,，]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+      var words = [];
+      raw.forEach(function (w) { if (words.indexOf(w) === -1) words.push(w); });
+      if (!words.length) { showMessage('単語を入力してください。'); wordInput.focus(); return; }
+      var truncated = words.length > 10;
+      if (truncated) words = words.slice(0, 10);
+      var selected = LANGS.filter(function (l) { return checkboxes[l.code].checked; });
+      if (!selected.length) { showMessage('言語を1つ以上選んでください。'); return; }
+
+      running = true;
+      lastResults = [];
+      resetAutoChimera();
+      translateBtn.disabled = true;
+      translateBtn.textContent = '翻訳中…';
+      resultsEl.innerHTML = '';
+
+      var total = words.length * selected.length;
+      var done = 0;
+      var failCount = 0;
+      progressEl.style.display = 'block';
+      progressFill.style.width = '0%';
+      startLoadFx();
+      function tick(label) {
+        done++;
+        var pct = Math.round(done / total * 100);
+        progressFill.style.width = pct + '%';
+        loadPctEl.textContent = pct + '%';
+        progressText.textContent = '翻訳中… ' + label + '（' + done + ' / ' + total + '）';
+      }
+
+      var chain = Promise.resolve();
+      words.forEach(function (word, wordIndex) {
+        chain = chain.then(function () {
+          var block = document.createElement('div');
+          block.className = 'word-block';
+          var head = document.createElement('div');
+          head.className = 'word-head';
+          var jw = document.createElement('span');
+          jw.className = 'jw';
+          jw.textContent = word;
+          var cap = document.createElement('span');
+          cap.className = 'cap';
+          cap.textContent = selected.length + '言語';
+          head.appendChild(jw);
+          head.appendChild(cap);
+          block.appendChild(head);
+
+          var grid = document.createElement('div');
+          grid.className = 'lang-cards';
+          block.appendChild(grid);
+
+          var rows = {};
+          selected.forEach(function (lang) {
+            var cardEl = document.createElement('div');
+            cardEl.className = 'lang-card';
+            var nm = document.createElement('div');
+            nm.className = 'lc-name';
+            nm.textContent = lang.name;
+            var vals = document.createElement('div');
+            vals.className = 'lc-vals';
+            var st = document.createElement('span');
+            st.className = 'row-status';
+            st.textContent = '取得中…';
+            vals.appendChild(st);
+            cardEl.appendChild(nm);
+            cardEl.appendChild(vals);
+            grid.appendChild(cardEl);
+            rows[lang.code] = vals;
+          });
+          resultsEl.appendChild(block);
+
+          var jobs = selected.map(function (lang) {
+            /* 内蔵辞書にある単語は、通信せずにそのまま表示する。
+               通信が塞がれた環境でも確実に出るようにするため */
+            var offline = offlineLookup(word, lang.code);
+            var fetched = offline
+              ? Promise.resolve({
+                  translated: offline.spell,
+                  res: { kana: offline.kana, src: 'offline' }
+                })
+              : fetchTranslation(word, lang.code).then(function (translated) {
+                  return kanaForWord(translated, lang.code).then(function (res) {
+                    return { translated: translated, res: res };
+                  });
+                });
+            return fetched.then(function (got) {
+              var translated = got.translated;
+              var res = got.res;
+              return Promise.resolve().then(function () {
+                lastResults.push({
+                  word: word, wordIndex: wordIndex,
+                  langCode: lang.code, langName: lang.name,
+                  spell: translated,
+                  kana: res.kana || toKatakana(translated, lang.code)
+                });
+                var vals = rows[lang.code];
+                vals.innerHTML = '';
+                vals.appendChild(makeValButton('spell', 'スペル', translated, translated));
+                if (res.kana) {
+                  var kanaLabel = res.src === 'offline' ? 'カタカナ読み（内蔵辞書）'
+                    : res.src === 'dict' ? 'カタカナ読み（定着カタカナ）'
+                    : res.src === 'ipa' ? 'カタカナ読み（発音記号から変換）'
+                    : 'カタカナ読み（推定）';
+                  vals.appendChild(makeValButton('kana', kanaLabel, res.kana, res.kana));
+                }
+                tick(lang.name);
+              });
+            }).catch(function (err) {
+              failCount++;
+              var vals = rows[lang.code];
+              vals.innerHTML = '';
+              var st = document.createElement('span');
+              st.className = 'row-status fail';
+              st.textContent = '取得できませんでした';
+              var detailText = err && (err.detail || err.message) ? (err.detail || err.message) : '';
+              if (detailText) {
+                var detail = document.createElement('span');
+                detail.className = 'fail-detail';
+                detail.textContent = detailText;
+                st.appendChild(detail);
+              }
+              var guide = document.createElement('span');
+              guide.className = 'fail-guide';
+              guide.textContent = '翻訳サービスへの通信が塞がれている可能性があります。' +
+                'LINEなどのアプリ内ブラウザで開いている場合は、SafariやChromeで開き直すか、' +
+                '通信環境を確認して、もう一度「翻訳する」を押してください。';
+              st.appendChild(guide);
+              vals.appendChild(st);
+              tick(lang.name);
+            });
+          });
+          return Promise.all(jobs);
+        });
+      });
+
+      chain.then(function () {
+        running = false;
+        translateBtn.disabled = false;
+        translateBtn.textContent = '翻訳する';
+        /* 取得が終わったら演出を消して結果に切り替える */
+        stopLoadFx();
+        progressEl.style.display = 'none';
+        finishAutoChimera();
+        if (failCount > 0) {
+          showMessage(failCount + '件取得できませんでした。翻訳サービスへの通信が塞がれている可能性があります。' +
+            'LINEなどのアプリ内ブラウザで開いている場合は、SafariやChromeで開き直すか、' +
+            '通信環境を確認して、もう一度「翻訳する」を押してください。' +
+            '星・月・薔薇など内蔵辞書にある単語は、通信できなくても表示されます。');
+        }
+        if (truncated) showToast('単語は10個までに絞って翻訳しました');
+      });
+    });
+
+    /* =========================================================
+       キメラメモ
+       ========================================================= */
+    var parts = [];
+    var chipsEl = document.getElementById('chips');
+    var memoText = document.getElementById('memoText');
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = '';
+      parts.forEach(function (p, idx) {
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.appendChild(document.createTextNode(p));
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.setAttribute('aria-label', '「' + p + '」を消す');
+        del.addEventListener('click', function () {
+          parts.splice(idx, 1);
+          var v = memoText.value;
+          var at = v.indexOf(p);
+          if (at !== -1) {
+            var start = at;
+            var end = at + p.length;
+            if (start > 0 && v.charAt(start - 1) === '、') {
+              /* 前の区切りも一緒に消す（行頭の「、」が残らないように） */
+              start -= 1;
+            } else if (end < v.length && v.charAt(end) === '、') {
+              /* 先頭の部品を消す時は、後ろの区切りも一緒に消す */
+              end += 1;
+            }
+            v = v.slice(0, start) + v.slice(end);
+            /* 念のため、行頭・末尾や連続した区切りを整える */
+            v = v.replace(/、{2,}/g, '、').replace(/(^|\n)、/g, '$1').replace(/、(\n|$)/g, '$1');
+            memoText.value = v;
+          }
+          renderChips();
+          updateAutoHint();
+        });
+        chip.appendChild(del);
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    function addPart(text) {
+      var t = String(text || '').trim();
+      if (!t) return;
+      parts.push(t);
+      var v = memoText.value;
+      var sep = '';
+      if (v.length > 0) {
+        var last = v.charAt(v.length - 1);
+        /* 先頭・改行直後・既に「、」で終わっている時は区切りを付けない */
+        if (last !== '、' && last !== '\n') sep = '、';
+      }
+      memoText.value = v + sep + t;
+      renderChips();
+      updateAutoHint();
+      showToast('「' + t + '」をメモに追加しました');
+    }
+
+    document.getElementById('clearMemoBtn').addEventListener('click', function () {
+      parts = [];
+      memoText.value = '';
+      renderChips();
+      updateAutoHint();
+    });
+
+    var copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', function () {
+      var text = memoText.value;
+      if (!text) { showToast('コピーする文字がありません'); return; }
+      function done() {
+        copyBtn.textContent = 'コピーしました';
+        setTimeout(function () { copyBtn.textContent = 'コピーする'; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(); done(); });
+      } else { fallbackCopy(); done(); }
+      function fallbackCopy() {
+        memoText.focus();
+        memoText.select();
+        try { document.execCommand('copy'); } catch (e) { /* 手動コピーに委ねる */ }
+      }
+    });
+
+    /* =========================================================
+       オートキメラ
+       翻訳済みの訳語を材料に、単語の一部を切り貼りして名前候補を作る。
+       単純な連結はせず、少なくとも一方は途中で切る。
+       切り方は「頭＋全体」「前半＋後半」「全体＋尻尾」
+       「重なる文字を1つにまとめる」「3語の頭・真ん中・尻尾」を混ぜ、
+       名前らしく読めるもの（長さ・母音の割合・子音の重なり）を優先する。
+       カタカナも同じ割合で切り貼りして、読みを添える。
+       キメラメモに単語が入っている時は、その単語を材料に加え、
+       どの候補にもメモの単語が1つ以上（前・真ん中・後ろのどこかへ
+       ランダムに切り貼りされて）必ず入るようにする。
+       メモの単語が複数ある時は、使う単語が候補ごとにばらけるよう選ぶ。
+       ========================================================= */
+    var autoBtn = document.getElementById('autoChimeraBtn');
+    var autoHint = document.getElementById('autoHint');
+    var autoArea = document.getElementById('autoArea');
+    var shownChimeraNames = {};
+    var autoReady = false;
+    /* 名前の性別の雰囲気: male / female / neutral / unknown / any（お任せ） */
+    var chimeraGender = 'any';
+    var CHIMERA_GENDER_LABELS = {
+      male: '男', female: '女', neutral: '中性的', unknown: '不明', any: 'お任せ'
+    };
+    document.querySelectorAll('input[name="chimeraGender"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        chimeraGender = radio.value;
+        if (autoReady && autoArea.className === 'show') {
+          autoHint.textContent = '性別の雰囲気を「' + CHIMERA_GENDER_LABELS[chimeraGender] +
+            '」に変えました。作り直すと反映されます。';
+        }
+      });
+    });
+
+    function resetAutoChimera() {
+      shownChimeraNames = {};
+      autoReady = false;
+      autoBtn.disabled = true;
+      autoHint.textContent = '翻訳中…終わると、訳語の一部を切り貼りして名前候補を作れるようになります。';
+      autoArea.className = '';
+      autoArea.innerHTML = '';
+    }
+
+    function updateAutoHint() {
+      if (!autoReady) return;
+      if (memoTokens().length) {
+        autoHint.textContent = 'キメラメモの単語が、候補のすべてに1つ以上ランダムに入ります。押すと切り貼り候補を8つ作ります。';
+        return;
+      }
+      var n = usableChimeraEntries().length;
+      if (n >= 2) {
+        autoHint.textContent = '材料は訳語' + n + '件。押すと一部を切り貼りして、名前の候補を8つ作ります。';
+      } else {
+        autoHint.textContent = '材料が少ないようです。単語や言語を増やすと、切り貼りできる組み合わせが増えます。';
+      }
+    }
+
+    function finishAutoChimera() {
+      autoReady = true;
+      autoBtn.disabled = false;
+      updateAutoHint();
+    }
+
+    memoText.addEventListener('input', updateAutoHint);
+
+    var CHIMERA_ARTICLES = {
+      the: 1, a: 1, an: 1, der: 1, die: 1, das: 1, den: 1, dem: 1, des: 1,
+      le: 1, la: 1, les: 1, un: 1, une: 1, du: 1, de: 1,
+      el: 1, los: 1, las: 1, una: 1, uno: 1, il: 1, lo: 1, gli: 1,
+      o: 1, os: 1, as: 1, um: 1, uma: 1, uns: 1, umas: 1,
+      en: 1, ett: 1, et: 1, ei: 1, eitt: 1
+    };
+
+    function normalizeLatin(token) {
+      return String(token).toLowerCase()
+        .replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/ß/g, 'ss')
+        .replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/ø/g, 'o')
+        .replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ħ/g, 'h')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z]/g, '');
+    }
+
+    function kanaMorae(kana) {
+      var out = [], i, ch;
+      for (i = 0; i < kana.length; i++) {
+        ch = kana.charAt(i);
+        if (out.length && 'ァィゥェォャュョヮー'.indexOf(ch) !== -1) {
+          out[out.length - 1] += ch;
+        } else {
+          out.push(ch);
+        }
+      }
+      return out;
+    }
+
+    var KANA_ROMAJI = {
+      'ア': 'a', 'イ': 'i', 'ウ': 'u', 'エ': 'e', 'オ': 'o',
+      'カ': 'ka', 'キ': 'ki', 'ク': 'ku', 'ケ': 'ke', 'コ': 'ko',
+      'ガ': 'ga', 'ギ': 'gi', 'グ': 'gu', 'ゲ': 'ge', 'ゴ': 'go',
+      'サ': 'sa', 'シ': 'shi', 'ス': 'su', 'セ': 'se', 'ソ': 'so',
+      'ザ': 'za', 'ジ': 'ji', 'ズ': 'zu', 'ゼ': 'ze', 'ゾ': 'zo',
+      'タ': 'ta', 'チ': 'chi', 'ツ': 'tsu', 'テ': 'te', 'ト': 'to',
+      'ダ': 'da', 'ヂ': 'ji', 'ヅ': 'zu', 'デ': 'de', 'ド': 'do',
+      'ナ': 'na', 'ニ': 'ni', 'ヌ': 'nu', 'ネ': 'ne', 'ノ': 'no',
+      'ハ': 'ha', 'ヒ': 'hi', 'フ': 'fu', 'ヘ': 'he', 'ホ': 'ho',
+      'バ': 'ba', 'ビ': 'bi', 'ブ': 'bu', 'ベ': 'be', 'ボ': 'bo',
+      'パ': 'pa', 'ピ': 'pi', 'プ': 'pu', 'ペ': 'pe', 'ポ': 'po',
+      'マ': 'ma', 'ミ': 'mi', 'ム': 'mu', 'メ': 'me', 'モ': 'mo',
+      'ヤ': 'ya', 'ユ': 'yu', 'ヨ': 'yo',
+      'ラ': 'ra', 'リ': 'ri', 'ル': 'ru', 'レ': 're', 'ロ': 'ro',
+      'ワ': 'wa', 'ヰ': 'wi', 'ヱ': 'we', 'ヲ': 'wo', 'ン': 'n',
+      'キャ': 'kya', 'キュ': 'kyu', 'キェ': 'kye', 'キョ': 'kyo',
+      'ギャ': 'gya', 'ギュ': 'gyu', 'ギェ': 'gye', 'ギョ': 'gyo',
+      'シャ': 'sha', 'シュ': 'shu', 'シェ': 'she', 'ショ': 'sho',
+      'ジャ': 'ja', 'ジュ': 'ju', 'ジェ': 'je', 'ジョ': 'jo',
+      'チャ': 'cha', 'チュ': 'chu', 'チェ': 'che', 'チョ': 'cho',
+      'ニャ': 'nya', 'ニュ': 'nyu', 'ニェ': 'nye', 'ニョ': 'nyo',
+      'ヒャ': 'hya', 'ヒュ': 'hyu', 'ヒェ': 'hye', 'ヒョ': 'hyo',
+      'ビャ': 'bya', 'ビュ': 'byu', 'ビェ': 'bye', 'ビョ': 'byo',
+      'ピャ': 'pya', 'ピュ': 'pyu', 'ピェ': 'pye', 'ピョ': 'pyo',
+      'ミャ': 'mya', 'ミュ': 'myu', 'ミェ': 'mye', 'ミョ': 'myo',
+      'リャ': 'rya', 'リュ': 'ryu', 'リェ': 'rye', 'リョ': 'ryo',
+      'ファ': 'fa', 'フィ': 'fi', 'フェ': 'fe', 'フォ': 'fo', 'フュ': 'fyu',
+      'ヴァ': 'va', 'ヴィ': 'vi', 'ヴ': 'vu', 'ヴェ': 've', 'ヴォ': 'vo',
+      'ウィ': 'wi', 'ウェ': 'we', 'ウォ': 'wo',
+      'ツァ': 'tsa', 'ツィ': 'tsi', 'ツェ': 'tse', 'ツォ': 'tso',
+      'クァ': 'kwa', 'クィ': 'kwi', 'クェ': 'kwe', 'クォ': 'kwo',
+      'グァ': 'gwa', 'グィ': 'gwi', 'グェ': 'gwe', 'グォ': 'gwo',
+      'イェ': 'ye', 'ウァ': 'wa', 'トゥ': 'tu', 'ドゥ': 'du', 'ティ': 'ti', 'ディ': 'di'
+    };
+
+    /* ロシア語・ギリシャ語などラテン文字でない訳語しか無い時、
+       カタカナ読みからローマ字を作って切り貼りの材料にする */
+    function kanaToRomaji(kana) {
+      var morae = kanaMorae(kana), out = '', geminate = false, i, mora, base, r;
+      for (i = 0; i < morae.length; i++) {
+        mora = morae[i];
+        if (mora === 'ッ') { geminate = true; continue; }
+        base = mora.replace(/ー/g, '');
+        r = KANA_ROMAJI[base] || '';
+        if (!r) continue;
+        if (geminate && 'aeiou'.indexOf(r.charAt(0)) === -1) r = r.charAt(0) + r;
+        geminate = false;
+        if (mora.indexOf('ー') !== -1) r += r.charAt(r.length - 1);
+        out += r;
+      }
+      return out;
+    }
+
+    function parseChimeraEntry(raw) {
+      var tokens = String(raw.spell).split(/[\s\-'’ʼ\/]+/)
+        .map(function (s) { return s.replace(/^[.,;:!?()「」『』"]+|[.,;:!?()「」『』"]+$/g, ''); })
+        .filter(function (s) { return s.length; });
+      if (!tokens.length) return null;
+      var idx = -1, i;
+      for (i = 0; i < tokens.length; i++) {
+        var low = tokens[i].toLowerCase();
+        if (i < tokens.length - 1 && CHIMERA_ARTICLES[low]) continue;
+        if (normalizeLatin(tokens[i]).length >= 3 || tokens[i].length >= 3) { idx = i; break; }
+      }
+      if (idx === -1) {
+        idx = 0;
+        for (i = 1; i < tokens.length; i++) {
+          if (tokens[i].length > tokens[idx].length) idx = i;
+        }
+      }
+      var kanaParts = String(raw.kana || '').split('・');
+      var kanaPart = (kanaParts[idx] && kanaParts[idx].length)
+        ? kanaParts[idx]
+        : String(raw.kana || '').replace(/・/g, '');
+      var kanaClean = kanaPart.replace(/[^ァ-ヶー]/g, '');
+      if (kanaClean.length < 2) return null;
+      return {
+        word: raw.word, wordIndex: raw.wordIndex,
+        langCode: raw.langCode, langName: raw.langName,
+        spellToken: tokens[idx],
+        spellClean: normalizeLatin(tokens[idx]),
+        kanaClean: kanaClean,
+        morae: kanaMorae(kanaClean),
+        romanized: false
+      };
+    }
+
+    function usableChimeraEntries() {
+      var langOrder = {};
+      LANGS.forEach(function (l, i) { langOrder[l.code] = i; });
+      var sorted = lastResults.slice().sort(function (a, b) {
+        if (a.wordIndex !== b.wordIndex) return a.wordIndex - b.wordIndex;
+        return (langOrder[a.langCode] || 0) - (langOrder[b.langCode] || 0);
+      });
+      var seen = {}, entries = [];
+      sorted.forEach(function (raw) {
+        var e = parseChimeraEntry(raw);
+        if (!e) return;
+        if (e.spellClean.length < 3 && e.spellToken.length < 3) return;
+        var key = (e.spellClean || e.spellToken.toLowerCase()) + '|' + e.kanaClean;
+        if (seen[key]) return;
+        seen[key] = 1;
+        entries.push(e);
+      });
+      var latin = entries.filter(function (e) { return e.spellClean.length >= 3; });
+      if (latin.length >= 2) return latin;
+      /* ラテン文字の材料が足りなければ、読みのローマ字で代用する */
+      var seen2 = {}, romanized = [];
+      entries.forEach(function (e) {
+        var copy = {
+          word: e.word, wordIndex: e.wordIndex, langCode: e.langCode,
+          langName: e.langName, spellToken: e.spellToken,
+          spellClean: e.spellClean.length >= 3 ? e.spellClean : kanaToRomaji(e.kanaClean),
+          kanaClean: e.kanaClean, morae: e.morae, romanized: e.spellClean.length < 3
+        };
+        if (copy.spellClean.length < 3) return;
+        var key = copy.spellClean + '|' + copy.kanaClean;
+        if (seen2[key]) return;
+        seen2[key] = 1;
+        romanized.push(copy);
+      });
+      return romanized;
+    }
+
+    function shuffleChimera(arr) {
+      var a = arr.slice(), i, j, tmp;
+      for (i = a.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1));
+        tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    /* 材料が多い時は、単語ごとに均等に拾って組み合わせの爆発を防ぐ。
+       作り直すたびに拾い直すので、出てくる材料も変わる */
+    function sampleChimeraPool(entries, cap) {
+      if (entries.length <= cap) return entries.slice();
+      var groups = {}, order = [];
+      entries.forEach(function (e) {
+        if (!groups[e.word]) { groups[e.word] = []; order.push(e.word); }
+        groups[e.word].push(e);
+      });
+      order.forEach(function (w) { groups[w] = shuffleChimera(groups[w]); });
+      var pool = [], round = 0, added = true;
+      while (pool.length < cap && added) {
+        added = false;
+        for (var i = 0; i < order.length && pool.length < cap; i++) {
+          var g = groups[order[i]];
+          if (round < g.length) { pool.push(g[round]); added = true; }
+        }
+        round++;
+      }
+      return pool;
+    }
+
+    function isChimeraVowel(ch) { return 'aeiou'.indexOf(ch) !== -1; }
+
+    function chimeraKanaHead(entry, ratio) {
+      if (ratio >= 1) return entry.kanaClean;
+      var count = Math.round(entry.morae.length * ratio);
+      count = Math.max(1, Math.min(entry.morae.length - 1, count));
+      var s = entry.morae.slice(0, count).join('').replace(/[ーッ]+$/, '');
+      return s || entry.morae[0].replace(/[ーッ]+$/, '');
+    }
+
+    function chimeraKanaTail(entry, startRatio) {
+      if (startRatio <= 0) return entry.kanaClean;
+      var start = Math.round(entry.morae.length * startRatio);
+      start = Math.max(1, Math.min(entry.morae.length - 1, start));
+      var s = entry.morae.slice(start).join('').replace(/^[ーッン]+/, '');
+      return s || entry.morae[entry.morae.length - 1].replace(/^[ーッン]+/, '');
+    }
+
+    function chimeraKanaMiddle(entry, startRatio, endRatio) {
+      var start = Math.max(0, Math.min(entry.morae.length - 1,
+        Math.floor(entry.morae.length * startRatio)));
+      var count = Math.max(1, Math.round(entry.morae.length * (endRatio - startRatio)));
+      var end = Math.max(start + 1, Math.min(entry.morae.length, start + count));
+      var s = entry.morae.slice(start, end).join('')
+        .replace(/^[ーッン]+/, '').replace(/[ーッ]+$/, '');
+      return s || entry.morae[start].replace(/^[ーッン]+/, '').replace(/[ーッ]+$/, '');
+    }
+
+    function joinChimeraLatin(frags) {
+      var name = '', overlapped = false, i, frag;
+      for (i = 0; i < frags.length; i++) {
+        frag = frags[i];
+        if (name && frag && name.charAt(name.length - 1) === frag.charAt(0)) {
+          /* 重なる文字は1つにまとめる（ros + stella → rostella） */
+          frag = frag.slice(1);
+          overlapped = true;
+        }
+        name += frag;
+      }
+      return { name: name, overlapped: overlapped };
+    }
+
+    function joinChimeraKana(frags) {
+      var out = '', i, frag;
+      for (i = 0; i < frags.length; i++) {
+        frag = frags[i];
+        if (out) {
+          out = out.replace(/[ーッ]+$/, '');
+          frag = frag.replace(/^[ーッン]+/, '');
+        }
+        out += frag;
+      }
+      return out.replace(/ー{2,}/g, 'ー').replace(/ッ{2,}/g, 'ッ').replace(/ッ$/, '');
+    }
+
+    /* 名前らしさの採点。読めない並びは大きく減点して落とす。
+       relaxed は、キメラメモの単語を必ず入れるための最終手段で、
+       長さなどの門を少しだけ緩める（通常の候補が足りる時は使わない） */
+    function scoreChimeraName(name, kana, parts, method, relaxed) {
+      var i, ch, vowels = 0, cluster = 0, maxCluster = 0, vowelRun = 0, maxVowelRun = 0;
+      if (relaxed) {
+        if (name.length < 4 || name.length > 13) return -999;
+        if (kana.length < 2 || kana.length > 10) return -999;
+      } else {
+        if (name.length < 5 || name.length > 11) return -999;
+        if (kana.length < 3 || kana.length > 8) return -999;
+      }
+      if (/^[ーッン]/.test(kana) || /ッ$/.test(kana)) return -999;
+      for (i = 0; i < parts.length; i++) {
+        if (name === parts[i].entry.spellClean) return -999;
+      }
+      for (i = 0; i < name.length; i++) {
+        ch = name.charAt(i);
+        if (isChimeraVowel(ch)) {
+          vowels++; vowelRun++; cluster = 0;
+          if (vowelRun > maxVowelRun) maxVowelRun = vowelRun;
+        } else if (ch === 'y') {
+          vowelRun = 0; cluster = 0; /* y は子音の重なりを切る */
+        } else {
+          vowelRun = 0; cluster++;
+          if (cluster > maxCluster) maxCluster = cluster;
+        }
+        if (ch === 'q' && name.charAt(i + 1) !== 'u') return -999;
+      }
+      if (relaxed) {
+        if (vowels < 1 || maxCluster > 4 || maxVowelRun > 3) return -999;
+      } else if (vowels < 2 || maxCluster > 3 || maxVowelRun > 2) return -999;
+      if (/(.)\1\1/.test(name)) return -999;
+      if (/(hh|ww|yy|jj|vv)/.test(name)) return -999;
+
+      var score = 50;
+      if (name.length >= 6 && name.length <= 9) score += 10;
+      else if (name.length === 5 || name.length === 10) score += 4;
+      var ratio = vowels / name.length;
+      if (ratio >= 0.34 && ratio <= 0.58) score += 12;
+      else if (ratio >= 0.28 && ratio <= 0.66) score += 5;
+      else score -= 8;
+      if (maxCluster <= 2) score += 8;
+      else if (/(str|scr|spr|sch|chr|thr)/.test(name)) score += 1;
+      else score -= 12;
+      var last = name.charAt(name.length - 1);
+      if (isChimeraVowel(last)) score += 8;
+      else if ('nlrsy'.indexOf(last) !== -1) score += 4;
+      else score -= 5;
+      if (/[^aeiou]{2}$/.test(name)) score -= 8;
+      if (isChimeraVowel(name.charAt(0))) score += 2;
+      if (kana.length >= 4 && kana.length <= 6) score += 8;
+      else if (kana.length === 3 || kana.length === 7) score += 3;
+      if (kana.indexOf('ッ') !== -1) score -= 2;
+
+      /* 継ぎ目の滑らかさ: 母音と子音が交互に来る継ぎ目を優先する */
+      for (i = 0; i < parts.length - 1; i++) {
+        var fragA = parts[i].latinFrag, fragB = parts[i + 1].latinFrag;
+        var aLast = fragA.charAt(fragA.length - 1), bFirst = fragB.charAt(0);
+        if (aLast === bFirst) score += 3; /* 重なりをまとめる継ぎ目 */
+        else if (isChimeraVowel(aLast) !== isChimeraVowel(bFirst)) score += 3;
+        else if (isChimeraVowel(aLast)) score -= 4; /* 母音同士の衝突 */
+        else score -= 6; /* 子音同士の衝突 */
+      }
+      /* 名前として読みにくい並びを避ける */
+      if (/(aa|ee|oo|ii|uu)/.test(name)) score -= 7;
+      if (/(ae|ea|eo|oa)/.test(name)) score -= 4;
+      if (/[^aeiou]w/.test(name)) score -= 8;
+      var awkward = ['tj', 'dj', 'ht', 'zl', 'zr', 'vl', 'vr', 'ml', 'mr',
+        'tl', 'dl', 'bn', 'dn', 'dt', 'td', 'kg', 'gk', 'pb', 'sz', 'zs'];
+      awkward.forEach(function (pair) {
+        if (name.indexOf(pair) !== -1) score -= 5;
+      });
+      /* スペルとカタカナ読みの長さが大きくずれる候補は落とす
+         （切り貼りの割合が読みと合っていない印）。
+         読みの長さは母音の塊＋子音の重なりで大まかに見積もる */
+      var kanaEstimate = (name.match(/[aeiou]+/g) || []).length +
+        (name.match(/[^aeiouy]{2,}/g) || []).length;
+      var kanaDiff = Math.abs(kanaMorae(kana).length - kanaEstimate);
+      if (kanaDiff >= 2) score -= 12;
+      else if (kanaDiff === 1) score -= 3;
+
+      var words = {}, langs = {};
+      parts.forEach(function (p) { words[p.entry.word] = 1; langs[p.entry.langCode] = 1; });
+      if (Object.keys(words).length > 1) score += 12; /* 違う単語同士の融合を優先 */
+      else score += 3;
+      if (Object.keys(words).length < parts.length) {
+        score -= 5 * (parts.length - Object.keys(words).length);
+      }
+      if (Object.keys(langs).length > 1) score += 6;
+
+      if (method === 'both') score += 7;
+      else if (method === 'three') score += 2;
+      else if (method === 'head-full') score += 4;
+      else if (method === 'full-tail') score += 2;
+      return score;
+    }
+
+    /* 性別の雰囲気による採点の増減。終わり方と音の強さ・柔らかさで寄せる。
+       お任せ（any）は増減なしで、今まで通りの混ざり方になる */
+    function chimeraGenderScore(name) {
+      if (chimeraGender === 'any') return 0;
+      var vowels = (name.match(/[aeiou]/g) || []).length;
+      var vowelRatio = vowels / name.length;
+      var strong = (name.match(/[kgtdzvxbp]/g) || []).length;
+      var soft = (name.match(/[lmnrs]/g) || []).length;
+      var score = 0;
+      if (chimeraGender === 'male') {
+        if (/(us|on|as|er|or|os)$/.test(name)) score += 20;
+        else if (/[or]$/.test(name)) score += 18;
+        else if (/[nls]$/.test(name)) score += 6;
+        if (/(ia|elle|ette|ine|ana|ina)$/.test(name)) score -= 34;
+        else if (/a$/.test(name)) score -= 24;
+        else if (/[ei]$/.test(name)) score -= 5;
+        if (strong >= 2) score += 5;
+        if (vowelRatio <= 0.42) score += 4;
+      } else if (chimeraGender === 'female') {
+        if (/(ia|elle|ette|ine|ana|ina|ella)$/.test(name)) score += 20;
+        else if (/a$/.test(name)) score += 15;
+        else if (/[ei]$/.test(name)) score += 7;
+        if (/(us|on|er|or|os)$/.test(name)) score -= 32;
+        else if (/[rnls]$/.test(name)) score -= 18;
+        else if (/o$/.test(name)) score -= 6;
+        if (soft >= 2) score += 5;
+        if (vowelRatio >= 0.42) score += 4;
+      } else if (chimeraGender === 'neutral') {
+        if (/(is|en|es)$/.test(name)) score += 18;
+        else if (/[ei]$/.test(name)) score += 13;
+        else if (/n$/.test(name)) score += 7;
+        if (/(ia|elle|ette|us|ana|ina)$/.test(name)) score -= 28;
+        else if (/[ao]$/.test(name)) score -= 16;
+        if (vowelRatio >= 0.36 && vowelRatio <= 0.52) score += 5;
+        if (strong >= 1 && soft >= 1) score += 3;
+      } else if (chimeraGender === 'unknown') {
+        /* どちらとも読めない終わり方と、強い音・柔らかい音の混在を好む */
+        if (/[yixns]$/.test(name)) score += 22;
+        else if (/e$/.test(name)) score += 7;
+        if (/(ia|elle|ette|us|ana|ina)$/.test(name)) score -= 28;
+        else if (/[ao]$/.test(name)) score -= 16;
+        if (strong >= 1 && soft >= 1) score += 7;
+        if (strong >= 1 && /[aeiou]$/.test(name)) score += 4;
+        if (soft >= 2 && /[^aeiou]$/.test(name)) score += 4;
+      }
+      return score;
+    }
+
+    function chimeraGenderNote(name) {
+      if (chimeraGender === 'any') return '';
+      if (chimeraGenderScore(name) < 10) return '';
+      if (chimeraGender === 'male') return '男の名前らしい、強めの終わり方を選んだ。';
+      if (chimeraGender === 'female') return '女の名前らしい、柔らかい終わり方を選んだ。';
+      if (chimeraGender === 'neutral') return '中性的な、どちらにも寄らない終わり方を選んだ。';
+      return '性別が読み取りにくい、曖昧な終わり方を選んだ。';
+    }
+
+    function chimeraEntryKey(entry) {
+      if (entry.isMemo) return 'memo:' + entry.memoKey;
+      return entry.word + '|' + entry.langCode + '|' + entry.spellClean;
+    }
+
+    function chimeraPositionLabel(index, count) {
+      if (index === 0) return '前';
+      if (index === count - 1) return '後ろ';
+      return '真ん中';
+    }
+
+    function makeChimeraCandidate(parts, method, opts) {
+      opts = opts || {};
+      var latinFrags = parts.map(function (p) { return p.latinFrag; });
+      var kanaFrags = parts.map(function (p) { return p.kanaFrag; });
+      var joined = joinChimeraLatin(latinFrags);
+      var name = joined.name;
+      var kana = joinChimeraKana(kanaFrags);
+      var memoParts = [];
+      parts.forEach(function (p, idx) {
+        if (p.entry.isMemo) memoParts.push({ part: p, index: idx });
+      });
+      var score = scoreChimeraName(name, kana, parts, method, opts.relaxed);
+      if (score > -900) score += chimeraGenderScore(name);
+      /* メモの単語が入る候補は、門を少し下げても必ず拾えるようにする。
+         候補が多い時は順位の高いものから選ぶので、質は落ちない */
+      var minScore = (opts.minScore != null) ? opts.minScore
+        : (memoParts.length ? 40 : 55);
+      if (score < minScore) return null;
+      if (joined.overlapped) score += 7;
+
+      var junctionsGood = true, i;
+      for (i = 0; i < latinFrags.length - 1; i++) {
+        var aLast = latinFrags[i].charAt(latinFrags[i].length - 1);
+        var bFirst = latinFrags[i + 1].charAt(0);
+        if (aLast === bFirst) continue;
+        if (isChimeraVowel(aLast) === isChimeraVowel(bFirst)) junctionsGood = false;
+      }
+      var note;
+      if (method === 'three') {
+        note = memoParts.length
+          ? 'キメラメモの単語と訳語から、頭・真ん中・尻尾を切り取って編んだ。'
+          : '3つの訳語から、頭・真ん中・尻尾を切り取って編んだ。';
+      } else if (method === 'head-full') {
+        note = memoParts.length
+          ? '前の単語の頭だけを切り取り、後ろの単語に重ねた。'
+          : '前の訳語の頭だけを切り取り、後ろの訳語に重ねた。';
+      } else if (method === 'full-tail') {
+        note = memoParts.length
+          ? '前の単語に、後ろの単語の尻尾だけをつないだ。'
+          : '前の訳語に、後ろの訳語の尻尾だけをつないだ。';
+      } else if (junctionsGood) {
+        note = '両方を音節の境目あたりで切って、母音と子音が交互に来るようつないだ。';
+      } else {
+        note = memoParts.length
+          ? '両方の単語の一部だけを切り取ってつないだ。'
+          : '両方の訳語の一部だけを切り取ってつないだ。';
+      }
+      memoParts.forEach(function (mp) {
+        note += 'キメラメモの「' + mp.part.entry.memoWord + '」を' +
+          chimeraPositionLabel(mp.index, parts.length) + 'に入れた。';
+      });
+      note += chimeraGenderNote(name);
+      if (joined.overlapped) {
+        note += '重なる文字は1つにまとめて、境目をなめらかにした。';
+      }
+      return {
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        nameKey: name,
+        kana: kana,
+        parts: parts,
+        method: method,
+        note: note,
+        memoKeys: memoParts.map(function (mp) { return mp.part.entry.memoKey; }),
+        memoPosition: memoParts.length
+          ? chimeraPositionLabel(memoParts[0].index, parts.length) : '',
+        pairKey: parts.map(function (p) {
+          return chimeraEntryKey(p.entry);
+        }).join('>'),
+        rank: score + Math.random() * 15
+      };
+    }
+
+    function chimeraPart(entry, label, latinFrag, kanaFrag) {
+      return { entry: entry, label: label, latinFrag: latinFrag, kanaFrag: kanaFrag };
+    }
+
+    /* ---------- キメラメモの単語を材料にする ---------- */
+
+    /* メモ本文から単語を取り出す。「、」・改行・カンマなどで区切る。
+       候補をそのまま入れた「カナ（Spell）」の形は1単語として扱う */
+    function memoTokens() {
+      var raw = String(memoText.value || '');
+      var tokens = [];
+      raw.split(/[\n\r、,，;；・\/:：]+/).forEach(function (chunk) {
+        var t = chunk.trim()
+          .replace(/^[「『"“]+/, '').replace(/[」』"”]+$/, '')
+          .replace(/[。.!！?？]+$/, '').trim();
+        if (!t) return;
+        if (/[（(].+[）)]$/.test(t) || !/\s/.test(t)) {
+          tokens.push(t);
+        } else {
+          /* 空白で区切られた並びは、単語ごとに分ける */
+          t.split(/\s+/).forEach(function (w) {
+            w = w.replace(/[。.!！?？]+$/, '').trim();
+            if (w) tokens.push(w);
+          });
+        }
+      });
+      return tokens;
+    }
+
+    function hiraganaToKatakana(text) {
+      return String(text).replace(/[ぁ-ん]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) + 0x60);
+      });
+    }
+
+    function kanaOnly(text) {
+      return hiraganaToKatakana(text).replace(/[^ァ-ヶー]/g, '');
+    }
+
+    function isKanaToken(text) {
+      return /^[ァ-ヶー]+$/.test(hiraganaToKatakana(text));
+    }
+
+    function memoSyntheticEntry(token, spellToken, spellClean, kanaClean) {
+      if (!spellClean || !kanaClean) return null;
+      return {
+        word: token, wordIndex: 999,
+        langCode: 'memo', langName: 'キメラメモ',
+        spellToken: spellToken,
+        spellClean: spellClean,
+        kanaClean: kanaClean,
+        morae: kanaMorae(kanaClean),
+        romanized: false,
+        isMemo: true, memoWord: token,
+        memoKey: spellClean + '|' + kanaClean
+      };
+    }
+
+    /* カナの単語から、名前らしく読めるローマ字を作る（ローズ → rozu） */
+    function memoRomaji(kanaClean) {
+      return kanaToRomaji(kanaClean).replace(/([aeiou])\1+/g, '$1');
+    }
+
+    /* メモの単語1つを切り貼りの材料に変える。
+       翻訳結果に同じスペル・同じカナ・同じ元の単語があれば、その材料を借りる。
+       無ければ、カナ⇔ローマ字を補って材料にする。
+       漢字だけの単語など材料にできないものは null（呼び出し側で案内する） */
+    function parseMemoToken(token, entries) {
+      var i, e;
+      var tokenKana = kanaOnly(token);
+      for (i = 0; i < entries.length; i++) {
+        e = entries[i];
+        if (e.spellToken.toLowerCase() === token.toLowerCase() ||
+            e.word === token ||
+            (tokenKana && isKanaToken(token) && e.kanaClean === tokenKana)) {
+          var copy = {};
+          Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
+          copy.isMemo = true;
+          copy.memoWord = token;
+          copy.memoKey = copy.spellClean + '|' + copy.kanaClean;
+          return copy;
+        }
+      }
+
+      /* 「ローズ（Rose）」のような形は、両側をそのまま使う */
+      var paren = /^(.+?)[（(](.+?)[）)]$/.exec(token);
+      if (paren) {
+        var left = paren[1].trim(), right = paren[2].trim();
+        var kanaSide = isKanaToken(left) ? left : (isKanaToken(right) ? right : null);
+        var latinSide = normalizeLatin(left) ? left : (normalizeLatin(right) ? right : null);
+        if (kanaSide && latinSide && kanaSide !== latinSide) {
+          return memoSyntheticEntry(token, latinSide,
+            normalizeLatin(latinSide), kanaOnly(kanaSide));
+        }
+        var inner = parseMemoToken(kanaSide || latinSide || left, entries);
+        if (inner) { inner.memoWord = token; inner.word = token; }
+        return inner;
+      }
+
+      if (isKanaToken(token)) {
+        var kanaClean = kanaOnly(token);
+        var romaji = memoRomaji(kanaClean);
+        return memoSyntheticEntry(token,
+          romaji.charAt(0).toUpperCase() + romaji.slice(1), romaji, kanaClean);
+      }
+
+      if (/[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ]/.test(token)) {
+        var spellClean = normalizeLatin(token);
+        var kanaFromLatin = kanaOnly(toKatakana(token, 'en'));
+        return memoSyntheticEntry(token, token, spellClean, kanaFromLatin);
+      }
+
+      if (/[Ѐ-ӿ]/.test(token)) { /* ロシア語などのキリル文字 */
+        var kanaRu = kanaOnly(toKatakana(token, 'ru'));
+        return memoSyntheticEntry(token, token, memoRomaji(kanaRu), kanaRu);
+      }
+      if (/[Ͱ-Ͽ]/.test(token)) { /* ギリシャ文字 */
+        var kanaEl = kanaOnly(toKatakana(token, 'el'));
+        return memoSyntheticEntry(token, token, memoRomaji(kanaEl), kanaEl);
+      }
+      return null;
+    }
+
+    function buildMemoEntries(tokens, entries) {
+      var memoEntries = [], unusable = [], seen = {};
+      tokens.forEach(function (token) {
+        var entry = parseMemoToken(token, entries);
+        if (!entry) { unusable.push(token); return; }
+        if (seen[entry.memoKey]) return; /* 同じ単語の重なりは1つにまとめる */
+        seen[entry.memoKey] = 1;
+        memoEntries.push(entry);
+      });
+      return { memoEntries: memoEntries, unusable: unusable };
+    }
+
+    /* メモの単語は、入っていると分かる大きさで切り取る。
+       短い単語は全体、長い単語でも半分以上を使う */
+    function minMemoFragLen(entry) {
+      var len = entry.spellClean.length;
+      if (len <= 3) return len;
+      return Math.min(len, Math.max(3, Math.ceil(len / 2)));
+    }
+
+    /* 候補を集める。メモの単語がある時は、メモの単語を含む組み合わせだけを作る。
+       これが「候補のすべてにメモの単語が1つ以上入る」という約束の要になる */
+    function collectChimeraCandidates(pool, memoPool, opts) {
+      opts = opts || {};
+      var hasMemo = memoPool.length > 0;
+      var totalMin = opts.relaxed ? 4 : 5;
+      var totalMax = opts.relaxed ? 13 : 11;
+      var candidates = [];
+      var i, j, hl, ts;
+      for (i = 0; i < pool.length; i++) {
+        for (j = 0; j < pool.length; j++) {
+          if (i === j) continue;
+          var A = pool[i], B = pool[j];
+          if (A.spellClean === B.spellClean) continue;
+          if (hasMemo && !A.isMemo && !B.isMemo) continue;
+          var perPair = [];
+          var minHead = A.isMemo ? minMemoFragLen(A) : 2;
+          var minTail = B.isMemo ? minMemoFragLen(B) : 2;
+          for (hl = minHead; hl <= A.spellClean.length; hl++) {
+            /* 全体を使うのは短い単語だけ。ただしメモの単語は全体でも入れてよいし、
+               後ろがメモの単語なら前の全体＋メモの尻尾も許す */
+            if (hl === A.spellClean.length && A.spellClean.length > 5 &&
+                !A.isMemo && !B.isMemo) continue;
+            for (ts = 0; ts <= B.spellClean.length - minTail; ts++) {
+              if (hl === A.spellClean.length && ts === 0) continue; /* 単純連結はしない */
+              var total = hl + (B.spellClean.length - ts);
+              if (total < totalMin || total > totalMax) continue;
+              var method = (hl < A.spellClean.length && ts > 0) ? 'both'
+                : (hl < A.spellClean.length ? 'head-full' : 'full-tail');
+              var aLabel = hl === A.spellClean.length ? '全体' : (hl <= 3 ? '頭' : '前半');
+              var bLabel = ts === 0 ? '全体' : (ts >= B.spellClean.length - 3 ? '尻尾' : '後半');
+              var cand = makeChimeraCandidate([
+                chimeraPart(A, aLabel, A.spellClean.slice(0, hl),
+                  chimeraKanaHead(A, hl / A.spellClean.length)),
+                chimeraPart(B, bLabel, B.spellClean.slice(ts),
+                  chimeraKanaTail(B, ts / B.spellClean.length))
+              ], method, opts);
+              if (cand) perPair.push(cand);
+            }
+          }
+          perPair.sort(function (a, b) { return b.rank - a.rank; });
+          candidates = candidates.concat(perPair.slice(0, 5));
+        }
+      }
+
+      /* 3語切り貼り: 頭＋真ん中＋尻尾。
+         メモがある時は、メモの単語を前・真ん中・後ろのどこかへ
+         ランダムに置いてから、残りを訳語で埋める */
+      function memoFragLen(entry, min, max) {
+        var len = entry.spellClean.length;
+        if (entry.isMemo) {
+          if (len <= 4 && Math.random() < 0.45) return len;
+          var lo = minMemoFragLen(entry);
+          var hi = Math.min(len, lo + 2);
+          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        }
+        if (len <= min) return len;
+        var n = min + Math.floor(Math.random() * (max - min + 1));
+        if (n >= len) n = len - 1;
+        return Math.max(1, n);
+      }
+      var attempt, attempts = hasMemo ? 900 : 700;
+      for (attempt = 0; attempt < attempts && pool.length >= 3; attempt++) {
+        var X, Y, Z;
+        if (hasMemo) {
+          var memoEntry = memoPool[Math.floor(Math.random() * memoPool.length)];
+          var others = shuffleChimera(pool.filter(function (e) {
+            return e !== memoEntry;
+          })).slice(0, 2);
+          if (others.length < 2) continue;
+          var slots = [null, null, null];
+          slots[Math.floor(Math.random() * 3)] = memoEntry;
+          var oi = 0;
+          for (var si = 0; si < 3; si++) {
+            if (!slots[si]) slots[si] = others[oi++];
+          }
+          X = slots[0]; Y = slots[1]; Z = slots[2];
+        } else {
+          var pickedIdx = [];
+          while (pickedIdx.length < 3) {
+            var ri = Math.floor(Math.random() * pool.length);
+            if (pickedIdx.indexOf(ri) === -1) pickedIdx.push(ri);
+          }
+          X = pool[pickedIdx[0]]; Y = pool[pickedIdx[1]]; Z = pool[pickedIdx[2]];
+        }
+        if (X.spellClean === Y.spellClean || Y.spellClean === Z.spellClean ||
+            X.spellClean === Z.spellClean) continue;
+        var headLen, midStart, midLen, tailLen;
+        if (hasMemo) {
+          headLen = memoFragLen(X, 2, 3);
+          tailLen = memoFragLen(Z, 2, 4);
+          if (Y.isMemo && Y.spellClean.length <= 4 && Math.random() < 0.45) {
+            midStart = 0; midLen = Y.spellClean.length;
+          } else if (Y.isMemo) {
+            midLen = Math.min(Y.spellClean.length,
+              minMemoFragLen(Y) + Math.floor(Math.random() * 2));
+            midStart = Math.floor(Math.random() *
+              (Y.spellClean.length - midLen + 1));
+          } else if (Y.spellClean.length <= 3) {
+            if (!Y.isMemo) continue;
+            midStart = 0; midLen = Y.spellClean.length;
+          } else {
+            midStart = 1 + Math.floor(Math.random() *
+              Math.max(1, Y.spellClean.length - 3));
+            midLen = 2 + Math.floor(Math.random() * 2);
+            if (midStart + midLen > Y.spellClean.length - 1) continue;
+          }
+        } else {
+          headLen = 2 + Math.floor(Math.random() * 2);
+          if (headLen >= X.spellClean.length) continue;
+          midStart = 1 + Math.floor(Math.random() * Math.max(1, Y.spellClean.length - 3));
+          midLen = 2 + Math.floor(Math.random() * 2);
+          if (midStart + midLen > Y.spellClean.length - 1) continue;
+          tailLen = 2 + Math.floor(Math.random() * 3);
+          if (tailLen >= Z.spellClean.length) continue;
+        }
+        var totalLen = headLen + midLen + tailLen;
+        var threeMin = opts.relaxed ? 5 : 6;
+        if (totalLen < threeMin || totalLen > totalMax) continue;
+        var cand3 = makeChimeraCandidate([
+          chimeraPart(X, headLen === X.spellClean.length ? '全体' : '頭',
+            X.spellClean.slice(0, headLen),
+            chimeraKanaHead(X, headLen / X.spellClean.length)),
+          chimeraPart(Y, midLen === Y.spellClean.length ? '全体' : '真ん中',
+            Y.spellClean.slice(midStart, midStart + midLen),
+            chimeraKanaMiddle(Y, midStart / Y.spellClean.length,
+              (midStart + midLen) / Y.spellClean.length)),
+          chimeraPart(Z, tailLen === Z.spellClean.length ? '全体' : '尻尾',
+            Z.spellClean.slice(Z.spellClean.length - tailLen),
+            chimeraKanaTail(Z, (Z.spellClean.length - tailLen) / Z.spellClean.length))
+        ], 'three', opts);
+        if (cand3) candidates.push(cand3);
+      }
+
+      candidates.sort(function (a, b) { return b.rank - a.rank; });
+      return candidates;
+    }
+
+    /* 候補が偏らないよう、同じ組み合わせ・同じ材料・同じ切り方に上限を付けて選ぶ。
+       前回出した名前は、材料が尽きるまで避ける。
+       メモがある時は、使うメモの単語と入れる位置が候補ごとにばらけるよう、
+       既に使った単語・位置の候補は順位を下げて選ぶ */
+    function selectChimeraCandidates(candidates, hasMemo) {
+      var target = 8, picked = [], usedNames = {};
+      var pairCounts = {}, entryCounts = {}, methodCounts = {};
+      var memoCounts = {}, positionCounts = {};
+      var reusedShown = false;
+      var passes = [
+        { pairCap: 1, entryCap: 2, methodCap: 4, threeCap: 2, allowShown: false },
+        { pairCap: 2, entryCap: 3, methodCap: 6, threeCap: 3, allowShown: false },
+        { pairCap: 3, entryCap: 4, methodCap: 8, threeCap: 8, allowShown: true }
+      ];
+
+      function eligible(c, pass) {
+        if (usedNames[c.nameKey]) return false;
+        if (!pass.allowShown && shownChimeraNames[c.nameKey]) return false;
+        if ((pairCounts[c.pairKey] || 0) >= pass.pairCap) return false;
+        if ((methodCounts[c.method] || 0) >= pass.methodCap) return false;
+        if (c.method === 'three' && (methodCounts.three || 0) >= pass.threeCap) return false;
+        var overEntry = false;
+        c.parts.forEach(function (p) {
+          /* メモの単語は全候補に入る約束なので、材料の上限から外す */
+          if (p.entry.isMemo) return;
+          var k = chimeraEntryKey(p.entry);
+          if ((entryCounts[k] || 0) >= pass.entryCap) overEntry = true;
+        });
+        return !overEntry;
+      }
+
+      function addPick(c) {
+        picked.push(c);
+        usedNames[c.nameKey] = 1;
+        if (shownChimeraNames[c.nameKey]) reusedShown = true;
+        pairCounts[c.pairKey] = (pairCounts[c.pairKey] || 0) + 1;
+        methodCounts[c.method] = (methodCounts[c.method] || 0) + 1;
+        c.parts.forEach(function (p) {
+          var k = chimeraEntryKey(p.entry);
+          entryCounts[k] = (entryCounts[k] || 0) + 1;
+        });
+        c.memoKeys.forEach(function (k) {
+          memoCounts[k] = (memoCounts[k] || 0) + 1;
+        });
+        if (c.memoPosition) {
+          positionCounts[c.memoPosition] = (positionCounts[c.memoPosition] || 0) + 1;
+        }
+      }
+
+      passes.forEach(function (pass) {
+        if (!hasMemo) {
+          for (var n = 0; n < candidates.length && picked.length < target; n++) {
+            if (eligible(candidates[n], pass)) addPick(candidates[n]);
+          }
+          return;
+        }
+        while (picked.length < target) {
+          var best = null, bestAdjusted = -Infinity;
+          for (var m = 0; m < candidates.length; m++) {
+            var c = candidates[m];
+            if (!eligible(c, pass)) continue;
+            var leastUsedMemo = Math.min.apply(null, c.memoKeys.map(function (k) {
+              return memoCounts[k] || 0;
+            }));
+            var adjusted = c.rank - 24 * leastUsedMemo -
+              8 * (positionCounts[c.memoPosition] || 0);
+            if (adjusted > bestAdjusted) {
+              bestAdjusted = adjusted;
+              best = c;
+            }
+          }
+          if (!best) break;
+          addPick(best);
+        }
+      });
+
+      return { picked: picked, reusedShown: reusedShown };
+    }
+
+    function generateChimeraCandidates(entries) {
+      var memoAll = entries.filter(function (e) { return e.isMemo; });
+      var nonMemo = entries.filter(function (e) { return !e.isMemo; });
+      var hasMemo = memoAll.length > 0;
+      /* メモの単語が多い時は、毎回ランダムに一部を材料にする */
+      var memoPool = memoAll.length > 12
+        ? shuffleChimera(memoAll).slice(0, 12) : memoAll.slice();
+      var pool = hasMemo
+        ? memoPool.concat(sampleChimeraPool(nonMemo,
+            Math.max(0, 36 - memoPool.length)))
+        : sampleChimeraPool(entries, 36);
+
+      var candidates = collectChimeraCandidates(pool, memoPool, {});
+      var selection = selectChimeraCandidates(candidates, hasMemo);
+
+      if (hasMemo && selection.picked.length < 8) {
+        /* メモの単語を入れた候補が足りなければ、門を緩めてもう一度集める。
+           それでもメモの単語を含まない候補は絶対に出さない */
+        var relaxed = collectChimeraCandidates(pool, memoPool,
+          { relaxed: true, minScore: 15 });
+        var seenNames = {};
+        candidates.forEach(function (c) { seenNames[c.nameKey] = 1; });
+        relaxed.forEach(function (c) {
+          if (!seenNames[c.nameKey]) {
+            seenNames[c.nameKey] = 1;
+            candidates.push(c);
+          }
+        });
+        candidates.sort(function (a, b) { return b.rank - a.rank; });
+        selection = selectChimeraCandidates(candidates, hasMemo);
+      }
+
+      if (selection.reusedShown) shownChimeraNames = {};
+      selection.picked.forEach(function (c) { shownChimeraNames[c.nameKey] = 1; });
+      return selection.picked;
+    }
+
+    function copyChimeraCandidate(cand, btn) {
+      var text = cand.kana + '（' + cand.name + '）';
+      function done() {
+        btn.textContent = 'コピーしました';
+        setTimeout(function () { btn.textContent = 'コピーする'; }, 1600);
+        showToast('「' + text + '」をコピーしました');
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) { /* 手動コピーに委ねる */ }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); done(); });
+      } else { fallback(); done(); }
+    }
+
+    function renderChimeraCandidates(candidates, materialCount, memoInfo) {
+      memoInfo = memoInfo || { memoEntries: [], unusable: [] };
+      autoArea.innerHTML = '';
+      autoArea.className = 'show';
+      var head = document.createElement('div');
+      head.className = 'auto-head';
+      var h = document.createElement('h3');
+      h.textContent = '自動キメラ候補';
+      var spacer = document.createElement('span');
+      spacer.className = 'spacer';
+      var regenBtn = document.createElement('button');
+      regenBtn.type = 'button';
+      regenBtn.className = 'btn-sub';
+      regenBtn.textContent = '別の切り貼りで作り直す';
+      regenBtn.addEventListener('click', function () { runAutoChimera(); });
+      head.appendChild(h);
+      head.appendChild(spacer);
+      head.appendChild(regenBtn);
+      autoArea.appendChild(head);
+
+      var cap = document.createElement('p');
+      cap.className = 'hint';
+      if (memoInfo.memoEntries.length) {
+        cap.textContent = '材料' + materialCount + '件（うちキメラメモの単語' +
+          memoInfo.memoEntries.length + '件）から作った候補です。' +
+          'どの候補にも、キメラメモの単語が1つ以上入っています。';
+      } else {
+        cap.textContent = '訳語' + materialCount + '件から、単語の一部を切り貼りして作った候補です。';
+      }
+      if (chimeraGender !== 'any') {
+        cap.textContent += '性別の雰囲気は「' +
+          CHIMERA_GENDER_LABELS[chimeraGender] + '」寄りです。';
+      }
+      if (memoInfo.unusable.length) {
+        cap.textContent += 'メモの「' + memoInfo.unusable.join('」「') +
+          '」は材料にできなかったので除きました（カタカナか英字で書くと入れられます）。';
+      }
+      autoArea.appendChild(cap);
+
+      var grid = document.createElement('div');
+      grid.className = 'chimera-grid';
+      candidates.forEach(function (cand) {
+        var card = document.createElement('div');
+        card.className = 'chimera-card';
+
+        var nameEl = document.createElement('div');
+        nameEl.className = 'chimera-name';
+        nameEl.textContent = cand.name;
+        card.appendChild(nameEl);
+
+        var kanaEl = document.createElement('div');
+        kanaEl.className = 'chimera-kana';
+        kanaEl.textContent = cand.kana;
+        card.appendChild(kanaEl);
+
+        var spliceEl = document.createElement('div');
+        spliceEl.className = 'chimera-splice';
+        spliceEl.textContent =
+          cand.parts.map(function (p) { return p.latinFrag; }).join(' ＋ ') +
+          ' ／ ' +
+          cand.parts.map(function (p) { return p.kanaFrag; }).join(' ＋ ');
+        card.appendChild(spliceEl);
+
+        var srcEl = document.createElement('p');
+        srcEl.className = 'chimera-src';
+        cand.parts.forEach(function (p, idx) {
+          if (idx > 0) srcEl.appendChild(document.createTextNode(' ＋ '));
+          if (p.entry.isMemo) {
+            var memoSpan = document.createElement('span');
+            memoSpan.className = 'memo-src';
+            var memoText2 = 'キメラメモ「' + p.entry.memoWord + '」';
+            if (p.entry.langName !== 'キメラメモ') {
+              memoText2 += '（' + p.entry.word + '・' + p.entry.langName +
+                ' ' + p.entry.spellToken + '）';
+            }
+            memoText2 += 'を' + chimeraPositionLabel(idx, cand.parts.length) +
+              'に（' + p.label + '）';
+            memoSpan.textContent = memoText2;
+            srcEl.appendChild(memoSpan);
+          } else {
+            srcEl.appendChild(document.createTextNode(
+              p.entry.word + '（' + p.entry.langName + ' ' +
+              p.entry.spellToken + '）の' + p.label));
+          }
+        });
+        card.appendChild(srcEl);
+
+        var noteEl = document.createElement('p');
+        noteEl.className = 'chimera-note';
+        var note = cand.note;
+        if (cand.parts.some(function (p) { return p.entry.romanized; })) {
+          note += 'ラテン文字でない訳語は、読みをローマ字にして切り貼りした。';
+        }
+        noteEl.textContent = note;
+        card.appendChild(noteEl);
+
+        var actions = document.createElement('div');
+        actions.className = 'chimera-actions';
+        var copyBtn2 = document.createElement('button');
+        copyBtn2.type = 'button';
+        copyBtn2.className = 'btn-copy-chimera';
+        copyBtn2.textContent = 'コピーする';
+        copyBtn2.addEventListener('click', function () { copyChimeraCandidate(cand, copyBtn2); });
+        var memoBtn = document.createElement('button');
+        memoBtn.type = 'button';
+        memoBtn.className = 'btn-sub';
+        memoBtn.textContent = 'メモへ入れる';
+        memoBtn.addEventListener('click', function () {
+          addPart(cand.kana + '（' + cand.name + '）');
+        });
+        actions.appendChild(copyBtn2);
+        actions.appendChild(memoBtn);
+        card.appendChild(actions);
+
+        grid.appendChild(card);
+      });
+      autoArea.appendChild(grid);
+    }
+
+    function renderAutoMessage(text) {
+      autoArea.innerHTML = '';
+      autoArea.className = 'show';
+      var box = document.createElement('div');
+      box.className = 'auto-message';
+      box.textContent = text;
+      autoArea.appendChild(box);
+    }
+
+    function runAutoChimera() {
+      var entries = usableChimeraEntries();
+      var tokens = memoTokens();
+      var memoInfo = buildMemoEntries(tokens, entries);
+
+      if (tokens.length && !memoInfo.memoEntries.length) {
+        /* メモの単語を入れられないまま、メモ無しの候補を出すことはしない */
+        renderAutoMessage(
+          'キメラメモの「' + tokens.join('」「') + '」を、そのまま名前に入れる材料にできませんでした。' +
+          'メモの単語はカタカナか英字で書いてください（例：ローズ、rose）。' +
+          'メモを空にすれば、訳語だけで候補を作れます。'
+        );
+        return;
+      }
+
+      /* メモの単語と重なる訳語は、メモ側の材料に置き換える。
+         こうしておくと、メモ無しの材料として紛れ込むことがない */
+      var merged = entries.filter(function (e) {
+        return !memoInfo.memoEntries.some(function (m) {
+          return m.spellClean === e.spellClean && m.kanaClean === e.kanaClean;
+        });
+      }).concat(memoInfo.memoEntries);
+
+      if (merged.length < 2) {
+        renderAutoMessage(
+          '切り貼りする材料が足りません（今の材料は' + merged.length + '件）。' +
+          '単語をもう1つ増やすか、言語を増やして、もう一度翻訳してください。'
+        );
+        return;
+      }
+      var candidates = generateChimeraCandidates(merged);
+      if (!candidates.length) {
+        renderAutoMessage(memoInfo.memoEntries.length
+          ? 'キメラメモの単語を入れたまま、名前らしく読める切り貼りが見つかりませんでした。' +
+            '単語や言語を増やして翻訳し直すか、メモの単語を変えてみてください。'
+          : '名前らしく読める切り貼りが見つかりませんでした。' +
+            '単語や言語を増やして翻訳し直すと、組み合わせが増えます。');
+        return;
+      }
+      renderChimeraCandidates(candidates, merged.length, memoInfo);
+      autoHint.textContent = memoInfo.memoEntries.length
+        ? '候補のすべてにキメラメモの単語が入っています。気に入らなければ「別の切り貼りで作り直す」で、新しい候補が出ます。'
+        : '気に入らなければ「別の切り貼りで作り直す」で、新しい候補が出ます。';
+    }
+
+    autoBtn.addEventListener('click', runAutoChimera);
+    </script>
+  </body>
+</html>
