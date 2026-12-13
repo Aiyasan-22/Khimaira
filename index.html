@@ -29,7 +29,7 @@
         --latin: Georgia, "Times New Roman", "Noto Serif JP", serif;
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 196px; }
       body {
         margin: 0;
         background:
@@ -43,7 +43,7 @@
       main { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
 
       /* ---------- hero ---------- */
-      .hero { text-align: center; padding: 34px 8px 10px; }
+      .hero { text-align: center; padding: 20px 8px 8px; }
       .hero .rule { display: flex; align-items: center; gap: 12px; color: var(--accent); margin: 0 auto 14px; max-width: 420px; }
       .hero .rule::before, .hero .rule::after {
         content: ""; flex: 1; height: 1px;
@@ -79,7 +79,7 @@
       .hint { color: var(--text-dim); font-size: 13px; margin: 8px 0 0; }
 
       button {
-        font-family: var(--serif); cursor: pointer; border-radius: 8px;
+        font-family: var(--serif); cursor: pointer; border-radius: 8px; touch-action: manipulation;
         min-height: 44px; padding: 8px 18px; font-size: 15px; letter-spacing: 0.06em;
       }
       .btn-primary {
@@ -100,24 +100,56 @@
       }
       .btn-auto:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
       .btn-auto:not(:disabled):active { transform: translateY(1px); }
-      .gender-row {
+      .gender-row, .choice-row {
         display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px;
       }
-      .gender-label { font-size: 13.5px; color: var(--text-dim); letter-spacing: 0.08em; margin-right: 2px; }
-      label.gender-chip {
+      .gender-label, .choice-label { font-size: 13.5px; color: var(--text-dim); letter-spacing: 0.08em; margin-right: 2px; }
+      label.gender-chip, label.choice-chip {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-soft); border-radius: 99px;
         background: rgba(3, 10, 20, 0.35); cursor: pointer; font-size: 14.5px; color: var(--text-dim);
       }
-      label.gender-chip input {
+      label.gender-chip input, label.choice-chip input {
         width: 16px; height: 16px; margin: 0; flex: none; cursor: pointer;
         accent-color: #4fd8c4;
       }
-      label.gender-chip:has(input:checked) {
+      label.gender-chip:has(input:checked), label.choice-chip:has(input:checked) {
         border-color: var(--teal); background: rgba(79, 216, 196, 0.16);
         color: var(--accent-bright); font-weight: 700;
       }
-      label.gender-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+      label.gender-chip:has(input:focus-visible), label.choice-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .translate-row { display: flex; gap: 8px; margin-top: 14px; }
+      .translate-row .btn-primary { flex: 1.35; width: auto; margin-top: 0; min-width: 0; }
+      .btn-odai { flex: 1.15; min-height: 52px; font-size: 15px; min-width: 0; padding: 8px 6px; white-space: nowrap; }
+      .length-block { margin-top: 14px; }
+      .length-head { display: flex; align-items: baseline; gap: 10px; }
+      .length-value { font-size: 15px; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.06em; }
+      .length-bar-wrap {
+        display: flex; align-items: center; gap: 10px; margin-top: 6px;
+        padding: 4px 2px; border-radius: 8px;
+      }
+      .length-end { font-size: 13px; color: var(--text-dim); flex: none; letter-spacing: 0.08em; }
+      #lengthRange {
+        flex: 1; min-width: 0; height: 36px; margin: 0; cursor: pointer;
+        accent-color: #4fd8c4; touch-action: none;
+      }
+      #lengthRange:disabled { opacity: 0.45; cursor: pointer; }
+      .length-scale {
+        display: flex; justify-content: space-between; padding: 0 44px;
+        font-size: 11.5px; color: var(--text-dim); line-height: 1.4;
+      }
+      .omakase-chip {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 40px; padding: 6px 16px; margin-top: 8px;
+        border: 1px solid var(--line-soft); border-radius: 99px;
+        background: rgba(3, 10, 20, 0.35); color: var(--text-dim); font-size: 14.5px;
+      }
+      .omakase-chip.is-on {
+        border-color: var(--teal); background: rgba(79, 216, 196, 0.16);
+        color: var(--accent-bright); font-weight: 700;
+      }
+      .omakase-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .length-hint { margin-top: 6px; }
       #autoHint { text-align: center; }
       #autoArea { display: none; margin-top: 16px; }
       #autoArea.show { display: block; }
@@ -132,6 +164,11 @@
       .chimera-card {
         background: rgba(4, 13, 25, 0.55); border: 1px solid var(--line-soft); border-radius: 10px;
         padding: 14px; min-width: 0;
+      }
+      .chimera-form-tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+        color: var(--teal); border: 1px solid rgba(79, 216, 196, 0.55); border-radius: 99px;
+        padding: 2px 10px; margin-bottom: 8px;
       }
       .chimera-name {
         font-family: var(--latin); font-size: 27px; font-weight: 700; line-height: 1.25;
@@ -153,8 +190,52 @@
       }
 
       /* ---------- language chips ---------- */
+      .lang-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .lang-head h2 { flex: 1; min-width: 0; margin: 0; }
+      .btn-vibe {
+        flex: none; min-height: 40px; padding: 6px 14px; font-size: 14px;
+        background: rgba(79, 216, 196, 0.12); color: var(--accent-bright);
+        border: 1px solid var(--teal); font-weight: 700; white-space: nowrap;
+      }
+      .btn-vibe:active { transform: translateY(1px); }
+      .btn-vibe:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .vibe-panel {
+        border: 1px solid var(--teal); border-radius: 10px;
+        background: rgba(4, 13, 25, 0.55);
+        padding: 12px 14px 8px; margin-bottom: 14px;
+      }
+      .vibe-panel[hidden] { display: none; }
+      .vibe-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .vibe-title { font-size: 15px; font-weight: 900; letter-spacing: 0.12em; color: var(--accent-bright); }
+      .vibe-head .spacer { flex: 1; }
+      .vibe-close { min-height: 38px; padding: 4px 12px; font-size: 13.5px; }
+      .vibe-list { list-style: none; margin: 0; padding: 0; }
+      .vibe-list li {
+        display: grid; grid-template-columns: 118px 1fr; gap: 10px;
+        padding: 7px 0; border-top: 1px solid var(--line-soft);
+        font-size: 14.5px; line-height: 1.6;
+      }
+      .vibe-lang { font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+      .vibe-desc { color: var(--text); min-width: 0; }
+      .vibe-ex { color: var(--text-dim); font-size: 13px; white-space: nowrap; }
+      @media (max-width: 430px) {
+        .vibe-list li { grid-template-columns: 104px 1fr; gap: 8px; font-size: 14px; }
+        .btn-vibe { padding: 6px 10px; font-size: 13.5px; }
+      }
       .lang-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .btn-lang-toggle {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        width: 100%; min-height: 48px; padding: 8px 16px; margin-bottom: 12px;
+        background: rgba(110, 195, 238, 0.10); color: var(--accent-bright);
+        border: 1px solid var(--line); font-weight: 700; font-size: 15px;
+      }
+      .btn-lang-toggle[aria-expanded="false"] { margin-bottom: 0; }
+      .btn-lang-toggle:active { transform: translateY(1px); }
+      .btn-lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .lang-summary { color: var(--text-dim); font-weight: 500; font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; }
+      .lang-toggle-label { white-space: nowrap; }
       .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+      .lang-grid[hidden] { display: none; }
       label.lang-chip {
         display: flex; align-items: center; gap: 9px;
         min-height: 44px; padding: 8px 12px;
@@ -166,7 +247,9 @@
       label.lang-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 
       /* ---------- progress / status ---------- */
-      #progress { display: none; margin-top: 16px; }
+      #progress { display: none; margin-top: 16px; scroll-margin-bottom: 196px; }
+      #message { scroll-margin-bottom: 196px; }
+      .translate-row { scroll-margin-bottom: 196px; }
       #progress .bar { height: 8px; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: #071222; }
       #progress .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2e7cc2, #8fd8f7); transition: width 0.25s ease; }
       #progress p { margin: 6px 0 0; font-size: 13.5px; color: var(--text-dim); }
@@ -327,20 +410,12 @@
 
       <section class="panel" aria-labelledby="h-input">
         <h2 id="h-input"><span class="no">1</span>単語を入れる</h2>
-        <textarea id="wordInput" rows="4" placeholder="例：&#10;星&#10;月、剣&#10;薔薇"></textarea>
+        <textarea id="wordInput" rows="3" placeholder="例：&#10;星、月&#10;剣、薔薇"></textarea>
         <p class="hint">改行・「、」・カンマで区切って、複数の単語をまとめて入れられます（最大10個まで）。</p>
-        <button class="btn-primary" id="translateBtn" type="button">翻訳する</button>
-        <button class="btn-auto" id="autoChimeraBtn" type="button" disabled>✦ キメラネームを自動で作る</button>
-        <div class="gender-row" role="radiogroup" aria-label="名前の性別の雰囲気">
-          <span class="gender-label">性別の雰囲気</span>
-          <label class="gender-chip"><input type="radio" name="chimeraGender" value="male" />男</label>
-          <label class="gender-chip"><input type="radio" name="chimeraGender" value="female" />女</label>
-          <label class="gender-chip"><input type="radio" name="chimeraGender" value="neutral" />中性的</label>
-          <label class="gender-chip"><input type="radio" name="chimeraGender" value="unknown" />不明</label>
-          <label class="gender-chip"><input type="radio" name="chimeraGender" value="any" checked />お任せ</label>
+        <div class="translate-row">
+          <button class="btn-primary" id="translateBtn" type="button">翻訳する</button>
+          <button class="btn-sub btn-odai" id="odaiBtn" type="button">✦ お題ランダム</button>
         </div>
-        <p class="hint" id="autoHint">翻訳が終わると押せるようになります。訳語の一部を切り貼りして、名前の候補を自動で作ります。キメラメモに単語がある時は、その単語が候補のすべてに1つ以上入ります。</p>
-        <div id="autoArea" aria-live="polite"></div>
         <div id="message" role="alert"></div>
         <div id="progress" aria-live="polite">
           <div class="load-stage" aria-hidden="true">
@@ -376,15 +451,62 @@
           <div class="bar"><i id="progressFill"></i></div>
           <p id="progressText">翻訳中…</p>
         </div>
+        <button class="btn-auto" id="autoChimeraBtn" type="button" disabled>✦ キメラネームを自動で作る</button>
+        <div class="choice-row" role="radiogroup" aria-label="名前の形">
+          <span class="choice-label">名前の形</span>
+          <label class="choice-chip"><input type="radio" name="chimeraForm" value="full" />フルネーム</label>
+          <label class="choice-chip"><input type="radio" name="chimeraForm" value="given" />名前のみ</label>
+          <label class="choice-chip"><input type="radio" name="chimeraForm" value="surname" />苗字のみ</label>
+          <label class="choice-chip"><input type="radio" name="chimeraForm" value="any" checked />お任せ</label>
+        </div>
+        <div class="gender-row" role="radiogroup" aria-label="名前の性別の雰囲気">
+          <span class="gender-label">性別の雰囲気</span>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="male" />男</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="female" />女</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="neutral" />中性的</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="unknown" />不明</label>
+          <label class="gender-chip"><input type="radio" name="chimeraGender" value="any" checked />お任せ</label>
+        </div>
+        <div class="length-block">
+          <div class="length-head">
+            <span class="choice-label" id="lengthLabel">名前の長さ</span>
+            <span class="length-value" id="lengthValue">お任せ</span>
+          </div>
+          <div class="length-bar-wrap" id="lengthBarWrap">
+            <span class="length-end">短い</span>
+            <input type="range" id="lengthRange" min="2" max="12" step="1" value="8" disabled aria-labelledby="lengthLabel lengthValue" />
+            <span class="length-end">長い</span>
+          </div>
+          <div class="length-scale" aria-hidden="true"><span>2文字</span><span>12文字</span></div>
+          <button class="omakase-chip is-on" id="lengthOmakaseBtn" type="button" aria-pressed="true">お任せ</button>
+          <p class="hint length-hint">バーを触ると、スペルの文字数を決められます。フルネームの時は、苗字と名前のそれぞれがこの長さくらいになります。</p>
+        </div>
+        <p class="hint" id="autoHint">翻訳が終わると押せるようになります。訳語の一部を切り貼りして、名前の候補を自動で作ります。名前の形・性別の雰囲気・長さも選べます。キメラメモに単語がある時は、その単語が候補のすべてに1つ以上入ります。</p>
+        <div id="autoArea" aria-live="polite"></div>
       </section>
 
       <section class="panel" aria-labelledby="h-lang">
-        <h2 id="h-lang"><span class="no">2</span>言語を選ぶ</h2>
+        <div class="lang-head">
+          <h2 id="h-lang"><span class="no">2</span>言語を選ぶ</h2>
+          <button class="btn-vibe" id="vibeBtn" type="button" aria-expanded="false" aria-controls="vibePanel">✦ 言語の響きを見る</button>
+        </div>
         <div class="lang-tools">
           <button class="btn-sub" id="allOnBtn" type="button">全て選ぶ</button>
           <button class="btn-sub" id="allOffBtn" type="button">全て外す</button>
         </div>
-        <div class="lang-grid" id="langGrid"></div>
+        <div class="vibe-panel" id="vibePanel" hidden>
+          <div class="vibe-head">
+            <span class="vibe-title">言語の響き一覧</span>
+            <span class="spacer"></span>
+            <button class="btn-sub vibe-close" id="vibeCloseBtn" type="button">閉じる</button>
+          </div>
+          <ul class="vibe-list" id="vibeList"></ul>
+        </div>
+        <button class="btn-lang-toggle" id="langToggleBtn" type="button" aria-expanded="false" aria-controls="langGrid">
+          <span class="lang-summary" id="langSummary">15言語選択中</span>
+          <span class="lang-toggle-label" id="langToggleLabel">言語一覧を開く ▽</span>
+        </button>
+        <div class="lang-grid" id="langGrid" hidden></div>
       </section>
 
       <section aria-labelledby="h-result" style="margin-top:22px;">
@@ -1314,11 +1436,85 @@
       label.appendChild(span);
       langGrid.appendChild(label);
     });
+    /* 言語一覧は最初は収納。ボタンで開閉し、選択数をいつも表示する */
+    var langSummary = document.getElementById('langSummary');
+    function updateLangSummary() {
+      var count = 0;
+      LANGS.forEach(function (l) { if (checkboxes[l.code].checked) count++; });
+      langSummary.textContent = count + '言語選択中';
+    }
+    LANGS.forEach(function (l) {
+      checkboxes[l.code].addEventListener('change', updateLangSummary);
+    });
+    updateLangSummary();
+    var langToggleBtn = document.getElementById('langToggleBtn');
+    var langToggleLabel = document.getElementById('langToggleLabel');
+    langToggleBtn.addEventListener('click', function () {
+      var open = langGrid.hidden;
+      langGrid.hidden = !open;
+      langToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      langToggleLabel.textContent = open ? '言語一覧を閉じる △' : '言語一覧を開く ▽';
+    });
     document.getElementById('allOnBtn').addEventListener('click', function () {
       LANGS.forEach(function (l) { checkboxes[l.code].checked = true; });
+      updateLangSummary();
     });
     document.getElementById('allOffBtn').addEventListener('click', function () {
       LANGS.forEach(function (l) { checkboxes[l.code].checked = false; });
+      updateLangSummary();
+    });
+
+    /* 言語の響き一覧: 名前にした時の雰囲気を1言語1行で。
+       例は内蔵辞書の「星／月／光」あたりの読みから */
+    var LANG_VIBES = {
+      en: ['すっきり現代的で力強い', 'スター、ナイト'],
+      fr: ['柔らかく優雅、鼻にかかる響き', 'リュヌ、エトワール'],
+      it: ['明るく歌うよう、母音で終わる', 'ステッラ、ルーナ'],
+      la: ['荘厳で古めかしい、-us／-a語尾', 'ルクス、ステッラ'],
+      de: ['硬く力強い、子音が重い', 'シュテルン、ナハト'],
+      ru: ['重厚で冷たく、少し影がある', 'ズヴェズダ、ルナ'],
+      fi: ['透明で柔らかく、母音が重なる', 'テフティ、ルミ'],
+      sv: ['軽やかで涼しい、澄んだ響き', 'シェールナ、モーネ'],
+      no: ['穏やかで澄んで、やさしい', 'スティエーネ、リュース'],
+      is: ['古く神秘的、荒々しさもある', 'スティアルナ、トゥングル'],
+      el: ['神話的で力強く、-os語尾', 'アステーリ、フォス'],
+      cy: ['幻想的で独特、wやllの響き', 'セレン、ルアイアド'],
+      ro: ['甘くロマンチック、-ă語尾', 'ステア、ルーナ'],
+      es: ['情熱的で明るく、歯切れよい', 'エストレージャ、ルーナ'],
+      pt: ['柔らかく哀愁、鼻音が混じる', 'エストレーラ、ルア']
+    };
+    var vibePanel = document.getElementById('vibePanel');
+    var vibeBtn = document.getElementById('vibeBtn');
+    var vibeList = document.getElementById('vibeList');
+    LANGS.forEach(function (lang) {
+      var vibe = LANG_VIBES[lang.code];
+      if (!vibe) return;
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'vibe-lang';
+      name.textContent = lang.name;
+      var desc = document.createElement('span');
+      desc.className = 'vibe-desc';
+      desc.textContent = vibe[0] + ' ';
+      var ex = document.createElement('span');
+      ex.className = 'vibe-ex';
+      ex.textContent = '（' + vibe[1] + '）';
+      desc.appendChild(ex);
+      li.appendChild(name);
+      li.appendChild(desc);
+      vibeList.appendChild(li);
+    });
+    function setVibeOpen(open) {
+      vibePanel.hidden = !open;
+      vibeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      vibeBtn.textContent = open ? '✦ 響き一覧を閉じる' : '✦ 言語の響きを見る';
+    }
+    vibeBtn.addEventListener('click', function () {
+      setVibeOpen(vibePanel.hidden);
+    });
+    document.getElementById('vibeCloseBtn').addEventListener('click', function () {
+      setVibeOpen(false);
+      vibeBtn.focus();
     });
 
     var wordInput = document.getElementById('wordInput');
@@ -1410,14 +1606,22 @@
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var timer = null;
       var opts = {};
-      if (ctrl) {
-        opts.signal = ctrl.signal;
-        timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000);
-      }
-      return fetch(url, opts).then(function (res) {
-        if (timer) clearTimeout(timer);
+      if (ctrl) opts.signal = ctrl.signal;
+      var request = fetch(url, opts).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
+      });
+      /* AbortControllerが効かない環境でも、ここで必ず打ち切る。
+         打ち切れないと翻訳ボタンが「翻訳中…」のまま戻らなくなる */
+      var timeout = new Promise(function (resolve, reject) {
+        timer = setTimeout(function () {
+          if (ctrl) { try { ctrl.abort(); } catch (e) { /* 打ち切り済み扱いで進める */ } }
+          reject(new Error('タイムアウト'));
+        }, timeoutMs || 12000);
+      });
+      return Promise.race([request, timeout]).then(function (data) {
+        if (timer) clearTimeout(timer);
+        return data;
       }).catch(function (err) {
         if (timer) clearTimeout(timer);
         if (err && err.name === 'AbortError') throw new Error('タイムアウト');
@@ -1551,7 +1755,7 @@
 
       running = true;
       lastResults = [];
-      resetAutoChimera();
+      try { resetAutoChimera(); } catch (e) { /* 自動生成側の不調で翻訳まで止めない */ }
       translateBtn.disabled = true;
       translateBtn.textContent = '翻訳中…';
       resultsEl.innerHTML = '';
@@ -1562,6 +1766,8 @@
       progressEl.style.display = 'block';
       progressFill.style.width = '0%';
       startLoadFx();
+      /* 翻訳中表示が下のキメラメモに隠れている時は、見える位置まで寄せる */
+      try { progressEl.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 寄せられなくても翻訳は進む */ }
       function tick(label) {
         done++;
         var pct = Math.round(done / total * 100);
@@ -1675,14 +1881,14 @@
         });
       });
 
-      chain.then(function () {
+      function finishTranslate() {
         running = false;
         translateBtn.disabled = false;
         translateBtn.textContent = '翻訳する';
         /* 取得が終わったら演出を消して結果に切り替える */
         stopLoadFx();
         progressEl.style.display = 'none';
-        finishAutoChimera();
+        try { finishAutoChimera(); } catch (e) { /* ボタンは既に戻してある */ }
         if (failCount > 0) {
           showMessage(failCount + '件取得できませんでした。翻訳サービスへの通信が塞がれている可能性があります。' +
             'LINEなどのアプリ内ブラウザで開いている場合は、SafariやChromeで開き直すか、' +
@@ -1690,6 +1896,11 @@
             '星・月・薔薇など内蔵辞書にある単語は、通信できなくても表示されます。');
         }
         if (truncated) showToast('単語は10個までに絞って翻訳しました');
+      }
+      /* 途中で何が起きても、ボタンは必ず押せる状態に戻す */
+      chain.then(finishTranslate, function () {
+        finishTranslate();
+        showMessage('翻訳の途中で問題が起きました。もう一度「翻訳する」を押してください。');
       });
     });
 
@@ -1811,35 +2022,229 @@
     var CHIMERA_GENDER_LABELS = {
       male: '男', female: '女', neutral: '中性的', unknown: '不明', any: 'お任せ'
     };
+    /* 名前の形: full（フルネーム）/ given（名前のみ）/ surname（苗字のみ）/ any（お任せ） */
+    var chimeraForm = 'any';
+    var CHIMERA_FORM_LABELS = {
+      full: 'フルネーム', given: '名前のみ', surname: '苗字のみ', any: 'お任せ'
+    };
+    /* 名前の長さ: null はお任せ、数値ならスペルの文字数の目安（2〜12）。
+       フルネームの時は苗字・名前のそれぞれにこの長さを目指す */
+    var chimeraLength = null;
+
+    function notifyChimeraSettingChanged(message) {
+      if (autoReady && autoArea.className === 'show') {
+        autoHint.textContent = message + '作り直すと反映されます。';
+      }
+    }
     document.querySelectorAll('input[name="chimeraGender"]').forEach(function (radio) {
       radio.addEventListener('change', function () {
         if (!radio.checked) return;
         chimeraGender = radio.value;
-        if (autoReady && autoArea.className === 'show') {
-          autoHint.textContent = '性別の雰囲気を「' + CHIMERA_GENDER_LABELS[chimeraGender] +
-            '」に変えました。作り直すと反映されます。';
-        }
+        notifyChimeraSettingChanged('性別の雰囲気を「' +
+          CHIMERA_GENDER_LABELS[chimeraGender] + '」に変えました。');
+      });
+    });
+    document.querySelectorAll('input[name="chimeraForm"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        chimeraForm = radio.value;
+        notifyChimeraSettingChanged('名前の形を「' +
+          CHIMERA_FORM_LABELS[chimeraForm] + '」に変えました。');
       });
     });
 
-    function resetAutoChimera() {
+    /* 長さバーとお任せ: 最初はお任せでバーは無効。
+       バーを触るとお任せが外れてその位置の文字数になり、
+       お任せを押すとバーが無効に戻る。お任せ中にもう一度押すとバーが使える */
+    var lengthRange = document.getElementById('lengthRange');
+    var lengthValueEl = document.getElementById('lengthValue');
+    var lengthOmakaseBtn = document.getElementById('lengthOmakaseBtn');
+    var lengthBarWrap = document.getElementById('lengthBarWrap');
+    function setChimeraLength(value) {
+      chimeraLength = value;
+      if (value == null) {
+        lengthRange.disabled = true;
+        lengthValueEl.textContent = 'お任せ';
+        lengthOmakaseBtn.classList.add('is-on');
+        lengthOmakaseBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        lengthRange.disabled = false;
+        lengthRange.value = String(value);
+        lengthValueEl.textContent = value + '文字くらい';
+        lengthOmakaseBtn.classList.remove('is-on');
+        lengthOmakaseBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+    lengthOmakaseBtn.addEventListener('click', function () {
+      if (chimeraLength == null) {
+        setChimeraLength(parseInt(lengthRange.value, 10) || 8);
+        notifyChimeraSettingChanged('名前の長さを「' + chimeraLength + '文字くらい」にしました。');
+        lengthRange.focus();
+      } else {
+        setChimeraLength(null);
+        notifyChimeraSettingChanged('名前の長さをお任せに戻しました。');
+      }
+    });
+    lengthRange.addEventListener('input', function () {
+      var v = parseInt(lengthRange.value, 10);
+      if (!isNaN(v)) {
+        setChimeraLength(v);
+        notifyChimeraSettingChanged('名前の長さを「' + v + '文字くらい」にしました。');
+      }
+    });
+    /* お任せで無効になっているバーも、触ればその位置から決められるようにする */
+    lengthBarWrap.addEventListener('pointerdown', function (ev) {
+      if (chimeraLength != null) return;
+      var rect = lengthRange.getBoundingClientRect();
+      if (!rect.width) return;
+      function valueAt(clientX) {
+        var ratio = (clientX - rect.left) / rect.width;
+        ratio = Math.max(0, Math.min(1, ratio));
+        return Math.round(2 + ratio * 10);
+      }
+      setChimeraLength(valueAt(ev.clientX));
+      notifyChimeraSettingChanged('名前の長さを「' + chimeraLength + '文字くらい」にしました。');
+      try { lengthRange.focus({ preventScroll: true }); } catch (e) { /* フォーカスできなくても支障はない */ }
+      function onMove(moveEv) {
+        moveEv.preventDefault();
+        setChimeraLength(valueAt(moveEv.clientX));
+      }
+      function onUp() {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        notifyChimeraSettingChanged('名前の長さを「' + chimeraLength + '文字くらい」にしました。');
+      }
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    });
+
+    /* お題ランダム: 内蔵辞書（83語）とは別の、広いお題プールから
+       2〜3個を本当にランダムに入力欄へ入れる。押すたびに違う
+       組み合わせになる（直前と同じ組み合わせは避ける）。
+       このプールはお題専用で、翻訳の内蔵辞書はそのまま */
+    var ODAI_POOL = [
+      /* 空・天気・自然 */
+      '嵐', '稲妻', '夕焼け', '朝焼け', '満月', '新月', '三日月', '流星', '彗星', '銀河',
+      '宇宙', '惑星', '衛星', '日食', '月食', 'オーロラ', '蜃気楼', '水平線', '地平線', '渓谷',
+      '滝', '湖', '泉', '沼', '湿地', '砂漠', 'オアシス', '氷河', '雪原', '火山',
+      '溶岩', '洞窟', '断崖', '島', '半島', '岬', '湾', '港', '灯台', '波',
+      '潮', '泡', '珊瑚', '真珠', '貝殻', '砂', '岩', '崖', '山脈', '丘',
+      '野原', '草原', '林', '竹林', '桜', '紅葉', '若葉', '蕾', '蔦', '苔',
+      '茸', '松', '杉', '藤', '椿', '菊', '蓮', '菖蒲', '朝顔', '向日葵',
+      '鈴蘭', '水仙', '菫', '撫子', '桔梗', '牡丹', '芍薬', '梅', '桃', '梨',
+      '葡萄', '林檎', '蜜柑', '檸檬', '苺', '木苺', '胡桃', '栗', '柿', '柚子',
+      '無花果', '石榴', '暁', '黄昏', '真夜中', '正午', '夕暮れ', '夜明け', '日没', '梅雨',
+      '台風', '吹雪', '霜', '露', '雹', '霞', '陽炎', '残暑', '初雪', '桜吹雪',
+      '落ち葉', '若草', '芽吹き', '実り', '収穫',
+      /* 動物 */
+      '鹿', '狐', '兎', '熊', '虎', '豹', '象', '馬', '羊', '山羊',
+      '牛', '猪', '猿', '鼠', '蝙蝠', '梟', '鷹', '鷲', '鴉', '燕',
+      '雀', '鶴', '白鳥', '孔雀', '鶏', '鴨', '鯨', '鮫', '亀', '蛙',
+      '蟻', '蜂', '蜘蛛', '蜻蛉', '蛍', '蝉', '蚕', '鮭', '鰻', '烏賊',
+      '蛸', '海月', '人魚', '麒麟', '鳳凰', '獅子', '駱駝', '驢馬', '狸', '鼬',
+      /* 感情・抽象 */
+      '希望', '絶望', '歓喜', '悲哀', '怒り', '恐怖', '安らぎ', '孤独', '郷愁', '憧れ',
+      '嫉妬', '慈愛', '憎悪', '後悔', '勇気', '臆病', '誇り', '恥', '夢想', '幻想',
+      '現実', '真実', '嘘', '約束', '誓い', '祈り', '祝福', '呪い', '自由', '束縛',
+      '解放', '革命', '平和', '戦争', '勝利', '敗北', '栄光', '屈辱', '名誉', '忠誠',
+      '裏切り', '復讐', '赦し', '罪', '罰', '救済', '堕落', '昇天', '輪廻', '永劫',
+      '刹那', '一瞬', '記憶', '忘却', '記録', '歴史', '伝説', '神話', '童話', '詩',
+      '物語', '謎', '真理', '知恵', '狂気', '正気', '静寂', '喧騒', '孤高', '優雅',
+      '野性', '神秘', '神聖', '冒涜', '清浄', '穢れ', '純粋', '混沌', '秩序', '調和',
+      '均衡', '崩壊', '再生', '創造', '破壊', '誕生', '死', '命', '愛情', '宿命',
+      /* 物・道具・楽器 */
+      '椅子', '机', '窓', '扉', '階段', '廊下', '屋根', '壁', '柱', '橋',
+      '船', '帆', '錨', '車輪', '馬車', '汽車', '飛行船', '時計', '砂時計', '羅針盤',
+      '地図', '手紙', '封筒', '切手', '印章', '蝋燭', 'ランプ', '提灯', '傘', '帽子',
+      '外套', 'ドレス', '指輪', '首飾り', '耳飾り', '腕輪', '杖', '弓', '鎧', '兜',
+      '鞭', '鎖', '縄', '籠', '箱', '瓶', '壺', '皿', '杯', '匙',
+      '包丁', '鋏', '針', '糸', '布', '絹', '麻', '毛皮', '革', '陶器',
+      '硝子', '琴', '笛', '太鼓', '鈴', '鐘', '竪琴', 'ピアノ', 'バイオリン', 'ギター',
+      'ラッパ', '人形', '仮面', '扇', '団扇', '櫛', '化粧', '香水',
+      /* 食べ物・飲み物 */
+      '蜂蜜', '砂糖', '塩', '胡椒', '肉桂', '薄荷', '生姜', '葡萄酒', '麦酒', '珈琲',
+      '紅茶', '牛乳', 'チーズ', 'パン', '菓子', '飴', 'チョコレート', '果実', '野菜', '米',
+      '麦', '豆', '芋', '南瓜', '茄子', '胡瓜', '玉葱', '大蒜', '唐辛子', '山葵',
+      '醤油', '味噌', '酢', '油',
+      /* 場所 */
+      '王国', '帝国', '共和国', '村', '町', '都市', '首都', '港町', '市場', '広場',
+      '神殿', '教会', '修道院', '図書館', '学校', '病院', '墓地', '廃墟', '遺跡', '迷宮',
+      '地下道', '宮殿', '屋敷', '小屋', '庭園', '温室', '噴水', '井戸', '駅', '空港',
+      '劇場', '博物館', '工房', '鍛冶場', '酒場', '宿屋', '牢獄', '裁判所', '兵舎', '要塞',
+      '砦', '戦場', '国境', '故郷', '異国', '楽園', '地獄', '天国', '冥界', '魔界',
+      /* 色・素材・鉱物 */
+      '赤', '青', '黄', '緑', '紫', '橙', '桃色', '水色', '紺', '藍',
+      '朱', '茜', '群青', '翡翠', '琥珀', '瑠璃', '銅', '錫', '鉛', '鋼',
+      '錆', '灰', '炭', '煤', '煙', '火花', '灰燼', '雫', '水晶', '瑪瑙',
+      '黒曜石', '柘榴石', '青玉', '紅玉', '緑玉', '金剛石', '石英', '雲母', '石膏', '石灰',
+      '粘土', '砂岩', '大理石', '花崗岩',
+      /* 魔法・幻想 */
+      '魔女', '魔法使い', '賢者', '預言者', '占い師', '錬金術', '呪文', '魔法陣', '結界', '封印',
+      '召喚', '精霊', '妖精', '小人', '巨人', '鬼', '幽霊', '吸血鬼', '狼男', '魔獣',
+      '神獣', '聖剣', '魔剣', '聖杯', '宝玉', '宝箱', '宝物', '遺物', '聖遺物', '護符',
+      '呪符', '薬草', '毒', '解毒薬', '霊薬', '万能薬', '香料', '香',
+      /* 体・人・役割 */
+      '瞳', '髪', '唇', '指', '手', '腕', '肩', '背中', '角', '尾',
+      '爪', '牙', '鱗', '毛', '旅人', '商人', '職人', '農夫', '漁師', '猟師',
+      '兵士', '将軍', '神官', '巫女', '僧侶', '修道女', '盗賊', '海賊', '暗殺者', '探偵',
+      '医者', '教師', '学生', '子供', '老人', '少女', '少年', '母親', '父親', '姉妹',
+      '兄弟', '友人', '恋人', '夫婦', '家族', '祖先', '子孫'
+    ];
+    var lastOdaiKey = '';
+    document.getElementById('odaiBtn').addEventListener('click', function () {
+      var keys = ODAI_POOL;
+      var words = [], key = '', tries = 0;
+      do {
+        var count = Math.random() < 0.65 ? 2 : 3;
+        words = [];
+        while (words.length < count) {
+          var w = keys[Math.floor(Math.random() * keys.length)];
+          if (words.indexOf(w) === -1) words.push(w);
+        }
+        key = words.slice().sort().join('|');
+        tries++;
+      } while (key === lastOdaiKey && tries < 20);
+      lastOdaiKey = key;
+      wordInput.value = words.join('\n');
+      showMessage('');
+      /* 前の単語の翻訳材料で候補を作れてしまわないよう、
+         お題を入れたら自動生成は翻訳し直すまで止める */
+      lastResults = [];
+      resetAutoChimera('お題を入れました。「翻訳する」を押すと、このお題でキメラネームを自動で作れるようになります。');
+      showToast('お題：' + words.join('＋'));
+    });
+
+    function resetAutoChimera(hintText) {
       shownChimeraNames = {};
       autoReady = false;
       autoBtn.disabled = true;
-      autoHint.textContent = '翻訳中…終わると、訳語の一部を切り貼りして名前候補を作れるようになります。';
+      autoHint.textContent = hintText ||
+        '翻訳中…終わると、訳語の一部を切り貼りして名前候補を作れるようになります。';
       autoArea.className = '';
       autoArea.innerHTML = '';
+    }
+
+    function chimeraSettingSummary() {
+      var bits = [];
+      if (chimeraForm !== 'any') bits.push('形：' + CHIMERA_FORM_LABELS[chimeraForm]);
+      if (chimeraGender !== 'any') bits.push('性別：' + CHIMERA_GENDER_LABELS[chimeraGender]);
+      if (chimeraLength != null) bits.push('長さ：' + chimeraLength + '文字くらい');
+      return bits.length ? '（' + bits.join('／') + '）' : '';
     }
 
     function updateAutoHint() {
       if (!autoReady) return;
       if (memoTokens().length) {
-        autoHint.textContent = 'キメラメモの単語が、候補のすべてに1つ以上ランダムに入ります。押すと切り貼り候補を8つ作ります。';
+        autoHint.textContent = 'キメラメモの単語が、候補のすべてに1つ以上ランダムに入ります。押すと切り貼り候補を8つ作ります。' +
+          chimeraSettingSummary();
         return;
       }
       var n = usableChimeraEntries().length;
       if (n >= 2) {
-        autoHint.textContent = '材料は訳語' + n + '件。押すと一部を切り貼りして、名前の候補を8つ作ります。';
+        autoHint.textContent = '材料は訳語' + n + '件。押すと一部を切り貼りして、名前の候補を8つ作ります。' +
+          chimeraSettingSummary();
       } else {
         autoHint.textContent = '材料が少ないようです。単語や言語を増やすと、切り貼りできる組み合わせが増えます。';
       }
@@ -2099,7 +2504,18 @@
        長さなどの門を少しだけ緩める（通常の候補が足りる時は使わない） */
     function scoreChimeraName(name, kana, parts, method, relaxed) {
       var i, ch, vowels = 0, cluster = 0, maxCluster = 0, vowelRun = 0, maxVowelRun = 0;
-      if (relaxed) {
+      if (chimeraLength != null) {
+        /* 長さ指定がある時は、指定の前後だけを候補にする。
+           relaxed（候補が足りない時の最終手段）では幅を少し広げる。
+           2〜3文字の指定では幅を±1文字に締める（±2だと2文字指定でも
+           4文字の候補が混ざってしまうため） */
+        var tol = relaxed ? 3 : (chimeraLength <= 3 ? 1 : 2);
+        if (name.length < Math.max(2, chimeraLength - tol) ||
+            name.length > Math.min(14, chimeraLength + tol)) return -999;
+        /* 2〜3文字の名前は、読みが1文字（例：Lu → ル）になることもある */
+        if (kana.length < (chimeraLength <= 3 ? 1 : 2) ||
+            kana.length > 11) return -999;
+      } else if (relaxed) {
         if (name.length < 4 || name.length > 13) return -999;
         if (kana.length < 2 || kana.length > 10) return -999;
       } else {
@@ -2123,14 +2539,18 @@
         }
         if (ch === 'q' && name.charAt(i + 1) !== 'u') return -999;
       }
+      var minVowels = (relaxed || (chimeraLength != null && chimeraLength <= 5)) ? 1 : 2;
       if (relaxed) {
-        if (vowels < 1 || maxCluster > 4 || maxVowelRun > 3) return -999;
-      } else if (vowels < 2 || maxCluster > 3 || maxVowelRun > 2) return -999;
+        if (vowels < minVowels || maxCluster > 4 || maxVowelRun > 3) return -999;
+      } else if (vowels < minVowels || maxCluster > 3 || maxVowelRun > 2) return -999;
       if (/(.)\1\1/.test(name)) return -999;
       if (/(hh|ww|yy|jj|vv)/.test(name)) return -999;
 
       var score = 50;
-      if (name.length >= 6 && name.length <= 9) score += 10;
+      if (chimeraLength != null) {
+        /* 指定した文字数に近いほど高くする。2文字ずれた候補はほぼ残らない */
+        score += 16 - (relaxed ? 9 : 15) * Math.abs(name.length - chimeraLength);
+      } else if (name.length >= 6 && name.length <= 9) score += 10;
       else if (name.length === 5 || name.length === 10) score += 4;
       var ratio = vowels / name.length;
       if (ratio >= 0.34 && ratio <= 0.58) score += 12;
@@ -2145,7 +2565,10 @@
       else score -= 5;
       if (/[^aeiou]{2}$/.test(name)) score -= 8;
       if (isChimeraVowel(name.charAt(0))) score += 2;
-      if (kana.length >= 4 && kana.length <= 6) score += 8;
+      if (chimeraLength != null) {
+        var expectedKana = Math.max(2, Math.round(chimeraLength * 0.62));
+        score += Math.max(-8, 8 - 4 * Math.abs(kanaMorae(kana).length - expectedKana));
+      } else if (kana.length >= 4 && kana.length <= 6) score += 8;
       else if (kana.length === 3 || kana.length === 7) score += 3;
       if (kana.indexOf('ッ') !== -1) score -= 2;
 
@@ -2247,6 +2670,54 @@
       if (chimeraGender === 'female') return '女の名前らしい、柔らかい終わり方を選んだ。';
       if (chimeraGender === 'neutral') return '中性的な、どちらにも寄らない終わり方を選んだ。';
       return '性別が読み取りにくい、曖昧な終わり方を選んだ。';
+    }
+
+    /* 苗字らしさ: 子音で終わる、家名らしい終わり方、少し長めを好む。
+       女の子らしい終わり方（-ia / -elle など）は苗字では下げる。
+       性別の雰囲気は、苗字では弱めに効かせる（下の chimeraRoleRank） */
+    function chimeraSurnameScore(name) {
+      var score = 0;
+      if (/(berg|stein|wald|holm|gard|heim|lund|ford|wood|field|worth|hart|mere|fell|shaw|bourne|burg|dorf|bach|feld|hausen|stad|vik)$/.test(name)) score += 22;
+      else if (/(ard|ert|mund|bert|fred|helm|land|mar|gar|den|don|son|sen|nen|ton|ley|ham|by|ez|ov|ski)$/.test(name)) score += 14;
+      else if (/(us|is|en|er|or|os|as|on)$/.test(name)) score += 8;
+      if (/[bcdfgklmnprstvz]$/.test(name)) score += 10;
+      if (/[nrlst]$/.test(name)) score += 4;
+      if (/(ia|elle|ette|ine|ana|ina|ella)$/.test(name)) score -= 18;
+      else if (/[aeiy]$/.test(name)) score -= 10;
+      else if (/o$/.test(name)) score -= 4;
+      if (name.length >= 7) score += 6;
+      else if (name.length === 6) score += 3;
+      else if (name.length <= 4) score -= 6;
+      if (/(str|sch|chr|thr|br|kr|gr|dr|st|sk)/.test(name)) score += 4;
+      return score;
+    }
+
+    /* 名前らしさ（性別の雰囲気とは別に、呼び名らしい終わり方を少し好む） */
+    function chimeraGivenScore(name) {
+      var score = 0;
+      if (/[aeiou]$/.test(name)) score += 5;
+      else if (/[nlrsy]$/.test(name)) score += 2;
+      if (name.length >= 5 && name.length <= 8) score += 4;
+      return score;
+    }
+
+    /* 役割（苗字／名前）に応じた順位。候補の rank には性別の点が
+       そのまま入っているので、苗字ではその効きを弱めて苗字らしさを足す */
+    function chimeraRoleRank(cand, role) {
+      var base = (cand.baseRank != null) ? cand.baseRank : cand.rank;
+      if (role === 'surname') {
+        return base - chimeraGenderScore(cand.nameKey) * 0.65 +
+          chimeraSurnameScore(cand.nameKey);
+      }
+      return base + chimeraGivenScore(cand.nameKey);
+    }
+
+    function cloneChimeraCandidate(cand, role) {
+      var copy = {};
+      Object.keys(cand).forEach(function (k) { copy[k] = cand[k]; });
+      if (copy.baseRank == null) copy.baseRank = cand.rank;
+      if (role) copy.rank = chimeraRoleRank(copy, role);
+      return copy;
     }
 
     function chimeraEntryKey(entry) {
@@ -2468,9 +2939,12 @@
     }
 
     /* メモの単語は、入っていると分かる大きさで切り取る。
-       短い単語は全体、長い単語でも半分以上を使う */
+       短い単語は全体、長い単語でも半分以上を使う。
+       ただし2〜3文字の名前を指定された時は、1文字の欠片も許す
+       （メモの単語の1文字＋訳語の1文字で2文字に収まるように） */
     function minMemoFragLen(entry) {
       var len = entry.spellClean.length;
+      if (chimeraLength != null && chimeraLength <= 3) return 1;
       if (len <= 3) return len;
       return Math.min(len, Math.max(3, Math.ceil(len / 2)));
     }
@@ -2480,8 +2954,15 @@
     function collectChimeraCandidates(pool, memoPool, opts) {
       opts = opts || {};
       var hasMemo = memoPool.length > 0;
-      var totalMin = opts.relaxed ? 4 : 5;
-      var totalMax = opts.relaxed ? 13 : 11;
+      var totalMin, totalMax;
+      if (chimeraLength != null) {
+        var lenTol = opts.relaxed ? 3 : (chimeraLength <= 3 ? 1 : 2);
+        totalMin = Math.max(2, chimeraLength - lenTol);
+        totalMax = Math.min(14, chimeraLength + lenTol);
+      } else {
+        totalMin = opts.relaxed ? 4 : 5;
+        totalMax = opts.relaxed ? 13 : 11;
+      }
       var candidates = [];
       var i, j, hl, ts;
       for (i = 0; i < pool.length; i++) {
@@ -2491,8 +2972,11 @@
           if (A.spellClean === B.spellClean) continue;
           if (hasMemo && !A.isMemo && !B.isMemo) continue;
           var perPair = [];
-          var minHead = A.isMemo ? minMemoFragLen(A) : 2;
-          var minTail = B.isMemo ? minMemoFragLen(B) : 2;
+          /* 短い名前を指定された時は、1文字の欠片も許す
+             （1文字＋1文字で2文字の名前も作れるように） */
+          var minFrag = (chimeraLength != null && chimeraLength <= 5) ? 1 : 2;
+          var minHead = A.isMemo ? minMemoFragLen(A) : minFrag;
+          var minTail = B.isMemo ? minMemoFragLen(B) : minFrag;
           for (hl = minHead; hl <= A.spellClean.length; hl++) {
             /* 全体を使うのは短い単語だけ。ただしメモの単語は全体でも入れてよいし、
                後ろがメモの単語なら前の全体＋メモの尻尾も許す */
@@ -2563,9 +3047,12 @@
         if (X.spellClean === Y.spellClean || Y.spellClean === Z.spellClean ||
             X.spellClean === Z.spellClean) continue;
         var headLen, midStart, midLen, tailLen;
+        /* 長い名前を指定された時は、3語切り貼りの欠片も大きくする */
+        var threeScale = (chimeraLength == null) ? 0
+          : chimeraLength >= 11 ? 2 : chimeraLength >= 9 ? 1 : 0;
         if (hasMemo) {
-          headLen = memoFragLen(X, 2, 3);
-          tailLen = memoFragLen(Z, 2, 4);
+          headLen = memoFragLen(X, 2 + threeScale, 3 + threeScale);
+          tailLen = memoFragLen(Z, 2 + threeScale, 4 + threeScale);
           if (Y.isMemo && Y.spellClean.length <= 4 && Math.random() < 0.45) {
             midStart = 0; midLen = Y.spellClean.length;
           } else if (Y.isMemo) {
@@ -2579,20 +3066,20 @@
           } else {
             midStart = 1 + Math.floor(Math.random() *
               Math.max(1, Y.spellClean.length - 3));
-            midLen = 2 + Math.floor(Math.random() * 2);
+            midLen = 2 + threeScale + Math.floor(Math.random() * 2);
             if (midStart + midLen > Y.spellClean.length - 1) continue;
           }
         } else {
-          headLen = 2 + Math.floor(Math.random() * 2);
+          headLen = 2 + threeScale + Math.floor(Math.random() * 2);
           if (headLen >= X.spellClean.length) continue;
           midStart = 1 + Math.floor(Math.random() * Math.max(1, Y.spellClean.length - 3));
-          midLen = 2 + Math.floor(Math.random() * 2);
+          midLen = 2 + threeScale + Math.floor(Math.random() * 2);
           if (midStart + midLen > Y.spellClean.length - 1) continue;
-          tailLen = 2 + Math.floor(Math.random() * 3);
+          tailLen = 2 + threeScale + Math.floor(Math.random() * 3);
           if (tailLen >= Z.spellClean.length) continue;
         }
         var totalLen = headLen + midLen + tailLen;
-        var threeMin = opts.relaxed ? 5 : 6;
+        var threeMin = Math.max(opts.relaxed ? 5 : 6, totalMin);
         if (totalLen < threeMin || totalLen > totalMax) continue;
         var cand3 = makeChimeraCandidate([
           chimeraPart(X, headLen === X.spellClean.length ? '全体' : '頭',
@@ -2617,8 +3104,8 @@
        前回出した名前は、材料が尽きるまで避ける。
        メモがある時は、使うメモの単語と入れる位置が候補ごとにばらけるよう、
        既に使った単語・位置の候補は順位を下げて選ぶ */
-    function selectChimeraCandidates(candidates, hasMemo) {
-      var target = 8, picked = [], usedNames = {};
+    function selectChimeraCandidates(candidates, hasMemo, targetCount, excludeNames) {
+      var target = targetCount || 8, picked = [], usedNames = {};
       var pairCounts = {}, entryCounts = {}, methodCounts = {};
       var memoCounts = {}, positionCounts = {};
       var reusedShown = false;
@@ -2630,6 +3117,7 @@
 
       function eligible(c, pass) {
         if (usedNames[c.nameKey]) return false;
+        if (excludeNames && excludeNames[c.nameKey]) return false;
         if (!pass.allowShown && shownChimeraNames[c.nameKey]) return false;
         if ((pairCounts[c.pairKey] || 0) >= pass.pairCap) return false;
         if ((methodCounts[c.method] || 0) >= pass.methodCap) return false;
@@ -2692,6 +3180,34 @@
       return { picked: picked, reusedShown: reusedShown };
     }
 
+    /* 1つの名前（苗字か名前のどちらか）として表示できる形に整える */
+    function makeSingleDisplay(cand, role) {
+      var copy = cloneChimeraCandidate(cand, role);
+      copy.form = role;
+      copy.sections = [{ label: role === 'surname' ? '苗字' : '名前', cand: copy }];
+      return copy;
+    }
+
+    /* フルネーム: 苗字＋名前の組み合わせとして表示できる形に整える */
+    function makeFullDisplay(surnameCand, givenCand) {
+      var surname = cloneChimeraCandidate(surnameCand, 'surname');
+      var given = cloneChimeraCandidate(givenCand, 'given');
+      return {
+        form: 'full',
+        name: surname.name + ' ' + given.name,
+        nameKey: surname.nameKey + ' ' + given.nameKey,
+        kana: surname.kana + ' ' + given.kana,
+        parts: surname.parts.concat(given.parts),
+        sections: [
+          { label: '苗字', cand: surname },
+          { label: '名前', cand: given }
+        ],
+        note: '苗字と名前を、それぞれ切り貼りして組み合わせた。',
+        memoKeys: surname.memoKeys.concat(given.memoKeys),
+        rank: surname.rank + given.rank
+      };
+    }
+
     function generateChimeraCandidates(entries) {
       var memoAll = entries.filter(function (e) { return e.isMemo; });
       var nonMemo = entries.filter(function (e) { return !e.isMemo; });
@@ -2703,30 +3219,152 @@
         ? memoPool.concat(sampleChimeraPool(nonMemo,
             Math.max(0, 36 - memoPool.length)))
         : sampleChimeraPool(entries, 36);
+      var plainPool = hasMemo ? sampleChimeraPool(nonMemo, 36) : pool;
 
-      var candidates = collectChimeraCandidates(pool, memoPool, {});
-      var selection = selectChimeraCandidates(candidates, hasMemo);
-
-      if (hasMemo && selection.picked.length < 8) {
-        /* メモの単語を入れた候補が足りなければ、門を緩めてもう一度集める。
-           それでもメモの単語を含まない候補は絶対に出さない */
-        var relaxed = collectChimeraCandidates(pool, memoPool,
-          { relaxed: true, minScore: 15 });
-        var seenNames = {};
-        candidates.forEach(function (c) { seenNames[c.nameKey] = 1; });
-        relaxed.forEach(function (c) {
-          if (!seenNames[c.nameKey]) {
-            seenNames[c.nameKey] = 1;
-            candidates.push(c);
-          }
-        });
-        candidates.sort(function (a, b) { return b.rank - a.rank; });
-        selection = selectChimeraCandidates(candidates, hasMemo);
+      /* 形ごとに必要な「1つの名前」の数。
+         フルネームは8組で16個、お任せはフル3組＋名前3＋苗字2で11個。
+         メモがある時は、フルネームの片方にメモの単語を入れ、もう片方は
+         訳語だけで作る（メモの単語が同じ名前の中で重ならないように） */
+      var form = chimeraForm;
+      var memoNeed = 0, plainNeed = 8;
+      if (form === 'full') {
+        memoNeed = hasMemo ? 8 : 0;
+        plainNeed = hasMemo ? 8 : 16;
+      } else if (form === 'any') {
+        memoNeed = hasMemo ? 8 : 0;
+        plainNeed = hasMemo ? 3 : 11;
+      } else {
+        memoNeed = hasMemo ? 8 : 0;
+        plainNeed = hasMemo ? 0 : 8;
       }
 
-      if (selection.reusedShown) shownChimeraNames = {};
-      selection.picked.forEach(function (c) { shownChimeraNames[c.nameKey] = 1; });
-      return selection.picked;
+      function collectWithFallback(collectPool, collectMemoPool, need) {
+        var cands = collectChimeraCandidates(collectPool, collectMemoPool, {});
+        if ((hasMemo || chimeraLength != null) && cands.length < need * 2) {
+          /* 候補が足りなければ、門を緩めてもう一度集める。
+             メモの単語を含むかどうかという約束は、緩めても変えない */
+          var relaxed = collectChimeraCandidates(collectPool, collectMemoPool,
+            { relaxed: true, minScore: 15 });
+          var seenNames = {};
+          cands.forEach(function (c) { seenNames[c.nameKey] = 1; });
+          relaxed.forEach(function (c) {
+            if (!seenNames[c.nameKey]) {
+              seenNames[c.nameKey] = 1;
+              cands.push(c);
+            }
+          });
+          cands.sort(function (a, b) { return b.rank - a.rank; });
+        }
+        return cands;
+      }
+
+      var memoCands = hasMemo ? collectWithFallback(pool, memoPool, memoNeed) : [];
+      var plainCands = plainNeed > 0
+        ? collectWithFallback(plainPool, [], plainNeed) : [];
+
+      var excludeNames = {};
+      function pickSingles(candList, count, role, listHasMemo) {
+        if (count <= 0 || !candList.length) return [];
+        var adjusted = candList.map(function (c) {
+          return cloneChimeraCandidate(c, role);
+        }).sort(function (a, b) { return b.rank - a.rank; });
+        var selection = selectChimeraCandidates(
+          adjusted, listHasMemo, count, excludeNames);
+        selection.picked.forEach(function (c) { excludeNames[c.nameKey] = 1; });
+        return selection.picked;
+      }
+
+      var display = [];
+      if (form === 'given' || form === 'surname') {
+        var singles = hasMemo
+          ? pickSingles(memoCands, 8, form, true)
+          : pickSingles(plainCands, 8, form, false);
+        display = singles.map(function (c) { return makeSingleDisplay(c, form); });
+      } else if (form === 'full' && !hasMemo) {
+        var surnames = pickSingles(plainCands, 8, 'surname', false);
+        var givens = pickSingles(plainCands, 8, 'given', false);
+        var pairCount = Math.min(surnames.length, givens.length);
+        for (var i = 0; i < pairCount; i++) {
+          display.push(makeFullDisplay(surnames[i], givens[i]));
+        }
+        display.sort(function (a, b) { return b.rank - a.rank; });
+      } else if (form === 'full' && hasMemo) {
+        var memoSingles = pickSingles(memoCands, 8, 'given', true);
+        var plainSingles = pickSingles(plainCands, 8, 'given', false);
+        if (plainSingles.length < memoSingles.length) {
+          /* 訳語だけの材料が足りなければ、もう片方もメモ入りで補う */
+          plainSingles = plainSingles.concat(pickSingles(
+            memoCands, memoSingles.length - plainSingles.length, 'given', true));
+        }
+        var fullCount = Math.min(memoSingles.length, plainSingles.length);
+        for (var j = 0; j < fullCount; j++) {
+          /* メモの単語が苗字と名前のどちらに入るかはランダム */
+          if (Math.random() < 0.5) {
+            display.push(makeFullDisplay(memoSingles[j], plainSingles[j]));
+          } else {
+            display.push(makeFullDisplay(plainSingles[j], memoSingles[j]));
+          }
+        }
+        display.sort(function (a, b) { return b.rank - a.rank; });
+      } else if (hasMemo) {
+        /* お任せ（メモあり）: フル3組＋名前3＋苗字2を混ぜる。
+           どの候補にもメモの単語が1つ以上入る */
+        var memoMix = pickSingles(memoCands, 8, 'given', true);
+        var plainMix = pickSingles(plainCands, 3, 'given', false);
+        if (plainMix.length < 3) {
+          plainMix = plainMix.concat(
+            pickSingles(memoCands, 3 - plainMix.length, 'given', true));
+        }
+        var fullMix = Math.min(3, plainMix.length,
+          Math.max(0, memoMix.length - 5));
+        if (memoMix.length <= 5) fullMix = 0;
+        var mi = 0, k;
+        for (k = 0; k < fullMix; k++) {
+          if (Math.random() < 0.5) {
+            display.push(makeFullDisplay(memoMix[mi], plainMix[k]));
+          } else {
+            display.push(makeFullDisplay(plainMix[k], memoMix[mi]));
+          }
+          mi++;
+        }
+        var restForms = ['given', 'given', 'given', 'surname', 'surname'];
+        for (k = 0; mi < memoMix.length && k < restForms.length; k++, mi++) {
+          display.push(makeSingleDisplay(memoMix[mi], restForms[k]));
+        }
+        display = shuffleChimera(display);
+      } else {
+        /* お任せ（メモなし）: フル3組＋名前3＋苗字2を混ぜる */
+        var surnameMix = pickSingles(plainCands, 5, 'surname', false);
+        var givenMix = pickSingles(plainCands, 6, 'given', false);
+        var fullMix2 = Math.min(3, surnameMix.length, givenMix.length);
+        var n;
+        for (n = 0; n < fullMix2; n++) {
+          display.push(makeFullDisplay(surnameMix[n], givenMix[n]));
+        }
+        for (n = fullMix2; n < givenMix.length; n++) {
+          display.push(makeSingleDisplay(givenMix[n], 'given'));
+        }
+        for (n = fullMix2; n < surnameMix.length; n++) {
+          display.push(makeSingleDisplay(surnameMix[n], 'surname'));
+        }
+        display = shuffleChimera(display).slice(0, 8);
+      }
+
+      /* 前回出した名前を避けるための記録。
+         材料が尽きて再利用した時は、記録を一度空にする */
+      var reusedShown = display.some(function (cand) {
+        return cand.sections.some(function (sec) {
+          return shownChimeraNames[sec.cand.nameKey];
+        });
+      });
+      if (reusedShown) shownChimeraNames = {};
+      display.forEach(function (cand) {
+        shownChimeraNames[cand.nameKey] = 1;
+        cand.sections.forEach(function (sec) {
+          shownChimeraNames[sec.cand.nameKey] = 1;
+        });
+      });
+      return display;
     }
 
     function copyChimeraCandidate(cand, btn) {
@@ -2781,9 +3419,19 @@
       } else {
         cap.textContent = '訳語' + materialCount + '件から、単語の一部を切り貼りして作った候補です。';
       }
+      if (chimeraForm === 'any') {
+        cap.textContent += '名前の形はお任せで、フルネーム・名前のみ・苗字のみを混ぜています。';
+      } else {
+        cap.textContent += '名前の形は「' + CHIMERA_FORM_LABELS[chimeraForm] + '」です。';
+      }
       if (chimeraGender !== 'any') {
         cap.textContent += '性別の雰囲気は「' +
           CHIMERA_GENDER_LABELS[chimeraGender] + '」寄りです。';
+      }
+      if (chimeraLength != null) {
+        cap.textContent += '長さは' + chimeraLength + '文字くらいに寄せています' +
+          ((chimeraForm === 'full' || chimeraForm === 'any')
+            ? '（フルネームは苗字と名前のそれぞれ）' : '') + '。';
       }
       if (memoInfo.unusable.length) {
         cap.textContent += 'メモの「' + memoInfo.unusable.join('」「') +
@@ -2797,6 +3445,11 @@
         var card = document.createElement('div');
         card.className = 'chimera-card';
 
+        var tagEl = document.createElement('span');
+        tagEl.className = 'chimera-form-tag';
+        tagEl.textContent = CHIMERA_FORM_LABELS[cand.form] || '名前のみ';
+        card.appendChild(tagEl);
+
         var nameEl = document.createElement('div');
         nameEl.className = 'chimera-name';
         nameEl.textContent = cand.name;
@@ -2807,45 +3460,57 @@
         kanaEl.textContent = cand.kana;
         card.appendChild(kanaEl);
 
-        var spliceEl = document.createElement('div');
-        spliceEl.className = 'chimera-splice';
-        spliceEl.textContent =
-          cand.parts.map(function (p) { return p.latinFrag; }).join(' ＋ ') +
-          ' ／ ' +
-          cand.parts.map(function (p) { return p.kanaFrag; }).join(' ＋ ');
-        card.appendChild(spliceEl);
+        var sections = cand.sections ||
+          [{ label: '名前', cand: cand }];
+        var notes = [];
+        if (cand.form === 'full') notes.push(cand.note);
+        sections.forEach(function (sec) {
+          var secCand = sec.cand;
+          var prefix = sections.length > 1 ? sec.label + '：' : '';
 
-        var srcEl = document.createElement('p');
-        srcEl.className = 'chimera-src';
-        cand.parts.forEach(function (p, idx) {
-          if (idx > 0) srcEl.appendChild(document.createTextNode(' ＋ '));
-          if (p.entry.isMemo) {
-            var memoSpan = document.createElement('span');
-            memoSpan.className = 'memo-src';
-            var memoText2 = 'キメラメモ「' + p.entry.memoWord + '」';
-            if (p.entry.langName !== 'キメラメモ') {
-              memoText2 += '（' + p.entry.word + '・' + p.entry.langName +
-                ' ' + p.entry.spellToken + '）';
+          var spliceEl = document.createElement('div');
+          spliceEl.className = 'chimera-splice';
+          spliceEl.textContent = prefix +
+            secCand.parts.map(function (pt) { return pt.latinFrag; }).join(' ＋ ') +
+            ' ／ ' +
+            secCand.parts.map(function (pt) { return pt.kanaFrag; }).join(' ＋ ');
+          card.appendChild(spliceEl);
+
+          var srcEl = document.createElement('p');
+          srcEl.className = 'chimera-src';
+          if (prefix) srcEl.appendChild(document.createTextNode(prefix));
+          secCand.parts.forEach(function (pt, idx) {
+            if (idx > 0) srcEl.appendChild(document.createTextNode(' ＋ '));
+            if (pt.entry.isMemo) {
+              var memoSpan = document.createElement('span');
+              memoSpan.className = 'memo-src';
+              var memoText2 = 'キメラメモ「' + pt.entry.memoWord + '」';
+              if (pt.entry.langName !== 'キメラメモ') {
+                memoText2 += '（' + pt.entry.word + '・' + pt.entry.langName +
+                  ' ' + pt.entry.spellToken + '）';
+              }
+              memoText2 += 'を' + chimeraPositionLabel(idx, secCand.parts.length) +
+                'に（' + pt.label + '）';
+              memoSpan.textContent = memoText2;
+              srcEl.appendChild(memoSpan);
+            } else {
+              srcEl.appendChild(document.createTextNode(
+                pt.entry.word + '（' + pt.entry.langName + ' ' +
+                pt.entry.spellToken + '）の' + pt.label));
             }
-            memoText2 += 'を' + chimeraPositionLabel(idx, cand.parts.length) +
-              'に（' + p.label + '）';
-            memoSpan.textContent = memoText2;
-            srcEl.appendChild(memoSpan);
-          } else {
-            srcEl.appendChild(document.createTextNode(
-              p.entry.word + '（' + p.entry.langName + ' ' +
-              p.entry.spellToken + '）の' + p.label));
+          });
+          card.appendChild(srcEl);
+
+          var secNote = secCand.note;
+          if (secCand.parts.some(function (pt) { return pt.entry.romanized; })) {
+            secNote += 'ラテン文字でない訳語は、読みをローマ字にして切り貼りした。';
           }
+          notes.push(prefix + secNote);
         });
-        card.appendChild(srcEl);
 
         var noteEl = document.createElement('p');
         noteEl.className = 'chimera-note';
-        var note = cand.note;
-        if (cand.parts.some(function (p) { return p.entry.romanized; })) {
-          note += 'ラテン文字でない訳語は、読みをローマ字にして切り貼りした。';
-        }
-        noteEl.textContent = note;
+        noteEl.textContent = notes.join('');
         card.appendChild(noteEl);
 
         var actions = document.createElement('div');
