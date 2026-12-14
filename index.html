@@ -77,6 +77,65 @@
       }
       textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
       .hint { color: var(--text-dim); font-size: 13px; margin: 8px 0 0; }
+      #promptInput { min-height: 152px; margin-top: 12px; }
+      /* プロンプト欄は上部に置くが、普段は1行に畳んで
+         下の単語欄とは別の箱として見せる */
+      details.prompt-panel {
+        margin-top: 12px;
+        background: linear-gradient(180deg, rgba(18, 52, 58, 0.92), rgba(8, 30, 40, 0.96));
+        border: 1px solid rgba(79, 216, 196, 0.65);
+        border-radius: 10px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
+        overflow: hidden;
+      }
+      details.prompt-panel > summary {
+        list-style: none; cursor: pointer; touch-action: manipulation;
+        display: flex; align-items: center; gap: 8px;
+        min-height: 48px; padding: 8px 12px;
+        font-size: clamp(12px, 3.8vw, 15px); font-weight: 700; letter-spacing: 0.03em;
+        white-space: nowrap;
+        color: var(--accent-bright);
+      }
+      details.prompt-panel > summary::-webkit-details-marker { display: none; }
+      details.prompt-panel > summary:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+      .prompt-summary-no {
+        color: var(--teal); font-size: 13px; border: 1px solid rgba(79, 216, 196, 0.65);
+        border-radius: 50%; width: 26px; height: 26px; flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .prompt-summary-text { flex: 1; min-width: 0; }
+      .prompt-chevron { flex: none; color: var(--teal); font-size: 15px; line-height: 1; transition: transform 0.2s ease; }
+      details.prompt-panel[open] .prompt-chevron { transform: rotate(180deg); }
+      .prompt-body { padding: 2px 16px 18px; border-top: 1px solid rgba(79, 216, 196, 0.35); }
+      .prompt-sep {
+        display: flex; align-items: center; gap: 12px; color: var(--teal);
+        margin: 14px auto 0; max-width: 420px; opacity: 0.85;
+      }
+      .prompt-sep::before, .prompt-sep::after {
+        content: ""; flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      }
+      .prompt-sep span { font-size: 12px; letter-spacing: 0.35em; }
+      @media (prefers-reduced-motion: reduce) {
+        .prompt-chevron { transition: none; }
+      }
+      #promptMessage { display: none; }
+      .motif-label { margin: 16px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-bright); }
+      .motif-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; min-height: 42px; align-items: center; }
+      .motif-chips .chip {
+        font-size: 16px; padding: 4px 6px 4px 14px;
+        border-color: rgba(79, 216, 196, 0.6); background: rgba(79, 216, 196, 0.14);
+      }
+      .motif-empty { color: var(--text-dim); font-size: 13.5px; }
+      .motif-add-row { display: flex; gap: 8px; margin-top: 10px; }
+      .motif-add-row input {
+        flex: 1; min-width: 0; min-height: 46px;
+        background: #071222; color: var(--text);
+        border: 1px solid var(--line-soft); border-radius: 8px;
+        padding: 10px 12px; font-family: var(--serif); font-size: 16px;
+      }
+      .motif-add-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .motif-add-row button { flex: none; min-height: 46px; }
 
       button {
         font-family: var(--serif); cursor: pointer; border-radius: 8px; touch-action: manipulation;
@@ -300,6 +359,26 @@
         text-align: center; font-size: 15.5px; font-weight: 700; letter-spacing: 0.08em;
         color: var(--accent-bright); margin: 2px 0 10px; min-height: 1.75em;
       }
+      /* ---------- ぴっかーをしまう ---------- */
+      .btn-load-hide {
+        position: absolute; top: 2px; right: 2px; z-index: 5;
+        min-height: 40px; padding: 6px 14px; font-size: 13.5px; font-weight: 700;
+        background: rgba(7, 18, 34, 0.72); color: var(--accent-bright);
+        border: 1px solid var(--teal); border-radius: 99px; white-space: nowrap;
+      }
+      .btn-load-hide:active { transform: translateY(1px); }
+      .btn-load-hide:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #progress.fx-hidden .load-stage, #progress.fx-hidden .load-msg { display: none; }
+      /* ---------- ピッカーをしまう ---------- */
+      .picker-toggle-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+      .btn-picker-toggle {
+        min-height: 40px; padding: 6px 14px; font-size: 13.5px; font-weight: 700;
+        background: transparent; color: var(--accent-bright);
+        border: 1px solid var(--line); border-radius: 99px; white-space: nowrap;
+      }
+      .btn-picker-toggle:active { transform: translateY(1px); }
+      .btn-picker-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #pickerArea[hidden] { display: none; }
       #progressText { text-align: center; }
       #message { display: none; margin-top: 14px; padding: 10px 14px; border: 1px solid var(--danger); color: #ffd9cf; border-radius: 8px; font-size: 14.5px; background: rgba(150, 50, 35, 0.22); }
 
@@ -408,7 +487,27 @@
         <p>日本語の単語を15言語に翻訳し、スペルとカタカナ読みを並べる工房。気に入った音のかけらを拾い集めて、つなげて、キメラな名前を作るための道具。</p>
       </div>
 
-      <section class="panel" aria-labelledby="h-input">
+      <details class="prompt-panel" id="promptPanel">
+        <summary><span class="prompt-summary-no" aria-hidden="true">✦</span><span class="prompt-summary-text">プロンプト・設定からモチーフを選ぶ</span><span class="prompt-chevron" aria-hidden="true">▽</span></summary>
+        <div class="prompt-body">
+          <textarea id="promptInput" rows="6" placeholder="キャラの設定文やプロンプトを、まるごと貼ってください。&#10;例：銀髪に青い瞳の魔女。月夜の図書館で魔導書を読む。&#10;long silver hair, blue eyes, witch, moonlight, library" aria-label="プロンプト・設定の文章"></textarea>
+          <p class="hint">外見・性格・世界観などの設定文でも、画像生成のプロンプト（英語タグ）でも大丈夫です。文章の中の言葉から、モチーフの候補を自動で拾います。</p>
+          <button class="btn-primary" id="extractMotifBtn" type="button">モチーフを自動で選ぶ</button>
+          <div class="auto-message" id="promptMessage" role="status"></div>
+          <p class="motif-label" id="promptMotifLabel">選ばれたモチーフ</p>
+          <div class="motif-chips" id="promptMotifChips" aria-labelledby="promptMotifLabel"></div>
+          <div class="motif-add-row">
+            <input type="text" id="promptMotifAdd" placeholder="自分でモチーフを足す（例：銀、図書館）" autocomplete="off" aria-label="自分で足すモチーフ" />
+            <button class="btn-sub" id="promptMotifAddBtn" type="button">追加</button>
+          </div>
+          <p class="hint">モチーフは×で消したり、自分で足したりできます（最大10個まで）。決まったら下のボタンで翻訳します。モチーフは下の「単語を入れる」欄にも入るので、そちらで直しても大丈夫です。</p>
+          <button class="btn-auto" id="promptUseBtn" type="button" disabled>このモチーフで翻訳する</button>
+        </div>
+      </details>
+
+      <div class="prompt-sep" aria-hidden="true"><span>✦ ✦ ✦</span></div>
+
+      <section class="panel" aria-labelledby="h-input" style="margin-top:14px;">
         <h2 id="h-input"><span class="no">1</span>単語を入れる</h2>
         <textarea id="wordInput" rows="3" placeholder="例：&#10;星、月&#10;剣、薔薇"></textarea>
         <p class="hint">改行・「、」・カンマで区切って、複数の単語をまとめて入れられます（最大10個まで）。</p>
@@ -418,8 +517,9 @@
         </div>
         <div id="message" role="alert"></div>
         <div id="progress" aria-live="polite">
-          <div class="load-stage" aria-hidden="true">
-            <div class="mc-layer mc-b">
+          <div class="load-stage">
+            <button class="btn-load-hide" id="loadHideBtn" type="button">しまう</button>
+            <div class="mc-layer mc-b" aria-hidden="true">
               <svg viewBox="0 0 200 200" focusable="false">
                 <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(110,195,238,0.35)" stroke-width="1" />
                 <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(79,216,196,0.55)" stroke-width="1" stroke-dasharray="5 7" />
@@ -428,7 +528,7 @@
                 <circle cx="100" cy="100" r="35" fill="none" stroke="rgba(205,240,253,0.6)" stroke-width="1" />
               </svg>
             </div>
-            <div class="mc-layer mc-a">
+            <div class="mc-layer mc-a" aria-hidden="true">
               <svg viewBox="0 0 200 200" focusable="false">
                 <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(110,195,238,0.8)" stroke-width="1.4" />
                 <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(110,195,238,0.4)" stroke-width="1" />
@@ -444,7 +544,7 @@
                 </g>
               </svg>
             </div>
-            <div class="float-layer" id="floatLayer"></div>
+            <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
             <div class="load-pct" id="loadPct">0%</div>
           </div>
           <p class="load-msg" id="loadMsg">星の言葉を探しています…</p>
@@ -452,6 +552,10 @@
           <p id="progressText">翻訳中…</p>
         </div>
         <button class="btn-auto" id="autoChimeraBtn" type="button" disabled>✦ キメラネームを自動で作る</button>
+        <div class="picker-toggle-row">
+          <button class="btn-picker-toggle" id="pickerToggleBtn" type="button" aria-expanded="true" aria-controls="pickerArea">ピッカーをしまう △</button>
+        </div>
+        <div id="pickerArea">
         <div class="choice-row" role="radiogroup" aria-label="名前の形">
           <span class="choice-label">名前の形</span>
           <label class="choice-chip"><input type="radio" name="chimeraForm" value="full" />フルネーム</label>
@@ -480,6 +584,7 @@
           <div class="length-scale" aria-hidden="true"><span>2文字</span><span>12文字</span></div>
           <button class="omakase-chip is-on" id="lengthOmakaseBtn" type="button" aria-pressed="true">お任せ</button>
           <p class="hint length-hint">バーを触ると、スペルの文字数を決められます。フルネームの時は、苗字と名前のそれぞれがこの長さくらいになります。</p>
+        </div>
         </div>
         <p class="hint" id="autoHint">翻訳が終わると押せるようになります。訳語の一部を切り貼りして、名前の候補を自動で作ります。名前の形・性別の雰囲気・長さも選べます。キメラメモに単語がある時は、その単語が候補のすべてに1つ以上入ります。</p>
         <div id="autoArea" aria-live="polite"></div>
@@ -1527,6 +1632,7 @@
     var loadMsgEl = document.getElementById('loadMsg');
     var loadPctEl = document.getElementById('loadPct');
     var floatLayer = document.getElementById('floatLayer');
+    var loadHideBtn = document.getElementById('loadHideBtn');
 
     /* =========================================================
        ロード演出: 氷色の魔法陣＋漂う多言語文字＋交替メッセージ
@@ -1549,6 +1655,7 @@
     var reducedMotion = ('matchMedia' in window) &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var msgTimer = null, floatTimer = null, msgIdx = 0;
+    /* ぴっかーは表示中に「しまう」でその場で消せる。次の翻訳ではまた出る */
 
     function spawnFloatChar() {
       if (!floatLayer || floatLayer.childElementCount >= 9) return;
@@ -1566,9 +1673,10 @@
 
     function startLoadFx() {
       stopLoadFx();
+      progressEl.classList.remove('fx-hidden');
       msgIdx = 0;
       loadPctEl.textContent = '0%';
-      if (reducedMotion) return; /* 動きを止める設定では進捗だけ表示 */
+      if (reducedMotion) return; /* 動きを減らす設定では進捗だけ表示 */
       loadMsgEl.textContent = LOAD_MSGS[0];
       msgTimer = setInterval(function () {
         msgIdx = (msgIdx + 1) % LOAD_MSGS.length;
@@ -1583,6 +1691,22 @@
       if (floatTimer) { clearInterval(floatTimer); floatTimer = null; }
       if (floatLayer) floatLayer.innerHTML = '';
     }
+
+    /* ぴっかーをしまう: 演出だけ消して、翻訳と進捗表示は続ける */
+    loadHideBtn.addEventListener('click', function () {
+      progressEl.classList.add('fx-hidden');
+      stopLoadFx();
+    });
+
+    /* ピッカー（名前の形・性別の雰囲気・長さ）をしまう／開く */
+    var pickerToggleBtn = document.getElementById('pickerToggleBtn');
+    var pickerArea = document.getElementById('pickerArea');
+    pickerToggleBtn.addEventListener('click', function () {
+      var open = pickerArea.hidden;
+      pickerArea.hidden = !open;
+      pickerToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      pickerToggleBtn.textContent = open ? 'ピッカーをしまう △' : 'ピッカーを開く ▽';
+    });
 
     function showMessage(text) {
       if (!text) { messageEl.style.display = 'none'; messageEl.textContent = ''; return; }
@@ -1887,6 +2011,7 @@
         translateBtn.textContent = '翻訳する';
         /* 取得が終わったら演出を消して結果に切り替える */
         stopLoadFx();
+        progressEl.classList.remove('fx-hidden');
         progressEl.style.display = 'none';
         try { finishAutoChimera(); } catch (e) { /* ボタンは既に戻してある */ }
         if (failCount > 0) {
@@ -2215,6 +2340,413 @@
       resetAutoChimera('お題を入れました。「翻訳する」を押すと、このお題でキメラネームを自動で作れるようになります。');
       showToast('お題：' + words.join('＋'));
     });
+
+    /* =========================================================
+       プロンプト・設定からモチーフを選ぶ
+       貼られた文章（日本語の設定文・英語タグのプロンプト）を
+       内蔵辞書83語・その英語スペル・読み、別名キーワード、
+       お題プールの具体的な名詞と照合して点数付けし、
+       上位をモチーフ候補として出す。候補はチップで消したり
+       足したりして直せる。
+       別名の書き方: 'キーワード' または 'キーワード=表示するモチーフ'
+       ========================================================= */
+    var MOTIF_ALIASES = {
+      '月': ['moonlight', 'lunar', '満ち欠け', '月明かり=月明かり', '月夜'],
+      '星': ['stellar', '星空=星空', '星座=星座', '流星=流星'],
+      '太陽': ['solar', 'sunlight', '日差し=日差し', '陽光=陽光', '朝日=朝日', '夕日=夕日'],
+      '空': ['大空=大空', '蒼穹=蒼穹', '青空=青空'],
+      '雪': ['snowy', '吹雪=吹雪', '雪景色=雪景色', '初雪=初雪'],
+      '雨': ['rainy', '梅雨=梅雨', '時雨=時雨', '夕立=夕立', 'umbrella=傘', '傘=傘'],
+      '風': ['windy', 'breeze', 'そよ風=そよ風', '疾風=疾風'],
+      '雷': ['lightning', '稲妻=稲妻', '雷鳴=雷鳴'],
+      '霧': ['mist', 'foggy', '朝霧=朝霧', '夕霧=夕霧'],
+      '氷': ['frost=霜', 'frozen', '霜=霜', 'つらら'],
+      '炎': ['burning', '焔=焔', '火炎=火炎', '燃える', '燃え上がる'],
+      '光': ['glow', 'glowing', '輝き', '輝く', '光る', '煌めき', 'きらめき'],
+      '影': ['mask=仮面', '仮面=仮面', '面影=面影', '影絵=影絵'],
+      '闇': ['dark', '暗闇=暗闇', '真っ暗'],
+      '夜': ['midnight', '真夜中=真夜中', '夜更け=夜更け', '宵=宵', '月夜'],
+      '朝': ['dawn', 'sunrise', '朝焼け=朝焼け', '暁=暁', '夜明け=夜明け'],
+      '夕方': ['sunset', 'twilight', 'dusk', '夕焼け=夕焼け', '黄昏=黄昏', '夕暮れ=夕暮れ'],
+      '春': ['芽吹き=芽吹き', '若葉=若葉', '春風'],
+      '夏': ['入道雲=入道雲', '蝉=蝉', '向日葵=向日葵', '花火=花火'],
+      '秋': ['fall', '紅葉=紅葉', '落ち葉=落ち葉', '実り=実り'],
+      '冬': ['寒さ', '冬空'],
+      '花': ['blossom', 'blooming', '花束=花束', '花畑=花畑', '蕾=蕾', '花言葉=花言葉'],
+      '桜': ['sakura', 'cherry blossom', '桜吹雪=桜吹雪', '花見=花見'],
+      '薔薇': ['バラ'],
+      '藤': ['wisteria', '藤色'],
+      '蓮': ['lotus', '睡蓮=睡蓮'],
+      '菊': ['chrysanthemum'],
+      '椿': ['camellia'],
+      '梅': ['plum', '梅の花'],
+      '百合': ['lilies', 'ユリ'],
+      '森': ['woods', '森林=森林', '木々', '樹木=樹木', '林=林'],
+      '海': ['ocean', '海岸=海岸', '浜辺=浜辺'],
+      '水': ['泉=泉', '湖=湖', '滝=滝', '雫=雫', '水面=水面'],
+      '石': ['rock', '岩=岩', '砂漠=砂漠', '洞窟=洞窟'],
+      '宝石': ['jewel', 'jewelry', 'crystal', '真珠=真珠', '水晶=水晶', '瑠璃=瑠璃', '琥珀=琥珀', '翡翠=翡翠', '珊瑚=珊瑚', '指輪=指輪'],
+      '金': ['golden', '金色', '金髪', '鋼=鋼', '金属=金属', '金の'],
+      '銀': ['銀色', '銀髪', '銀の'],
+      '狐': ['fox', '九尾=九尾', '狐耳=狐耳', '妖狐=妖狐'],
+      '狼': ['wolves', '狼男=狼男'],
+      '猫': ['kitten', '猫耳=猫耳', '黒猫=黒猫', '白猫=白猫'],
+      '鳥': ['小鳥=小鳥', '燕=燕', '雀=雀', '鶴=鶴', '白鳥=白鳥'],
+      '鴉': ['crow', 'raven', 'カラス'],
+      '蝶': ['butterflies', '蝶々'],
+      '蛍': ['firefly', 'fireflies', '蛍火=蛍火'],
+      '龍': ['竜', 'ドラゴン'],
+      '蛇': ['serpent', '大蛇=大蛇'],
+      '兎': ['rabbit', 'bunny', '兎耳=兎耳'],
+      '鹿': ['deer', 'stag', '鹿角=鹿角'],
+      '馬': ['horse', '白馬', '黒馬'],
+      '虎': ['tiger', '白虎'],
+      '鯨': ['whale'],
+      '夢': ['dreaming', '悪夢=悪夢', '夢想=夢想', '白昼夢=白昼夢'],
+      '愛': ['loving', '愛情=愛情', '慈愛=慈愛', '愛する'],
+      '恋': ['romance', 'lover', '恋愛=恋愛', '初恋=初恋', '片思い=片思い'],
+      '静寂': ['silence', 'silent', 'quiet', '静か', 'しずか', '静けさ', '沈黙'],
+      '勇気': ['courage', 'brave', 'bravery', '勇敢', '勇者=勇者'],
+      '罪': ['sin', 'guilt', '罪悪感', '贖罪=贖罪'],
+      '祈り': ['prayer', 'pray', 'praying', '祈る', '祈願'],
+      '誓い': ['oath', 'promise', 'vow', '誓う', '約束=約束'],
+      '記憶': ['memory', 'memories', '思い出=思い出', '忘却=忘却', '記録=記録'],
+      '時間': ['time', 'clock=時計', '時計=時計', '砂時計=砂時計', '刹那=刹那', '一瞬=一瞬'],
+      '運命': ['destiny', '宿命=宿命'],
+      '自由': ['freedom', 'free', '解放=解放'],
+      '戦争': ['war', 'battle', '戦い', '戦場=戦場', '闘い', '戦う', '兵士=兵士', '将軍=将軍'],
+      '死': ['death', 'dead', 'dying', '死神=死神', '死者'],
+      '命': ['life', 'alive', '生命=生命', '生きる'],
+      '魂': ['霊魂=霊魂'],
+      '心': ['mind', 'gentle', 'kind', 'kindness', 'lonely', 'loneliness',
+        'sadness', 'joy', 'anger', 'hatred', 'hope', 'despair',
+        '優しい', 'やさしい', '優しさ', '思いやり', '感情', '孤独=孤独', '寂しさ', '悲しみ', '喜び',
+        '怒り=怒り', '憎しみ', '嫉妬=嫉妬', '郷愁=郷愁', '憧れ=憧れ', '希望=希望', '絶望=絶望'],
+      '涙': ['cry', 'crying', '泣く', '号泣'],
+      '恐怖': ['fear', 'afraid', 'scared', 'terror', '怖い', 'こわい', '恐れ', '怯え'],
+      '狂気': ['madness', 'insane', 'crazy', '狂う', '狂った', '狂人=狂人'],
+      '混沌': ['chaos', 'chaotic', '無秩序'],
+      '剣': ['blade', 'katana', '刀=刀', '日本刀=日本刀', '聖剣=聖剣', '魔剣=魔剣', '剣士=剣士', '刀剣=刀剣'],
+      '鏡': ['手鏡=手鏡', '鏡面=鏡面'],
+      '鍵': ['鍵穴=鍵穴'],
+      '塔': ['時計塔=時計塔'],
+      '城': ['宮殿=宮殿', '王城=王城'],
+      '墓地': ['grave', 'tomb', 'graveyard', 'cemetery', '墓石=墓石', '霊園=霊園'],
+      '廃墟': ['ruins', 'ruin', 'abandoned', '遺跡=遺跡', '廃屋=廃屋'],
+      '迷宮': ['labyrinth', 'maze', '迷路=迷路'],
+      '本': ['library=図書館', '図書館=図書館', '書庫=書庫', '読書=読書', '本棚=本棚', '古書=古書', '魔導書=魔導書', '書物=書物', 'letter=手紙', '手紙=手紙'],
+      '蝋燭': ['lantern=提灯', 'lamp=ランプ', 'candle', 'ランプ=ランプ', '提灯=提灯', '灯台=灯台', '灯り', '明かり'],
+      '人形': ['doll', 'puppet', 'marionette', '操り人形=操り人形'],
+      '王': ['royal', '王様', '国王=国王', '皇帝=皇帝', '王国=王国'],
+      '姫': ['お姫様', '姫君'],
+      '女王': ['queen'],
+      '騎士': ['騎士団=騎士団', '聖騎士=聖騎士', '騎士道'],
+      '魔女': ['witch', '魔女っ子'],
+      '魔法': ['magical', 'wizard', 'mage', 'spell', '魔法使い=魔法使い', '呪文=呪文',
+        '魔法陣=魔法陣', '魔力=魔力', '錬金術=錬金術', '結界=結界', '封印=封印', '召喚=召喚', '魔法少女=魔法少女'],
+      '巫女': ['shrine maiden', 'miko', '巫女さん', '神社=神社', '巫女服'],
+      '神': ['god', 'goddess', 'deity', 'divine', '神様', '女神=女神', '神殿=神殿', '教会=教会', '神聖'],
+      '少女': ['girl', 'young girl', '女の子', '制服', '学生服', 'uniform', '少年=少年'],
+      '歌': ['sing', 'singing', 'music', '歌う', '歌声=歌声', '音楽=音楽', '旋律=旋律', '楽器=楽器', '琴=琴', '笛=笛'],
+      '赤': ['red', 'crimson', 'scarlet', 'pink=桃色', '赤い', 'あかい', '真紅=真紅', '深紅=深紅', '朱色=朱色', '茜=茜', '赤髪', '桃色=桃色'],
+      '青': ['blue', 'azure', 'light blue=水色', '青い', 'あおい', '蒼=蒼', '藍=藍', '紺=紺', '水色=水色', '群青=群青', '青髪'],
+      '白': ['white', '白い', 'しろい', '純白=純白', '雪白=雪白', '白髪'],
+      '黒': ['black', '黒い', 'くろい', '漆黒=漆黒', '黒髪', '墨=墨'],
+      '紫': ['purple', 'violet', '紫色', '菫色=菫色', '紫髪'],
+      '緑': ['green', 'yellow=黄色', '緑色', '緑髪', '黄色=黄色'],
+      '妖精': ['fairy', 'fairies', 'フェアリー'],
+      '鬼': ['oni', '鬼角', 'オニ'],
+      '幽霊': ['ghost', '亡霊', 'お化け'],
+      '天使': ['大天使', '堕天使'],
+      '悪魔': ['devil', '魔王=魔王'],
+      '妖怪': ['yokai', 'monster', '怪物', '化け物'],
+      '人魚': ['mermaid'],
+      '麒麟': ['kirin', 'qilin'],
+      '呪い': ['curse', 'cursed', '呪う', '呪われた', '呪符'],
+      '瞳': ['eye', 'pupil', 'glasses=眼鏡', '眼鏡=眼鏡', '両目', '瞳孔', 'オッドアイ', 'heterochromia', 'ひとみ'],
+      '髪': ['hair', 'long hair', 'short hair', '髪の毛', 'ロングヘア', 'ショートヘア',
+        '銀髪', '金髪', '赤髪', '青髪', '黒髪', '白髪', '紫髪', '緑髪',
+        'ツインテール', 'ポニーテール', '三つ編み', 'ribbon'],
+      '翼': ['horn=角', 'tail=尾', '羽根=羽根', '黒翼=黒翼', '白翼=白翼', '角=角', '尻尾=尾'],
+      '血': ['bloody', 'bleeding', '鮮血=鮮血', '吸血鬼=吸血鬼'],
+      '言葉': ['language', '言語', '言霊=言霊', '台詞', 'セリフ'],
+      '物語': ['story', 'stories', 'tale', '童話=童話', '神話=神話', '伝説=伝説', '昔話=昔話', '小説=小説'],
+      '真実': ['truth', '真理=真理', '嘘=嘘'],
+      '秘密': ['secret'],
+      '毒': ['poison', 'poisonous', 'venom', '猛毒=猛毒', '毒薬=毒薬', '薬草=薬草'],
+      '香': ['fragrance', 'scent', 'perfume', '香り', '香水=香水', '匂い', '芳香=芳香'],
+      '灰': ['ash', 'ashes', '灰燼=灰燼', '燃え殻'],
+      '波': ['wave', '荒波=荒波', '小波=小波', '潮騒=潮騒'],
+      '道': ['path', '小道=小道', '街道=街道', '分かれ道'],
+      '旅': ['travel', 'traveler', '旅人=旅人', '放浪=放浪', '旅路=旅路', '冒険=冒険'],
+      '菓子': ['sweet', 'candy', 'sugar', 'honey', '甘い', 'あまい', '蜂蜜=蜂蜜', '砂糖=砂糖', '飴=飴']
+    };
+    /* 文章に出てもモチーフにしない一般的な単語 */
+    var MOTIF_STOP_WORDS = {
+      '名前': 1, '学校': 1, '学生': 1, '子供': 1, '教師': 1, '医者': 1, '病院': 1,
+      '村': 1, '町': 1, '都市': 1, '駅': 1, '空港': 1, '壁': 1, '柱': 1, '屋根': 1,
+      '階段': 1, '廊下': 1, '机': 1, '椅子': 1, '箱': 1, '瓶': 1, '皿': 1, '杯': 1,
+      '匙': 1, '布': 1, '革': 1, '米': 1, '麦': 1, '豆': 1, '芋': 1, '野菜': 1,
+      '牛乳': 1, 'パン': 1, '塩': 1, '酢': 1, '油': 1, '味噌': 1, '醤油': 1,
+      '手': 1, '腕': 1, '肩': 1, '背中': 1, '指': 1, '唇': 1,
+      '家族': 1, '夫婦': 1, '兄弟': 1, '姉妹': 1, '母親': 1, '父親': 1, '祖先': 1, '子孫': 1, '友人': 1, '恋人': 1, '老人': 1
+    };
+
+    var promptInput = document.getElementById('promptInput');
+    var promptMessage = document.getElementById('promptMessage');
+    var promptMotifChips = document.getElementById('promptMotifChips');
+    var promptMotifAdd = document.getElementById('promptMotifAdd');
+    var promptUseBtn = document.getElementById('promptUseBtn');
+    var promptMotifs = [];
+
+    function showPromptMessage(text) {
+      if (text) {
+        promptMessage.textContent = text;
+        promptMessage.style.display = 'block';
+      } else {
+        promptMessage.textContent = '';
+        promptMessage.style.display = 'none';
+      }
+    }
+    function renderPromptMotifs() {
+      promptMotifChips.innerHTML = '';
+      if (!promptMotifs.length) {
+        var empty = document.createElement('span');
+        empty.className = 'motif-empty';
+        empty.textContent = 'まだ選ばれていません。上の欄に設定文を貼って「モチーフを自動で選ぶ」を押すか、下で自分で足してください。';
+        promptMotifChips.appendChild(empty);
+      }
+      promptMotifs.forEach(function (motif, idx) {
+        var chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.appendChild(document.createTextNode(motif));
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.setAttribute('aria-label', 'モチーフ「' + motif + '」を消す');
+        del.addEventListener('click', function () {
+          promptMotifs.splice(idx, 1);
+          renderPromptMotifs();
+        });
+        chip.appendChild(del);
+        promptMotifChips.appendChild(chip);
+      });
+      promptUseBtn.disabled = !promptMotifs.length;
+    }
+    function addPromptMotifs(words) {
+      var added = 0, full = false;
+      words.forEach(function (w) {
+        var t = String(w || '').trim();
+        if (!t || promptMotifs.indexOf(t) !== -1) return;
+        if (promptMotifs.length >= 10) { full = true; return; }
+        promptMotifs.push(t);
+        added++;
+      });
+      renderPromptMotifs();
+      if (full) showToast('モチーフは最大10個までです');
+      else if (added) showToast('モチーフを足しました');
+      return added;
+    }
+    function toHiraganaText(s) {
+      return String(s).replace(/[\u30a1-\u30f6]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+      });
+    }
+    function isKanjiChar(ch) {
+      var c = ch.charCodeAt(0);
+      return (c >= 0x4e00 && c <= 0x9fff) || c === 0x3005;
+    }
+
+    function extractMotifs(rawText) {
+      /* 全角英数字を半角に、英字は小文字にそろえて照合する */
+      var text = String(rawText || '').replace(/[！-～]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+      }).replace(/　/g, ' ');
+      var lower = text.toLowerCase().replace(/[_-]+/g, ' ');
+      var hiraText = toHiraganaText(text);
+      var candidates = {}; /* モチーフ名 → {score, firstPos} */
+
+      function addScore(label, amount, pos) {
+        if (!label || MOTIF_STOP_WORDS[label]) return;
+        if (!candidates[label]) candidates[label] = { score: 0, firstPos: Infinity };
+        candidates[label].score += amount;
+        if (pos < candidates[label].firstPos) candidates[label].firstPos = pos;
+      }
+      function occurrences(hay, needle, cap) {
+        var out = [], at = hay.indexOf(needle);
+        while (at !== -1 && out.length < cap) {
+          out.push(at);
+          at = hay.indexOf(needle, at + Math.max(1, needle.length));
+        }
+        return out;
+      }
+      var DIMINISH = [1, 0.5, 0.25];
+      function addOccurrences(label, positions, weight) {
+        positions.forEach(function (pos, i) {
+          addScore(label, weight * (DIMINISH[i] || 0.25), pos);
+        });
+      }
+      /* 漢字1文字は、単独で出てきた時を強く、熟語の中では弱く数える
+         （月夜の「月」だけでは拾わず、月明かり等の別名で拾う） */
+      function addJapaneseKeyword(label, keyword, weight) {
+        var hiraKeyword = toHiraganaText(keyword);
+        var seen = {}, positions = [];
+        occurrences(text, keyword, 3).forEach(function (pos) {
+          if (!seen[pos]) { seen[pos] = 1; positions.push(pos); }
+        });
+        if (hiraKeyword !== keyword) {
+          occurrences(hiraText, hiraKeyword, 3).forEach(function (pos) {
+            if (!seen[pos]) { seen[pos] = 1; positions.push(pos); }
+          });
+        }
+        positions.sort(function (a, b) { return a - b; });
+        positions = positions.slice(0, 3);
+        if (keyword.length === 1 && isKanjiChar(keyword)) {
+          positions.forEach(function (pos, i) {
+            var before = pos > 0 ? text.charAt(pos - 1) : '';
+            var after = pos + 1 < text.length ? text.charAt(pos + 1) : '';
+            var inCompound = (before && isKanjiChar(before)) || (after && isKanjiChar(after));
+            addScore(label, (inCompound ? 3 : 6) * (DIMINISH[i] || 0.25), pos);
+          });
+        } else {
+          addOccurrences(label, positions, weight);
+        }
+      }
+      function addEnglishKeyword(label, keyword) {
+        var positions = [];
+        var at = lower.indexOf(keyword);
+        while (at !== -1 && positions.length < 3) {
+          var before = at > 0 ? lower.charAt(at - 1) : '';
+          var end = at + keyword.length;
+          var after = end < lower.length ? lower.charAt(end) : '';
+          /* 複数形の s は許す（stars, eyes） */
+          if (after === 's' && !(end + 1 < lower.length && /[a-z]/.test(lower.charAt(end + 1)))) {
+            after = end + 1 < lower.length ? lower.charAt(end + 1) : '';
+          }
+          if (!/[a-z]/.test(before) && !/[a-z]/.test(after)) positions.push(at);
+          at = lower.indexOf(keyword, at + 1);
+        }
+        addOccurrences(label, positions, 7);
+      }
+      function isEnglishKeyword(keyword) { return /^[a-z][a-z ]*$/.test(keyword); }
+
+      /* 1. 内蔵辞書83語そのものと、その英語スペル
+            （star→星、moon→月、rose→薔薇、sword→剣 など） */
+      Object.keys(OFFLINE_DICT).forEach(function (word) {
+        if (MOTIF_STOP_WORDS[word]) return;
+        addJapaneseKeyword(word, word, 8);
+        var enSpell = OFFLINE_DICT[word][0] && OFFLINE_DICT[word][0][0];
+        if (enSpell) addEnglishKeyword(word, String(enSpell).toLowerCase());
+      });
+
+      /* 2. 内蔵辞書の読み（かなで書かれた時）。かなの並びを左から
+            読んで、読みと合うところを拾う（ほしぞら→星、つきよ→月）。
+            助詞などと紛れる読みは除く */
+      var READING_STOP = {
+        'あい': 1, 'おう': 1, 'とう': 1, 'かわ': 1, 'しろ': 1, 'もん': 1, 'きり': 1, 'なまえ': 1
+      };
+      var wordByReading = {};
+      Object.keys(OFFLINE_ALIASES).forEach(function (reading) {
+        var word = OFFLINE_ALIASES[reading];
+        if (reading.length >= 2 && !READING_STOP[reading] && !MOTIF_STOP_WORDS[word] &&
+            !wordByReading[reading]) {
+          wordByReading[reading] = word;
+        }
+      });
+      var readingHits = {};
+      var tokenRe = /[ぁ-んァ-ヶー]+/g, tokenMatch;
+      while ((tokenMatch = tokenRe.exec(text)) !== null) {
+        var token = toHiraganaText(tokenMatch[0]);
+        var i = 0;
+        while (i < token.length - 1) {
+          var matched = null;
+          for (var len = Math.min(6, token.length - i); len >= 2; len--) {
+            var part = token.slice(i, i + len);
+            if (wordByReading[part]) { matched = part; break; }
+          }
+          if (matched) {
+            var hitWord = wordByReading[matched];
+            (readingHits[hitWord] = readingHits[hitWord] || []).push(tokenMatch.index + i);
+            i += matched.length;
+          } else {
+            i++;
+          }
+        }
+      }
+      Object.keys(readingHits).forEach(function (word) {
+        addOccurrences(word, readingHits[word].slice(0, 2), 6);
+      });
+
+      /* 3. 別名キーワード（日本語の言い換え・英語タグ） */
+      Object.keys(MOTIF_ALIASES).forEach(function (label) {
+        MOTIF_ALIASES[label].forEach(function (spec) {
+          var eq = spec.indexOf('=');
+          var keyword = eq === -1 ? spec : spec.slice(0, eq);
+          var shown = eq === -1 ? label : spec.slice(eq + 1);
+          if (isEnglishKeyword(keyword)) addEnglishKeyword(shown, keyword);
+          else addJapaneseKeyword(shown, keyword, 7);
+        });
+      });
+
+      /* 4. お題プールの具体的な名詞は、それ自体をモチーフ候補にする */
+      ODAI_POOL.forEach(function (word) {
+        if (OFFLINE_DICT[word] || MOTIF_STOP_WORDS[word]) return;
+        addJapaneseKeyword(word, word, 7);
+      });
+
+      /* 点数の高い順に最大10個まで。月と満月、王と王冠のように
+         含み合うモチーフは、点数の高い方だけを残す */
+      var ranked = Object.keys(candidates).map(function (label) {
+        return { label: label, score: candidates[label].score, firstPos: candidates[label].firstPos };
+      }).filter(function (c) { return c.score >= 5; });
+      ranked.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.firstPos - b.firstPos;
+      });
+      var motifs = [];
+      ranked.forEach(function (c) {
+        if (motifs.length >= 10) return;
+        var overlaps = motifs.some(function (picked) {
+          return picked.indexOf(c.label) !== -1 || c.label.indexOf(picked) !== -1;
+        });
+        if (!overlaps) motifs.push(c.label);
+      });
+      return motifs;
+    }
+
+    document.getElementById('extractMotifBtn').addEventListener('click', function () {
+      var raw = String(promptInput.value || '').trim();
+      if (!raw) {
+        showPromptMessage('まず上の欄に、キャラの設定文やプロンプトを貼ってください。');
+        promptInput.focus();
+        return;
+      }
+      promptMotifs = extractMotifs(raw);
+      renderPromptMotifs();
+      if (promptMotifs.length) {
+        showPromptMessage(promptMotifs.length + '個のモチーフを選びました。いらないものは×で消して、足りないものは下で足してください。決まったら「このモチーフで翻訳する」を押してください。');
+      } else {
+        showPromptMessage('文章の中に、辞書と合うモチーフの言葉が見つかりませんでした。外見や世界観の言葉をもう少し足すか、下の欄で自分でモチーフを足してください。');
+      }
+    });
+    function submitPromptMotifAdd() {
+      var words = String(promptMotifAdd.value || '').split(/[\n\r、,，;；・\/]+/);
+      if (addPromptMotifs(words)) promptMotifAdd.value = '';
+      promptMotifAdd.focus();
+    }
+    document.getElementById('promptMotifAddBtn').addEventListener('click', submitPromptMotifAdd);
+    promptMotifAdd.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        submitPromptMotifAdd();
+      }
+    });
+    promptUseBtn.addEventListener('click', function () {
+      if (!promptMotifs.length) return;
+      wordInput.value = promptMotifs.join('\n');
+      translateBtn.click();
+    });
+    renderPromptMotifs();
 
     function resetAutoChimera(hintText) {
       shownChimeraNames = {};
